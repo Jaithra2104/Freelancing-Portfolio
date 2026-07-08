@@ -8,6 +8,7 @@ const footerLinks = [
   { label: 'Projects', href: '#projects' },
   { label: 'Services', href: '#services' },
   { label: 'Journey', href: '#experience' },
+  { label: 'Announcements', href: '#announcements' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -18,11 +19,19 @@ const socialLinks = [
   { icon: FiMail, href: 'mailto:jaithraaddepalli17@gmail.com', label: 'Email' },
 ];
 
-const Footer = () => {
+const Footer = ({ currentView, onNavigateToAnnouncements }) => {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
   const handleNavClick = (href) => {
-    const id = href.replace('#', '');
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    if (href === '#announcements') {
+      onNavigateToAnnouncements();
+      return;
+    }
+    if (currentView === 'announcements') {
+      window.location.hash = href;
+    } else {
+      const id = href.replace('#', '');
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (

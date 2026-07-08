@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import './index.css';
 import BackgroundEffects from './components/ui/BackgroundEffects';
 import ScrollProgress from './components/ui/ScrollProgress';
@@ -12,8 +13,48 @@ import Experience from './components/sections/Experience';
 import LearningInPublic from './components/sections/LearningInPublic';
 import Testimonials from './components/sections/Testimonials';
 import Contact from './components/sections/Contact';
+import Announcements from './components/sections/Announcements';
+import AnnouncementPopup from './components/ui/AnnouncementPopup';
 
 function App() {
+  const [currentView, setCurrentView] = useState('home');
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash;
+      if (hash === '#announcements') {
+        setCurrentView('announcements');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else {
+        setCurrentView('home');
+        // If there's an anchor hash, scroll to it after rendering
+        if (hash) {
+          setTimeout(() => {
+            const id = hash.replace('#', '');
+            const el = document.getElementById(id);
+            if (el) {
+              el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 100);
+        }
+      }
+    };
+
+    // Initial check on mount
+    handleHashChange();
+
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const navigateToAnnouncements = () => {
+    window.location.hash = '#announcements';
+  };
+
+  const navigateToHome = () => {
+    window.location.hash = '#';
+  };
+
   return (
     <div className="relative min-h-screen bg-bg-primary text-text-primary overflow-x-hidden">
       {/* Global background effects */}
@@ -23,25 +64,35 @@ function App() {
       <ScrollProgress />
 
       {/* Navigation */}
-      <Navbar />
+      <Navbar currentView={currentView} />
 
       {/* Main content */}
       <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Services />
-        <Experience />
-        <LearningInPublic />
-        <Testimonials />
-        <Contact />
+        {currentView === 'home' ? (
+          <>
+            <Hero />
+            <About />
+            <Skills />
+            <Projects />
+            <Services />
+            <Experience />
+            <LearningInPublic />
+            <Testimonials />
+            <Contact />
+            
+            {/* Floating Announcement Popup */}
+            <AnnouncementPopup onOpen={navigateToAnnouncements} />
+          </>
+        ) : (
+          <Announcements onBack={navigateToHome} />
+        )}
       </main>
 
       {/* Footer */}
-      <Footer />
+      <Footer currentView={currentView} onNavigateToAnnouncements={navigateToAnnouncements} />
     </div>
   );
 }
 
 export default App;
+

@@ -8,10 +8,11 @@ const navLinks = [
   { label: 'Projects', href: '#projects' },
   { label: 'Services', href: '#services' },
   { label: 'Journey', href: '#experience' },
+  { label: 'Announcements', href: '#announcements' },
   { label: 'Contact', href: '#contact' },
 ];
 
-const Navbar = () => {
+const Navbar = ({ currentView }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
@@ -20,8 +21,11 @@ const Navbar = () => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
 
+      // Only track scroll section when on home page
+      if (currentView !== 'home') return;
+
       // Update active section
-      const sections = navLinks.map((l) => l.href.replace('#', ''));
+      const sections = navLinks.map((l) => l.href.replace('#', '')).filter(s => s !== 'announcements');
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
         if (el && window.scrollY >= el.offsetTop - 100) {
@@ -33,16 +37,26 @@ const Navbar = () => {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [currentView]);
 
   const handleNavClick = (href) => {
     setMobileOpen(false);
-    const id = href.replace('#', '');
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (href === '#announcements') {
+      window.location.hash = '#announcements';
+      return;
+    }
+
+    if (currentView === 'announcements') {
+      window.location.hash = href;
+    } else {
+      const id = href.replace('#', '');
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
   };
+
 
   return (
     <>
@@ -60,7 +74,14 @@ const Navbar = () => {
           {/* Logo */}
           <motion.a
             href="#"
-            onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            onClick={(e) => {
+              if (currentView === 'announcements') {
+                window.location.hash = '#';
+              } else {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            }}
             className="flex items-center gap-2 group"
             whileHover={{ scale: 1.02 }}
           >
@@ -76,7 +97,10 @@ const Navbar = () => {
           <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
               const id = link.href.replace('#', '');
-              const isActive = activeSection === id;
+              const isActive =
+                currentView === 'announcements'
+                  ? link.href === '#announcements'
+                  : activeSection === id;
               return (
                 <button
                   key={link.href}
