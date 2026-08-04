@@ -29,7 +29,7 @@ const Announcements = ({ onBack }) => {
   });
 
   return (
-    <div className="min-h-screen pt-28 pb-20 relative px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen pt-28 pb-20 relative px-4 sm:px-6 lg:px-8" role="region" aria-label="Announcements and developer updates">
       {/* Decorative background glow elements */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full pointer-events-none opacity-20 blur-[100px] bg-accent-glow" />
 

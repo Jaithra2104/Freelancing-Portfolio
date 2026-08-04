@@ -175,7 +175,7 @@ const LearningInPublic = () => {
   };
 
   return (
-    <section id="learning-in-public" className="section-padding relative">
+    <section id="learning-in-public" aria-label="Learning in public - coding habits and progress" className="section-padding relative">
       <div className="container-custom">
         <SectionHeader
           label="Transparency"

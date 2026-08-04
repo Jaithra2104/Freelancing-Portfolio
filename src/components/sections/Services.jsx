@@ -109,7 +109,7 @@ const ServiceCard = ({ service }) => {
 
 const Services = () => {
   return (
-    <section id="services" className="section-padding relative">
+    <section id="services" aria-label="Freelance services offered by Jaithra" className="section-padding relative">
       <div className="container-custom">
         <SectionHeader
           label="Services"

@@ -54,7 +54,7 @@ const Footer = ({ currentView, onNavigateToAnnouncements }) => {
           </div>
 
           {/* Links */}
-          <div>
+          <nav aria-label="Footer navigation">
             <p className="text-text-primary font-semibold text-sm mb-4 uppercase tracking-wider">Navigation</p>
             <div className="grid grid-cols-2 gap-2">
               {footerLinks.map((link) => (
@@ -67,10 +67,10 @@ const Footer = ({ currentView, onNavigateToAnnouncements }) => {
                 </button>
               ))}
             </div>
-          </div>
+          </nav>
 
           {/* Social + Status */}
-          <div>
+          <div aria-label="Social links">
             <p className="text-text-primary font-semibold text-sm mb-4 uppercase tracking-wider">Connect</p>
             <div className="flex gap-3 mb-5">
               {socialLinks.map(({ icon: Icon, href, label }) => (
@@ -78,7 +78,7 @@ const Footer = ({ currentView, onNavigateToAnnouncements }) => {
                   key={label}
                   href={href}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label={label}
                   whileHover={{ y: -3, color: '#a78bfa' }}
                   className="w-9 h-9 rounded-lg glass-light flex items-center justify-center text-text-secondary hover:text-accent-light transition-colors duration-200"

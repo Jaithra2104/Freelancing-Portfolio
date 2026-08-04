@@ -74,7 +74,7 @@ const SkillCard = ({ category, icon, color, items, index }) => {
 
 const Skills = () => {
   return (
-    <section id="skills" className="section-padding relative">
+    <section id="skills" aria-label="Technical skills and technologies" className="section-padding relative">
       <div className="container-custom">
         <SectionHeader
           label="Toolkit"

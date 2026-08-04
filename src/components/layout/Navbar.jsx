@@ -64,6 +64,8 @@ const Navbar = ({ currentView }) => {
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        role="navigation"
+        aria-label="Main navigation"
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
             ? 'py-3 glass border-b border-white/[0.06]'
@@ -105,6 +107,7 @@ const Navbar = ({ currentView }) => {
                 <button
                   key={link.href}
                   onClick={() => handleNavClick(link.href)}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`relative px-4 py-2 text-sm font-medium rounded-md transition-all duration-300 ${
                     isActive
                       ? 'text-text-primary'
@@ -140,7 +143,9 @@ const Navbar = ({ currentView }) => {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="md:hidden p-2 text-text-secondary hover:text-text-primary transition-colors"
-            aria-label="Toggle menu"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
             {mobileOpen ? <FiX size={22} /> : <FiMenu size={22} />}
           </button>
@@ -155,6 +160,9 @@ const Navbar = ({ currentView }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.25 }}
+            id="mobile-menu"
+            role="menu"
+            aria-label="Mobile navigation"
             className="fixed top-16 left-4 right-4 z-40 glass rounded-2xl border border-white/[0.08] p-4 shadow-glass md:hidden"
           >
             {navLinks.map((link, i) => (
@@ -164,6 +172,7 @@ const Navbar = ({ currentView }) => {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.05 }}
                 onClick={() => handleNavClick(link.href)}
+                role="menuitem"
                 className="w-full text-left px-4 py-3 text-text-secondary hover:text-text-primary text-sm font-medium rounded-lg hover:bg-white/[0.04] transition-all duration-200"
               >
                 {link.label}

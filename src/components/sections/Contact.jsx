@@ -70,7 +70,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="section-padding relative">
+    <section id="contact" aria-label="Contact Jaithra Addepalli" className="section-padding relative">
       {/* Background glow */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -135,7 +135,7 @@ const Contact = () => {
                   key={label}
                   href={href}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   whileHover={{ x: 4 }}
                   className="flex items-center gap-3 text-text-secondary hover:text-accent-light transition-colors duration-200 group"
                 >

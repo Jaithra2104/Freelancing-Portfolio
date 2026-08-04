@@ -15,6 +15,8 @@ import Testimonials from './components/sections/Testimonials';
 import Contact from './components/sections/Contact';
 import Announcements from './components/sections/Announcements';
 import AnnouncementPopup from './components/ui/AnnouncementPopup';
+import JsonLd from './components/seo/JsonLd';
+import SEOHead from './components/seo/SEOHead';
 
 function App() {
   const [currentView, setCurrentView] = useState('home');
@@ -57,6 +59,18 @@ function App() {
 
   return (
     <div className="relative min-h-screen bg-bg-primary text-text-primary overflow-x-hidden">
+      {/* SEO — Structured Data & Dynamic Head */}
+      <JsonLd />
+      <SEOHead currentView={currentView} />
+
+      {/* Skip Navigation — Accessibility */}
+      <a
+        href="#main-content"
+        className="skip-nav"
+      >
+        Skip to main content
+      </a>
+
       {/* Global background effects */}
       <BackgroundEffects />
 
@@ -67,7 +81,7 @@ function App() {
       <Navbar currentView={currentView} />
 
       {/* Main content */}
-      <main>
+      <main id="main-content" role="main" aria-label="Portfolio content">
         {currentView === 'home' ? (
           <>
             <Hero />

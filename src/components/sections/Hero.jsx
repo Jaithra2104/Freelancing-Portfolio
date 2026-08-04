@@ -84,6 +84,7 @@ const Hero = () => {
   return (
     <section
       id="hero"
+      aria-label="Hero — Jaithra Addepalli, Python and Full Stack Developer"
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -282,6 +283,7 @@ const Hero = () => {
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.98 }}
               onClick={scrollToContact}
+              aria-label="Contact Jaithra for freelance projects"
               className="btn-secondary text-sm px-8 py-3.5 border-white/[0.08] hover:border-accent/40"
             >
               <span>Hire Me</span>
@@ -290,6 +292,8 @@ const Hero = () => {
             {/* Resume button */}
             <motion.a
               href="/resume.pdf"
+              download="Jaithra_Addepalli_Resume.pdf"
+              aria-label="Download Jaithra Addepalli's resume (PDF)"
               whileHover={{ scale: 1.04, x: 2 }}
               whileTap={{ scale: 0.97 }}
               className="flex items-center gap-2 text-text-secondary hover:text-accent-light text-sm font-medium transition-colors duration-300 px-3 py-2"
@@ -309,7 +313,7 @@ const Hero = () => {
                 key={label}
                 href={href}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label={label}
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}

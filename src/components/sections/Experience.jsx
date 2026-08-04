@@ -101,7 +101,7 @@ const ExploreCard = ({ exp }) => {
 
 const Experience = () => {
   return (
-    <section id="exploring" className="section-padding relative">
+    <section id="exploring" aria-label="Areas of exploration and research" className="section-padding relative">
       <div className="container-custom">
         <SectionHeader
           label="Interests & R&D"

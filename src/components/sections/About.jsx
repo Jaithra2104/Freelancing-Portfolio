@@ -44,7 +44,7 @@ const About = () => {
   };
 
   return (
-    <section id="about" className="section-padding relative overflow-hidden">
+    <section id="about" aria-label="About Jaithra Addepalli" className="section-padding relative overflow-hidden">
       <div className="container-custom relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 lg:items-stretch items-center">
 
@@ -94,7 +94,10 @@ const About = () => {
                 >
                   <img
                     src="/jaithra_profile.jpg"
-                    alt="Jaithra Addepalli — Python & Full Stack Developer"
+                    alt="Jaithra Addepalli — Python and Full Stack Developer professional photo"
+                    width={380}
+                    height={475}
+                    decoding="async"
                     className="w-full h-full object-cover object-center pointer-events-none"
                     loading="lazy"
                   />

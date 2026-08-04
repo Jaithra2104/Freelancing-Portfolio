@@ -80,9 +80,10 @@ const ProjectCard = ({ project, onSelect }) => {
       <div className="relative h-48 overflow-hidden" style={{ transform: 'translateZ(10px)' }}>
         <img
           src={project.image}
-          alt={project.title}
+          alt={`${project.title} — ${project.tagline}`}
           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
           loading="lazy"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-bg-card via-bg-card/25 to-transparent" />
 
@@ -171,14 +172,18 @@ const CaseStudyPanel = ({ project, onClose }) => {
           exit={{ opacity: 0, y: 30, scale: 0.96 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="relative glass-card rounded-2xl border border-white/[0.08] w-full max-w-2xl max-h-[90vh] md:max-h-[85vh] overflow-y-auto shadow-card-hover z-[210]"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Case study: ${project.title}`}
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header image banner */}
           <div className="relative h-48 sm:h-56 overflow-hidden rounded-t-2xl">
             <img
               src={project.image}
-              alt={project.title}
+              alt={`${project.title} banner image`}
               className="w-full h-full object-cover"
+              decoding="async"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-bg-card via-bg-card/40 to-transparent" />
             
@@ -293,7 +298,9 @@ const CaseStudyPanel = ({ project, onClose }) => {
                     <div key={idx} className="relative rounded-lg overflow-hidden h-32 border border-white/[0.06] bg-bg-card group">
                       <img
                         src={shot}
-                        alt="Project screenshot"
+                        alt={`${project.title} screenshot - View ${idx + 1}`}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         onError={(e) => {
                           e.target.style.display = 'none';
@@ -338,7 +345,7 @@ const CaseStudyPanel = ({ project, onClose }) => {
                 <a
                   href={project.github}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="btn-secondary text-[11px] py-2 px-4 flex items-center gap-1.5"
                 >
                   <FiGithub size={13} />
@@ -349,7 +356,7 @@ const CaseStudyPanel = ({ project, onClose }) => {
                 <a
                   href={project.live}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="btn-primary text-[11px] py-2 px-4 flex items-center gap-1.5"
                 >
                   <FiExternalLink size={13} />
@@ -372,7 +379,7 @@ const Projects = () => {
   const [selected, setSelected] = useState(null);
 
   return (
-    <section id="projects" className="section-padding relative">
+    <section id="projects" aria-label="Featured projects by Jaithra Addepalli" className="section-padding relative">
       <div className="container-custom">
         <SectionHeader
           label="My Showcase"
@@ -403,7 +410,7 @@ const Projects = () => {
           <motion.a
             href="https://github.com/Jaithra2104"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             whileHover={{ scale: 1.02, y: -2 }}
             whileTap={{ scale: 0.97 }}
             className="btn-secondary inline-flex text-sm border-white/[0.08]"

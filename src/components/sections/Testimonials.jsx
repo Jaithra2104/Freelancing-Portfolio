@@ -77,7 +77,7 @@ const Testimonials = () => {
   };
 
   return (
-    <section id="testimonials" className="section-padding relative overflow-hidden">
+    <section id="testimonials" aria-label="Client testimonials and feedback" className="section-padding relative overflow-hidden">
       {/* Background accent */}
       <div
         className="absolute bottom-0 right-0 w-[500px] h-[300px] pointer-events-none"
