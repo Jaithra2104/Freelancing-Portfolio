@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SITE_URL = 'https://jaithraaddepalli.site';
+const SITE_URL = 'https://www.jaithraaddepalli.site';
 const PROFILE_IMAGE = `${SITE_URL}/jaithra_profile.jpg`;
 
 const personSchema = {

@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jaithraaddepalli.site/sitemap.xml
+Sitemap: https://www.jaithraaddepalli.site/sitemap.xml
