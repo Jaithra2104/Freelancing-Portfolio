@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiMenu, FiX } from 'react-icons/fi';
+import { FiMenu, FiX, FiArrowUpRight } from 'react-icons/fi';
 
 const navLinks = [
   { label: 'About', href: '#about' },
@@ -19,16 +19,18 @@ const Navbar = ({ currentView }) => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+      setScrolled(window.scrollY > 20);
 
       // Only track scroll section when on home page
       if (currentView !== 'home') return;
 
-      // Update active section
-      const sections = navLinks.map((l) => l.href.replace('#', '')).filter(s => s !== 'announcements');
+      const sections = navLinks
+        .map((l) => l.href.replace('#', ''))
+        .filter((s) => s !== 'announcements');
+
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
-        if (el && window.scrollY >= el.offsetTop - 100) {
+        if (el && window.scrollY >= el.offsetTop - 140) {
           setActiveSection(sections[i]);
           break;
         }
@@ -42,12 +44,12 @@ const Navbar = ({ currentView }) => {
   const handleNavClick = (href) => {
     setMobileOpen(false);
     if (href === '#announcements') {
-      window.location.hash = '#announcements';
+      window.location.assign('#announcements');
       return;
     }
 
     if (currentView === 'announcements') {
-      window.location.hash = href;
+      window.location.assign(href);
     } else {
       const id = href.replace('#', '');
       const el = document.getElementById(id);
@@ -57,45 +59,44 @@ const Navbar = ({ currentView }) => {
     }
   };
 
-
   return (
     <>
-      <motion.nav
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        role="navigation"
-        aria-label="Main navigation"
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? 'py-3 glass border-b border-white/[0.06]'
-            : 'py-5 bg-transparent'
-        }`}
+      <header
+        role="banner"
+        className="fixed top-3 sm:top-4 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none transition-all duration-300"
       >
-        <div className="container-custom flex items-center justify-between">
-          {/* Logo */}
-          <motion.a
-            href="#"
-            onClick={(e) => {
+        <motion.nav
+          initial={{ y: -30, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          role="navigation"
+          aria-label="Main navigation"
+          className={`max-w-4xl mx-auto w-full pointer-events-auto rounded-full transition-all duration-300 flex items-center justify-between px-3.5 sm:px-5 py-2 sm:py-2.5 ${
+            scrolled
+              ? 'bg-white/90 backdrop-blur-md border border-stone-200/90 shadow-capsule'
+              : 'bg-white/80 backdrop-blur-sm border border-stone-200/70 shadow-sm'
+          }`}
+        >
+          {/* Logo / Monogram Brand */}
+          <button
+            onClick={() => {
               if (currentView === 'announcements') {
-                window.location.hash = '#';
+                window.location.assign('#');
               } else {
-                e.preventDefault();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }
             }}
-            className="flex items-center gap-2 group"
-            whileHover={{ scale: 1.02 }}
+            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-full pr-2"
           >
-            <div className="w-8 h-8 rounded-lg bg-accent-gradient flex items-center justify-center shadow-glow">
-              <span className="text-white font-display font-bold text-xs">JA</span>
+            <div className="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center font-display font-bold text-xs shadow-sm transition-transform duration-300 group-hover:scale-105">
+              <span>JA</span>
             </div>
-            <span className="font-display font-bold text-text-primary text-lg tracking-tight">
-              Jaithra<span className="text-accent-light">.</span>
+            <span className="font-display font-bold text-stone-900 text-sm sm:text-base tracking-tight">
+              Jaithra<span className="text-accent font-black">.</span>
             </span>
-          </motion.a>
+          </button>
 
-          {/* Desktop Links */}
+          {/* Desktop Navigation Links */}
           <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
               const id = link.href.replace('#', '');
@@ -103,87 +104,81 @@ const Navbar = ({ currentView }) => {
                 currentView === 'announcements'
                   ? link.href === '#announcements'
                   : activeSection === id;
+
               return (
                 <button
                   key={link.href}
                   onClick={() => handleNavClick(link.href)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative px-4 py-2 text-sm font-medium rounded-md transition-all duration-300 ${
+                  className={`relative px-3 py-1.5 text-xs sm:text-sm font-medium rounded-full transition-colors duration-200 ${
                     isActive
-                      ? 'text-text-primary'
-                      : 'text-text-secondary hover:text-text-primary'
+                      ? 'text-accent font-semibold bg-accent-muted'
+                      : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100/70'
                   }`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-indicator"
-                      className="absolute inset-0 rounded-md bg-white/[0.06]"
-                      transition={{ type: 'spring', stiffness: 400, damping: 35 }}
-                    />
-                  )}
-                  <span className="relative">{link.label}</span>
+                  {link.label}
                 </button>
               );
             })}
           </div>
 
-          {/* CTA */}
-          <div className="hidden md:flex items-center gap-3">
-            <motion.button
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
+          {/* Right Action CTA */}
+          <div className="hidden sm:flex items-center gap-2">
+            <button
               onClick={() => handleNavClick('#contact')}
-              className="btn-primary text-sm py-2.5 px-5"
+              className="btn-primary text-xs py-2 px-4 shadow-sm"
             >
-              <span>Hire Me</span>
-            </motion.button>
+              <span>Get in Touch</span>
+              <FiArrowUpRight size={13} className="opacity-90" />
+            </button>
           </div>
 
-          {/* Mobile Toggle */}
+          {/* Mobile Menu Toggle Button */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-2 text-text-secondary hover:text-text-primary transition-colors"
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            className="md:hidden p-2 text-stone-700 hover:text-stone-900 hover:bg-stone-100 rounded-full transition-colors focus:outline-none"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
           >
-            {mobileOpen ? <FiX size={22} /> : <FiMenu size={22} />}
+            {mobileOpen ? <FiX size={19} /> : <FiMenu size={19} />}
           </button>
-        </div>
-      </motion.nav>
+        </motion.nav>
+      </header>
 
-      {/* Mobile Menu */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25 }}
+            initial={{ opacity: 0, scale: 0.96, y: -10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: -10 }}
+            transition={{ duration: 0.2 }}
             id="mobile-menu"
             role="menu"
-            aria-label="Mobile navigation"
-            className="fixed top-16 left-4 right-4 z-40 glass rounded-2xl border border-white/[0.08] p-4 shadow-glass md:hidden"
+            aria-label="Mobile navigation menu"
+            className="fixed top-18 left-4 right-4 z-50 bg-white/95 backdrop-blur-xl rounded-2xl border border-stone-200/90 shadow-2xl p-4 md:hidden"
           >
-            {navLinks.map((link, i) => (
-              <motion.button
-                key={link.href}
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.05 }}
-                onClick={() => handleNavClick(link.href)}
-                role="menuitem"
-                className="w-full text-left px-4 py-3 text-text-secondary hover:text-text-primary text-sm font-medium rounded-lg hover:bg-white/[0.04] transition-all duration-200"
-              >
-                {link.label}
-              </motion.button>
-            ))}
-            <div className="mt-3 pt-3 border-t border-white/[0.06]">
+            <div className="flex flex-col space-y-1">
+              {navLinks.map((link) => (
+                <button
+                  key={link.href}
+                  onClick={() => handleNavClick(link.href)}
+                  role="menuitem"
+                  className="w-full text-left px-3.5 py-2.5 text-stone-700 hover:text-accent hover:bg-stone-50 rounded-xl text-sm font-medium transition-colors"
+                >
+                  {link.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-3 pt-3 border-t border-stone-100">
               <button
                 onClick={() => handleNavClick('#contact')}
-                className="btn-primary w-full justify-center text-sm"
+                className="btn-primary w-full justify-center text-xs py-2.5"
               >
-                Hire Me
+                <span>Get in Touch</span>
+                <FiArrowUpRight size={14} />
               </button>
             </div>
           </motion.div>

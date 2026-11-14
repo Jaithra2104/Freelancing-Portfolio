@@ -10,7 +10,7 @@ const ScrollProgress = () => {
       style={{
         scaleX,
         transformOrigin: '0%',
-        background: 'linear-gradient(90deg, #7c3aed, #4f46e5, #2563eb)',
+        background: 'linear-gradient(90deg, #c2410c, #ea580c, #d97706)',
       }}
     />
   );
