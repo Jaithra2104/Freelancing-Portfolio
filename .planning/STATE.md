@@ -13,7 +13,7 @@
 | Phase | Description | Status | Verification Gate |
 | :---: | :--- | :---: | :---: |
 | **01** | Design System & Light Foundation | Completed | Verified (Build OK) |
-| **02** | Hero & About Me Redesign | Planned | Ready to Execute |
+| **02** | Hero & About Me Redesign | Completed | Verified (Build OK) |
 | **03** | Skills, Experience, Education & Achievements | Pending | Pending |
 | **04** | Projects Showcase & Modal Enhancements | Pending | Pending |
 | **05** | Contact Section, Announcements & Form Integration | Pending | Pending |
@@ -33,5 +33,5 @@
 
 ## 3. Active Context & Next Steps
 
-- **Completed:** Codebase mapped, requirements codified, 6-phase roadmap established, Phase 1 completed & verified, and Phase 2 decisions locked in `.planning/phases/02-CONTEXT.md`.
-- **Immediate Next Step:** Run `/gsd-plan-phase 2` to create the detailed execution plan for Phase 2 (Hero & About Me Redesign).
+- **Completed:** Codebase mapped, requirements codified, 6-phase roadmap established, Phase 1 (Design System & Shell) completed, and Phase 2 (Hero & About Me Redesign) completed & verified.
+- **Immediate Next Step:** Run `/gsd-discuss-phase 3` or `/gsd-plan-phase 3` to proceed with Phase 3 (Skills, Experience, Education & Achievements).
