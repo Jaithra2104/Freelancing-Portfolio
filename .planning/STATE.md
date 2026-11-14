@@ -33,5 +33,5 @@
 
 ## 3. Active Context & Next Steps
 
-- **Completed:** Codebase mapped, requirements codified, 6-phase roadmap established, Phase 1 context locked, Phase 1 execution plan created, and Phase 1 implementation completed & verified.
-- **Immediate Next Step:** Run `/gsd-discuss-phase 2` or `/gsd-plan-phase 2` to proceed with Phase 2 (Hero & About Me Redesign).
+- **Completed:** Codebase mapped, requirements codified, 6-phase roadmap established, Phase 1 completed & verified, and Phase 2 decisions locked in `.planning/phases/02-CONTEXT.md`.
+- **Immediate Next Step:** Run `/gsd-plan-phase 2` to create the detailed execution plan for Phase 2 (Hero & About Me Redesign).
