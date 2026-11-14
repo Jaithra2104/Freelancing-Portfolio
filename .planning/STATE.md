@@ -27,6 +27,7 @@
 - **Typography:** `Plus Jakarta Sans` for display headlines + `Inter` for body copy + `JetBrains Mono` for code/metadata.
 - **Header:** Centered floating capsule navbar with frosted glass blur and delicate warm stone border.
 - **Atmosphere:** Pure minimal canvas with ultra-subtle warm amber ambient wash.
+- **Skills Section:** Retained original category card structure with animated skill progress bars and percentages, updated with warm light theme styling and colors.
 - **Workflow:** Standard GSD Phase execution with verification gates at the conclusion of each phase.
 
 ---
