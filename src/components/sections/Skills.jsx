@@ -4,71 +4,81 @@ import { skills } from '../../data/skills';
 import {
   FiMonitor,
   FiServer,
-  FiDatabase,
-  FiCpu,
   FiTool,
+  FiFeather,
+  FiCpu,
 } from 'react-icons/fi';
 
 const iconMap = {
   FiMonitor,
   FiServer,
-  FiDatabase,
-  FiCpu,
   FiTool,
+  FiFeather,
+  FiCpu,
 };
 
 const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.08 },
-  },
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08 } },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
-const SkillCard = ({ category, icon, description, skills: toolList }) => {
-  const Icon = iconMap[icon] || FiTool;
+const SkillCard = ({ category, icon, color, items }) => {
+  const Icon = iconMap[icon] || FiMonitor;
 
   return (
     <motion.div
       variants={itemVariants}
-      whileHover={{ y: -3 }}
-      className="bg-[#f7f5ee] rounded-2xl p-5 sm:p-6 border border-stone-200/90 shadow-xs hover:border-accent/30 hover:shadow-card transition-all duration-300 flex flex-col justify-between group"
+      whileHover={{ y: -6, borderColor: `${color}60` }}
+      className="bg-white rounded-2xl p-6 border border-stone-200/90 shadow-sm hover:shadow-card-hover transition-all duration-300 group"
+      style={{ '--accent-color': color }}
     >
-      <div>
-        {/* Category Header */}
-        <div className="flex items-center gap-3 mb-3.5">
-          <div className="w-10 h-10 rounded-full bg-white border border-stone-200/80 flex items-center justify-center text-accent shadow-xs group-hover:scale-105 transition-transform duration-200">
-            <Icon size={17} />
-          </div>
-          <h3 className="font-display font-bold text-stone-900 text-base">
-            {category}
-          </h3>
+      {/* Category header */}
+      <div className="flex items-center gap-3 mb-6">
+        <div
+          className="w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110"
+          style={{ background: `${color}15` }}
+        >
+          <Icon size={18} style={{ color }} />
         </div>
-
-        {/* Domain Description */}
-        <p className="text-stone-600 text-xs sm:text-sm leading-relaxed mb-5">
-          {description}
-        </p>
+        <h3 className="font-display font-semibold text-stone-900 text-lg">
+          {category}
+        </h3>
       </div>
 
-      {/* Skills Badges Grid */}
-      <div className="flex flex-wrap gap-1.5 pt-4 border-t border-stone-200/70">
-        {toolList.map((tool) => (
-          <span
-            key={tool}
-            className="px-2.5 py-1 rounded-full text-xs font-mono font-medium text-stone-700 bg-white border border-stone-200/80 shadow-2xs hover:border-accent/40 hover:text-accent transition-colors"
-          >
-            {tool}
-          </span>
+      {/* Skills list with animated progress bars */}
+      <div className="space-y-3.5">
+        {items.map(({ name, level }) => (
+          <div key={name}>
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="text-stone-700 text-sm font-medium">
+                {name}
+              </span>
+              <span className="text-stone-500 text-xs font-mono font-medium">
+                {level}%
+              </span>
+            </div>
+            <div className="h-1.5 bg-stone-100 rounded-full overflow-hidden">
+              <motion.div
+                initial={{ width: 0 }}
+                whileInView={{ width: `${level}%` }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="h-full rounded-full"
+                style={{
+                  background: `linear-gradient(90deg, ${color}, ${color}cc)`,
+                }}
+              />
+            </div>
+          </div>
         ))}
       </div>
     </motion.div>
@@ -79,14 +89,14 @@ const Skills = () => {
   return (
     <section
       id="skills"
-      aria-label="Technical skills and competencies"
+      aria-label="Technical skills and technologies"
       className="section-padding relative"
     >
       <div className="container-custom">
         <SectionHeader
           label="Toolkit"
-          title={<>Skills & <span className="text-accent">Technologies</span></>}
-          subtitle="The languages, frameworks, and tools I use to build real-world software — focused on practical execution and reliability."
+          title={<>Skills & <span className="gradient-text">Technologies</span></>}
+          subtitle="The languages, frameworks, and tools I actually use day-to-day — no keyword stuffing, just what I know well."
         />
 
         <motion.div
@@ -94,10 +104,10 @@ const Skills = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5"
         >
           {skills.map((skill) => (
-            <SkillCard key={skill.id} {...skill} />
+            <SkillCard key={skill.category} {...skill} />
           ))}
         </motion.div>
       </div>
