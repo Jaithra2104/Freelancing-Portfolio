@@ -33,5 +33,5 @@
 
 ## 3. Active Context & Next Steps
 
-- **Completed:** Codebase mapped in `.planning/codebase/`, project requirements codified in `.planning/REQUIREMENTS.md`, and 6-phase roadmap structured in `.planning/ROADMAP.md`.
-- **Immediate Next Step:** Run `/gsd-plan-phase 1` to create the detailed plan for Phase 1 (Design System & Light Foundation).
+- **Completed:** Codebase mapped in `.planning/codebase/`, project requirements codified in `.planning/REQUIREMENTS.md`, 6-phase roadmap structured in `.planning/ROADMAP.md`, and Phase 1 decisions locked in `.planning/phases/01-CONTEXT.md`.
+- **Immediate Next Step:** Run `/gsd-plan-phase 1` to create the detailed execution plan for Phase 1 (Design System & Light Foundation).
