@@ -1,0 +1,13 @@
+{
+  "mode": "standard",
+  "strategy": "redesign",
+  "testing": {
+    "automated": false,
+    "approach": "manual-visual-verification"
+  },
+  "workflow": {
+    "phases_style": "standard",
+    "require_verification_gates": true,
+    "preserve_functionality": true
+  }
+}
