@@ -12,7 +12,7 @@
 
 | Phase | Description | Status | Verification Gate |
 | :---: | :--- | :---: | :---: |
-| **01** | Design System & Light Foundation | Pending | Pending |
+| **01** | Design System & Light Foundation | Planned | Ready to Execute |
 | **02** | Hero & About Me Redesign | Pending | Pending |
 | **03** | Skills, Experience, Education & Achievements | Pending | Pending |
 | **04** | Projects Showcase & Modal Enhancements | Pending | Pending |
@@ -23,15 +23,15 @@
 
 ## 2. Core Decisions Recorded
 
-- **Theme Strategy:** Light theme as the primary design, featuring warm white (`#faf9f6`, `#ffffff`) and soft off-white/warm zinc surfaces.
-- **Visual Design Identity:** Minimal, elegant, and human-designed. Strict avoidance of generic AI-generated tropes (excessive purple/neon glows, cyberpunk dark themes, heavy glassmorphism).
-- **Typography & Details:** Clean typography, minimal borders, soft drop shadows, and tasteful emojis.
-- **Testing Approach:** Skip automated test framework setup for now; focus on visual verification, responsive UI checks, and ESLint quality gates.
+- **Theme Strategy:** Light theme as the primary design, featuring warm ivory (`#fdfcf7`), warm sand (`#f7f5ee`), and deep charcoal text (`#1c1917`).
+- **Typography:** `Plus Jakarta Sans` for display headlines + `Inter` for body copy + `JetBrains Mono` for code/metadata.
+- **Header:** Centered floating capsule navbar with frosted glass blur and delicate warm stone border.
+- **Atmosphere:** Pure minimal canvas with ultra-subtle warm amber ambient wash.
 - **Workflow:** Standard GSD Phase execution with verification gates at the conclusion of each phase.
 
 ---
 
 ## 3. Active Context & Next Steps
 
-- **Completed:** Codebase mapped in `.planning/codebase/`, project requirements codified in `.planning/REQUIREMENTS.md`, 6-phase roadmap structured in `.planning/ROADMAP.md`, and Phase 1 decisions locked in `.planning/phases/01-CONTEXT.md`.
-- **Immediate Next Step:** Run `/gsd-plan-phase 1` to create the detailed execution plan for Phase 1 (Design System & Light Foundation).
+- **Completed:** Codebase mapped, requirements codified, 6-phase roadmap established, Phase 1 context locked, and Phase 1 execution plan created in `.planning/phases/01-PLAN.md`.
+- **Immediate Next Step:** Run `/gsd-execute-phase 1` to execute Phase 1 (Design System & Light Foundation).
