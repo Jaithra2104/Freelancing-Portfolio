@@ -1,6 +1,8 @@
+import { generateAIResponse } from './providers/aiProviderManager.js';
+
 /**
- * Vercel Serverless Function for AI Portfolio Agent reasoning.
- * Reads GROQ_API_KEY and GEMINI_API_KEY securely from backend environment variables.
+ * Centralized Vercel Serverless Endpoint for the AI Portfolio Agent.
+ * Delegates to AIProviderManager (Groq + Gemini) without exposing any API keys.
  */
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -12,59 +14,18 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Message is required' });
   }
 
-  const groqKey = process.env.GROQ_API_KEY;
-  const geminiKey = process.env.GEMINI_API_KEY;
-
   const systemPrompt = `You are Jaithra Addepalli's personal AI Portfolio Guide.
 Developer: Jaithra Addepalli, Python & Full Stack Developer (Hyderabad, India), focused on AI/ML, AI Agent Orchestration, Python Backend, and Full Stack Web Development.
+Education: B.Tech in Computer Science & Engineering (2021-2025).
+Certifications: Snowflake Cortex AI Agent Development Certification, LeetCode 90+ Problems Solved.
+Context: lastSection=${context.lastSection || 'none'}, lastTopic=${context.lastTopic || 'none'}.
 Language: Respond in ${language === 'te' ? 'Telugu' : language === 'tinglish' ? 'Tinglish (natural Telugu-English mix)' : 'English'}.
 Keep answers concise (2-4 sentences). Never invent experience, projects, or metrics not in the portfolio.`;
 
   try {
-    if (groqKey) {
-      const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${groqKey}`,
-        },
-        body: JSON.stringify({
-          model: 'llama-3.1-8b-instant',
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: message },
-          ],
-          max_tokens: 220,
-          temperature: 0.4,
-        }),
-      });
-      if (resp.ok) {
-        const data = await resp.json();
-        const reply = data?.choices?.[0]?.message?.content?.trim();
-        if (reply) return res.status(200).json({ reply, provider: 'groq' });
-      }
-    }
-
-    if (geminiKey) {
-      const resp = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${geminiKey}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: `${systemPrompt}\n\nVisitor: ${message}` }] }],
-          }),
-        }
-      );
-      if (resp.ok) {
-        const data = await resp.json();
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-        if (reply) return res.status(200).json({ reply, provider: 'gemini' });
-      }
-    }
-
-    return res.status(503).json({ error: 'AI provider not configured' });
+    const result = await generateAIResponse({ message, language, systemPrompt });
+    return res.status(200).json(result);
   } catch {
-    return res.status(500).json({ error: 'AI request failed' });
+    return res.status(503).json({ error: 'AI providers unavailable' });
   }
 }

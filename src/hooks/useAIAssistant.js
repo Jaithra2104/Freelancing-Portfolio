@@ -37,14 +37,47 @@ export function useAIAssistant({ onNavigate }) {
     contextRef.current = nextContext;
     setLanguage(lang);
 
-    setMessages((prev) => [...prev, { id: `a-${Date.now()}`, role: 'assistant', text: reply }]);
+    let finalReply = reply;
+    let finalActions = actions;
 
-    if (actions.length > 0) {
-      await executorRef.current.executeSequence(actions);
+    // Level 3: If no local action matched, query centralized dual-provider backend
+    if (actions.length === 0) {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 10000);
+        const resp = await fetch('/api/ai-assistant', {
+          method: 'POST',
+          signal: controller.signal,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: text,
+            language: lang,
+            context: nextContext,
+          }),
+        });
+        clearTimeout(timer);
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data?.reply) finalReply = data.reply;
+          if (data?.intent === 'navigate' && data?.target) {
+            finalActions = [{ type: 'navigate', target: data.target }];
+          } else if (data?.intent && data.intent !== 'answer') {
+            finalActions = [{ type: data.intent }];
+          }
+        }
+      } catch {
+        // Graceful fallback to local reply
+      }
+    }
+
+    setMessages((prev) => [...prev, { id: `a-${Date.now()}`, role: 'assistant', text: finalReply }]);
+
+    if (finalActions.length > 0) {
+      await executorRef.current.executeSequence(finalActions);
     }
 
     setStatus('speaking');
-    speechRef.current.speak(reply, lang);
+    speechRef.current.speak(finalReply, lang);
     setStatus('ready');
   }, []);
 
