@@ -128,7 +128,7 @@ export class GestureRecognizer {
       absDx / dtSec >= swipeMinVelocity
     ) {
       this.palmHistory = [];
-      return dx < 0 ? GESTURE_TYPES.SWIPE_RIGHT : GESTURE_TYPES.SWIPE_LEFT;
+      return dx > 0 ? GESTURE_TYPES.SWIPE_RIGHT : GESTURE_TYPES.SWIPE_LEFT;
     }
 
     // Vertical swipe (upward hand movement -> dy < 0 -> scroll down)
