@@ -222,14 +222,12 @@ export class GestureRecognizer {
     const palmX = (lm[0].x + lm[9].x) / 2;
     const palmY = (lm[0].y + lm[9].y) / 2;
 
-    // 4. Goodbye Wave (open palm oscillating horizontally)
-    if (indexExt && middleExt && ringExt && pinkyExt) {
+    // 4. Goodbye Wave (open/semi-open hand oscillating horizontally)
+    if (indexExt && middleExt) {
       if (this.detectGoodbyeWave(palmX, nowMs)) {
         return {
           gesture: GESTURE_TYPES.GOODBYE_WAVE,
-          pinchHeld: false,
-          pinchReleased: false,
-          pinchPoint: null,
+          pointCoords: null,
         };
       }
     } else {

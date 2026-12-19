@@ -50,10 +50,10 @@ export const GESTURE_CONFIG = {
     swipeWindowMs: 420,
     swipeMinVelocity: 0.35, // normalized units per second
 
-    // Goodbye Wave: repeated left-right open-palm oscillation
-    waveMinAmplitude: 0.09,
-    waveWindowMs: 1400,
-    waveMinReversals: 3, // ~2 left-right cycles
+    // Goodbye Wave: repeated left-right hand oscillation
+    waveMinAmplitude: 0.06,
+    waveWindowMs: 1600,
+    waveMinReversals: 2,
 
     // Air Mouse (Single Index Finger + 3s Dwell-to-Click)
     airMouseSensitivity: 1.4,
