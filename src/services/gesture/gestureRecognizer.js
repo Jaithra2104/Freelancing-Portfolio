@@ -155,38 +155,7 @@ export class GestureRecognizer {
 
     const lm = this.smooth(rawLandmarks);
 
-    // 1. Pinch-and-hold / Pinch-release (Air Mouse priority)
-    const pinchDist = distance2D(lm[4], lm[8]);
-    if (!this.isPinching && pinchDist <= GESTURE_CONFIG.thresholds.pinchEnter) {
-      this.isPinching = true;
-      this.palmHistory = [];
-      this.waveHistory = [];
-      return {
-        gesture: GESTURE_TYPES.PINCH,
-        pinchHeld: true,
-        pinchReleased: false,
-        pinchPoint: { x: lm[8].x, y: lm[8].y },
-      };
-    }
-    if (this.isPinching) {
-      if (pinchDist >= GESTURE_CONFIG.thresholds.pinchRelease) {
-        this.isPinching = false;
-        return {
-          gesture: GESTURE_TYPES.PINCH,
-          pinchHeld: false,
-          pinchReleased: true,
-          pinchPoint: { x: lm[8].x, y: lm[8].y },
-        };
-      }
-      return {
-        gesture: GESTURE_TYPES.PINCH,
-        pinchHeld: true,
-        pinchReleased: false,
-        pinchPoint: { x: lm[8].x, y: lm[8].y },
-      };
-    }
-
-    // 2. Finger states
+    // 1. Finger states
     const indexExt = this.isFingerExtended(lm, 8, 6);
     const middleExt = this.isFingerExtended(lm, 12, 10);
     const ringExt = this.isFingerExtended(lm, 16, 14);

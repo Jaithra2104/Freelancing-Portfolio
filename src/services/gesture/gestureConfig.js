@@ -17,11 +17,13 @@ export const GESTURE_CONFIG = {
     slowFrameWindowSize: 10,
   },
 
-  // MediaPipe HandLandmarker
+  // MediaPipe HandLandmarker & FaceLandmarker
   model: {
     wasmBaseUrl: 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22-rc.20250304/wasm',
     modelAssetPath:
       'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',
+    faceModelAssetPath:
+      'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
     numHands: 1,
     minHandDetectionConfidence: 0.6,
     minHandPresenceConfidence: 0.6,
@@ -53,10 +55,13 @@ export const GESTURE_CONFIG = {
     waveWindowMs: 1400,
     waveMinReversals: 3, // ~2 left-right cycles
 
-    // Air Mouse
-    airMouseSensitivity: 1.25,
-    airMouseSmoothing: 0.35,
-    hoverStabilizeMs: 450,
+    // Air Mouse (Eye Tracking + 3-Blink Click)
+    airMouseSensitivity: 1.8,
+    airMouseSmoothing: 0.3,
+    hoverStabilizeMs: 180,
+    blinkThreshold: 0.52,
+    blinkRequiredCount: 3,
+    blinkWindowMs: 2400,
 
     // Open palm & Closed fist
     fingerExtendedRatio: 1.05, // tip-to-wrist > pip-to-wrist * ratio

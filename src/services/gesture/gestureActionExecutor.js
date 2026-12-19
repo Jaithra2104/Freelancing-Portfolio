@@ -45,15 +45,43 @@ export class GestureActionExecutor {
     return true;
   }
 
+  findScrollableContainer() {
+    if (typeof document === 'undefined') return null;
+    const main = document.getElementById('main-content');
+    if (!main) return null;
+    const candidates = main.querySelectorAll('*');
+    for (const el of candidates) {
+      if (el.scrollHeight > el.clientHeight + 20) {
+        const style = window.getComputedStyle(el);
+        if (style.overflowY === 'auto' || style.overflowY === 'scroll') {
+          return el;
+        }
+      }
+    }
+    return null;
+  }
+
   scrollContentDown() {
     if (typeof window === 'undefined') return false;
-    window.scrollBy({ top: Math.round(window.innerHeight * 0.55), behavior: 'smooth' });
+    const container = this.findScrollableContainer();
+    const delta = Math.round(window.innerHeight * 0.55);
+    if (container) {
+      container.scrollBy({ top: delta, behavior: 'smooth' });
+    } else {
+      window.scrollBy({ top: delta, behavior: 'smooth' });
+    }
     return true;
   }
 
   scrollContentUp() {
     if (typeof window === 'undefined') return false;
-    window.scrollBy({ top: -Math.round(window.innerHeight * 0.55), behavior: 'smooth' });
+    const container = this.findScrollableContainer();
+    const delta = -Math.round(window.innerHeight * 0.55);
+    if (container) {
+      container.scrollBy({ top: delta, behavior: 'smooth' });
+    } else {
+      window.scrollBy({ top: delta, behavior: 'smooth' });
+    }
     return true;
   }
 
