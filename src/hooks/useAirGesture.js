@@ -171,10 +171,11 @@ export function useAirGesture({ pageOrder, activePageIndex, onNavigate }) {
         setHoverLabel('');
       }
 
-      // Air Mouse mode: Single Index Finger + 3-Second Dwell-to-Click
+      // Air Mouse mode: 1 Finger = Move Cursor, 2 Fingers = Click
       if (
         stateMachineRef.current.state !== GESTURE_STATES.PAUSED &&
-        classified.gesture === GESTURE_TYPES.INDEX_POINT &&
+        (classified.gesture === GESTURE_TYPES.INDEX_POINT ||
+          classified.gesture === GESTURE_TYPES.TWO_FINGERS) &&
         classified.pointCoords
       ) {
         const pos = airMouseRef.current.updatePosition(
@@ -184,15 +185,14 @@ export function useAirGesture({ pageOrder, activePageIndex, onNavigate }) {
         );
 
         let justClicked = false;
-        if (pos.shouldClick && pos.hoveredTarget) {
+        if (classified.gesture === GESTURE_TYPES.TWO_FINGERS && pos.hoveredTarget) {
           if (executorRef.current.clickTarget(pos.hoveredTarget)) {
             justClicked = true;
             setLastAction(`Clicked: ${pos.hoverLabel}`);
             setStatusMessage(`Clicked: ${pos.hoverLabel}`);
           }
-        } else if (pos.hoveredTarget && pos.dwellProgress > 0) {
-          const secsLeft = Math.ceil((1 - pos.dwellProgress) * 3);
-          setStatusMessage(`Hold on "${pos.hoverLabel}" (${secsLeft}s)`);
+        } else if (pos.hoveredTarget) {
+          setStatusMessage(`Hovering "${pos.hoverLabel}" — show 2 fingers to click`);
         } else {
           setStatusMessage('Air Mouse Active');
         }
@@ -202,7 +202,7 @@ export function useAirGesture({ pageOrder, activePageIndex, onNavigate }) {
           x: pos.x,
           y: pos.y,
           isHovering: Boolean(pos.hoveredTarget),
-          dwellProgress: pos.dwellProgress,
+          dwellProgress: 0,
           justClicked,
         });
         setHoverLabel(pos.hoverLabel);

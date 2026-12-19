@@ -17,6 +17,7 @@ export class GestureRecognizer {
     this.palmHistory = [];
     this.waveHistory = [];
     this.indexPointFrames = 0;
+    this.twoFingersTriggered = false;
   }
 
   reset() {
@@ -24,6 +25,7 @@ export class GestureRecognizer {
     this.palmHistory = [];
     this.waveHistory = [];
     this.indexPointFrames = 0;
+    this.twoFingersTriggered = false;
   }
 
   smooth(landmarks) {
@@ -170,7 +172,27 @@ export class GestureRecognizer {
     const palmSize = distance2D(lm[5], lm[0]) || 0.1;
     const thumbFolded = distance2D(lm[4], lm[5]) < palmSize * 0.65;
 
-    // 2. Single index finger pointing (strictly 1 extended index finger, others curled/folded)
+    // 2. Two fingers (index + middle extended, ring + pinky curled) -> Click
+    if (indexExt && middleExt && ringCurled && pinkyCurled) {
+      this.indexPointFrames = 0;
+      this.palmHistory = [];
+      this.waveHistory = [];
+      if (!this.twoFingersTriggered) {
+        this.twoFingersTriggered = true;
+        return {
+          gesture: GESTURE_TYPES.TWO_FINGERS,
+          pointCoords: { x: lm[8].x, y: lm[8].y },
+        };
+      }
+      return {
+        gesture: GESTURE_TYPES.INDEX_POINT,
+        pointCoords: { x: lm[8].x, y: lm[8].y },
+      };
+    } else {
+      this.twoFingersTriggered = false;
+    }
+
+    // 3. Single index finger pointing (strictly 1 extended index finger, others curled/folded)
     if (indexExt && middleCurled && ringCurled && pinkyCurled && thumbFolded) {
       this.indexPointFrames += 1;
       if (this.indexPointFrames >= GESTURE_CONFIG.thresholds.indexPointConsecutiveFrames) {

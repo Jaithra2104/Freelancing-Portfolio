@@ -24,9 +24,9 @@ const GUIDE_ITEMS = [
   },
   {
     type: GESTURE_TYPES.INDEX_POINT,
-    label: 'Index Finger',
-    action: '3s Dwell Click',
-    hint: 'Point 1 index finger to move. Hold 3s on a button to click.',
+    label: '1 / 2 Fingers',
+    action: 'Move & Click',
+    hint: 'Point 1 finger to move cursor. Show 2 fingers to click.',
   },
   {
     type: GESTURE_TYPES.CLOSED_FIST,
