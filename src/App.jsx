@@ -19,6 +19,8 @@ import AirGesturePanel from './components/air-gesture/AirGesturePanel';
 import GestureGuideHUD from './components/air-gesture/GestureGuideHUD';
 import VirtualCursor from './components/air-gesture/VirtualCursor';
 import { useAirGesture } from './hooks/useAirGesture';
+import AIAssistantWidget from './components/ai-assistant/AIAssistantWidget';
+import { useAIAssistant } from './hooks/useAIAssistant';
 
 const PAGE_ORDER = [
   'hero',
@@ -157,6 +159,10 @@ function App() {
     onNavigate: handleNavigate,
   });
 
+  const aiAssistant = useAIAssistant({
+    onNavigate: handleNavigate,
+  });
+
   return (
     <div className="relative min-h-screen bg-bg-primary text-text-primary overflow-x-hidden">
       {/* SEO — Structured Data & Dynamic Head */}
@@ -220,6 +226,22 @@ function App() {
         onStart={airGesture.start}
         onStop={airGesture.stop}
         onTogglePause={airGesture.togglePause}
+      />
+
+      {/* Multilingual Conversational AI Portfolio Agent (opt-in) */}
+      <AIAssistantWidget
+        isOpen={aiAssistant.isOpen}
+        onToggle={() => aiAssistant.setIsOpen((prev) => !prev)}
+        status={aiAssistant.status}
+        messages={aiAssistant.messages}
+        transcript={aiAssistant.transcript}
+        language={aiAssistant.language}
+        error={aiAssistant.error}
+        isSpeechSupported={aiAssistant.isSpeechSupported}
+        onSendMessage={aiAssistant.sendMessage}
+        onStartListening={aiAssistant.startListening}
+        onStopListening={aiAssistant.stopListening}
+        onClear={aiAssistant.clearConversation}
       />
     </div>
   );

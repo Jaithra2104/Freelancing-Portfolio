@@ -1,0 +1,127 @@
+import { useState, useRef, useCallback, useEffect } from 'react';
+import { SpeechService } from '../services/ai-assistant/speechService';
+import { PortfolioActionExecutor } from '../services/ai-assistant/portfolioActionExecutor';
+import { routeIntent } from '../services/ai-assistant/intentRouter';
+
+const INITIAL_MESSAGE = {
+  id: 'welcome',
+  role: 'assistant',
+  text: 'Hi! I am Jaithra’s AI Portfolio Assistant. Ask me anything in English, Telugu, or Tinglish—or use the mic.',
+};
+
+export function useAIAssistant({ onNavigate }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [status, setStatus] = useState('ready'); // ready | listening | processing | speaking | error
+  const [messages, setMessages] = useState([INITIAL_MESSAGE]);
+  const [transcript, setTranscript] = useState('');
+  const [language, setLanguage] = useState('en');
+  const [error, setError] = useState('');
+
+  const speechRef = useRef(new SpeechService());
+  const contextRef = useRef({ preferredLanguage: 'en', lastTopic: null, lastSection: null });
+  const executorRef = useRef(new PortfolioActionExecutor({ onNavigate }));
+
+  useEffect(() => {
+    executorRef.current = new PortfolioActionExecutor({ onNavigate });
+  }, [onNavigate]);
+
+  const handleUserQuery = useCallback(async (rawText) => {
+    const text = (rawText || '').trim();
+    if (!text) return;
+
+    setError('');
+    setStatus('processing');
+    setMessages((prev) => [...prev, { id: `u-${Date.now()}`, role: 'user', text }]);
+
+    const { lang, actions, nextContext, reply } = routeIntent(text, contextRef.current);
+    contextRef.current = nextContext;
+    setLanguage(lang);
+
+    setMessages((prev) => [...prev, { id: `a-${Date.now()}`, role: 'assistant', text: reply }]);
+
+    if (actions.length > 0) {
+      await executorRef.current.executeSequence(actions);
+    }
+
+    setStatus('speaking');
+    speechRef.current.speak(reply, lang);
+    setStatus('ready');
+  }, []);
+
+  const startListening = useCallback(() => {
+    if (!SpeechService.isRecognitionSupported()) {
+      setError('Speech recognition is not supported in this browser. Please type your question below.');
+      return;
+    }
+
+    setError('');
+    setTranscript('');
+    setStatus('listening');
+    speechRef.current.stopSpeaking();
+
+    const recLang = contextRef.current.preferredLanguage === 'te' ? 'te-IN' : 'en-IN';
+    let finalCaptured = '';
+
+    speechRef.current.startListening({
+      lang: recLang,
+      onResult: (text, isFinal) => {
+        setTranscript(text);
+        if (isFinal) {
+          finalCaptured = text;
+        }
+      },
+      onError: (errCode) => {
+        if (errCode === 'not-allowed' || errCode === 'service-not-allowed') {
+          setError('Microphone permission denied. You can still type below.');
+        } else if (errCode !== 'no-speech' && errCode !== 'aborted') {
+          setError('Could not hear clearly. Please try again or type below.');
+        }
+        setStatus('ready');
+      },
+      onEnd: () => {
+        setStatus('ready');
+        if (finalCaptured) {
+          setTranscript('');
+          handleUserQuery(finalCaptured);
+        }
+      },
+    });
+  }, [handleUserQuery]);
+
+  const stopListening = useCallback(() => {
+    speechRef.current.stopListening();
+    speechRef.current.stopSpeaking();
+    setStatus('ready');
+  }, []);
+
+  const clearConversation = useCallback(() => {
+    speechRef.current.stopSpeaking();
+    contextRef.current = { preferredLanguage: 'en', lastTopic: null, lastSection: null };
+    setMessages([INITIAL_MESSAGE]);
+    setTranscript('');
+    setLanguage('en');
+    setError('');
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      speechRef.current.stopListening();
+      speechRef.current.stopSpeaking();
+    };
+  }, []);
+
+  return {
+    isOpen,
+    setIsOpen,
+    status,
+    messages,
+    transcript,
+    language,
+    error,
+    isSpeechSupported: SpeechService.isRecognitionSupported(),
+    sendMessage: handleUserQuery,
+    startListening,
+    stopListening,
+    clearConversation,
+  };
+}
