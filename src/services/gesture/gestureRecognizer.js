@@ -172,8 +172,8 @@ export class GestureRecognizer {
     const palmSize = distance2D(lm[5], lm[0]) || 0.1;
     const thumbFolded = distance2D(lm[4], lm[5]) < palmSize * 0.65;
 
-    // 2. Two fingers (index + middle extended, ring + pinky curled) -> Click
-    if (indexExt && middleExt && ringCurled && pinkyCurled) {
+    // 2. Two fingers (index + middle extended, ring + pinky not extended) -> Click
+    if (indexExt && middleExt && !ringExt && !pinkyExt) {
       this.indexPointFrames = 0;
       this.palmHistory = [];
       this.waveHistory = [];
@@ -185,8 +185,8 @@ export class GestureRecognizer {
         };
       }
       return {
-        gesture: GESTURE_TYPES.INDEX_POINT,
-        pointCoords: { x: lm[8].x, y: lm[8].y },
+        gesture: GESTURE_TYPES.NONE,
+        pointCoords: null,
       };
     } else {
       this.twoFingersTriggered = false;

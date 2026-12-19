@@ -82,6 +82,9 @@ export const GESTURE_CONFIG = {
   approvedSelectors: [
     'nav a[href^="#"]',
     'nav button[data-nav-id]',
+    'a[href^="#"]',
+    'button:not([type="submit"])',
+    '[role="button"]',
     'button[data-gesture-approved="true"]',
     'a[data-gesture-approved="true"]',
   ],
