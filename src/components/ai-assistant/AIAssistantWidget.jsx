@@ -31,16 +31,28 @@ export default function AIAssistantWidget({
     setInput('');
   };
 
+  const handleToggle = () => {
+    if (typeof window !== 'undefined' && window.innerWidth < 640 && isSpeechSupported) {
+      if (status === 'listening') {
+        onStopListening();
+      } else {
+        onStartListening();
+      }
+      return;
+    }
+    onToggle();
+  };
+
   return (
     <>
       {/* Floating AI Assistant Toggle Button (Above Air Gestures on Bottom-Left) */}
       <button
         type="button"
-        onClick={onToggle}
+        onClick={handleToggle}
         aria-label="Toggle AI Portfolio Assistant"
         aria-expanded={isOpen}
         className={`fixed bottom-[max(3.75rem,calc(env(safe-area-inset-bottom)+2.75rem))] left-[max(1rem,env(safe-area-inset-left))] z-40 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium transition-colors duration-200 border backdrop-blur-md shadow-capsule focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
-          isOpen
+          isOpen || status === 'listening'
             ? 'bg-accent text-white border-accent-light/40 hover:bg-accent-hover'
             : 'bg-bg-glass text-text-primary border-surface-border hover:border-surface-borderHover hover:bg-white'
         }`}
@@ -49,11 +61,11 @@ export default function AIAssistantWidget({
         <span className="hidden sm:inline">AI Guide</span>
       </button>
 
-      {/* Expandable Assistant Panel */}
+      {/* Expandable Assistant Panel (Desktop only; mobile uses direct voice toggle) */}
       {isOpen && (
         <aside
           aria-label="AI Portfolio Assistant"
-          className="fixed bottom-[max(6.75rem,calc(env(safe-area-inset-bottom)+5.75rem))] left-[max(1rem,env(safe-area-inset-left))] z-40 w-[min(300px,calc(100vw-2rem))] sm:w-[min(360px,calc(100vw-2rem))] max-h-[46dvh] sm:max-h-[min(68dvh,440px)] rounded-2xl bg-bg-glass backdrop-blur-xl border border-surface-border shadow-capsule p-3 sm:p-3.5 text-text-primary flex flex-col gap-2"
+          className="hidden sm:flex fixed bottom-[max(6.75rem,calc(env(safe-area-inset-bottom)+5.75rem))] left-[max(1rem,env(safe-area-inset-left))] z-40 w-[min(360px,calc(100vw-2rem))] max-h-[min(68dvh,440px)] rounded-2xl bg-bg-glass backdrop-blur-xl border border-surface-border shadow-capsule p-3.5 text-text-primary flex-col gap-2"
         >
           {/* Header */}
           <div className="flex items-center justify-between">

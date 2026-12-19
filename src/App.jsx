@@ -15,7 +15,7 @@ import Contact from './components/sections/Contact';
 import JsonLd from './components/seo/JsonLd';
 import SEOHead from './components/seo/SEOHead';
 import AirGestureButton from './components/air-gesture/AirGestureButton';
-import AirGesturePanel from './components/air-gesture/AirGesturePanel';
+import CameraPreview from './components/air-gesture/CameraPreview';
 import GestureGuideHUD from './components/air-gesture/GestureGuideHUD';
 import VirtualCursor from './components/air-gesture/VirtualCursor';
 import { useAirGesture } from './hooks/useAirGesture';
@@ -43,7 +43,6 @@ function getInitialPageIndex() {
 
 function App() {
   const [activePageIndex, setActivePageIndex] = useState(getInitialPageIndex);
-  const [isGesturePanelOpen, setIsGesturePanelOpen] = useState(false);
   const deckRef = useRef(null);
 
   // Keep browser hash in sync with active full-screen page
@@ -202,30 +201,13 @@ function App() {
         onStop={airGesture.stopAirGestureMode}
       />
       <VirtualCursor cursor={airGesture.cursor} />
+      <CameraPreview videoRef={airGesture.videoRef} showPreview={false} isEnabled={airGesture.isEnabled} />
       <AirGestureButton
         isEnabled={airGesture.isEnabled}
         isPaused={airGesture.isPaused}
         isInitializing={airGesture.isInitializing}
-        isPanelOpen={isGesturePanelOpen}
-        onClick={() => setIsGesturePanelOpen((prev) => !prev)}
-      />
-      <AirGesturePanel
-        isOpen={isGesturePanelOpen}
-        onClose={() => setIsGesturePanelOpen(false)}
-        videoRef={airGesture.videoRef}
-        isEnabled={airGesture.isEnabled}
-        isPaused={airGesture.isPaused}
-        isInitializing={airGesture.isInitializing}
-        permissionState={airGesture.permissionState}
-        detectedGesture={airGesture.detectedGesture}
-        handDetected={airGesture.handDetected}
-        lastAction={airGesture.lastAction}
-        error={airGesture.error}
-        perfWarning={airGesture.perfWarning}
-        isSupported={airGesture.isSupported}
-        onStart={airGesture.start}
-        onStop={airGesture.stop}
-        onTogglePause={airGesture.togglePause}
+        isPanelOpen={false}
+        onClick={() => (airGesture.isEnabled ? airGesture.stopAirGestureMode() : airGesture.start())}
       />
 
       {/* Multilingual Conversational AI Portfolio Agent (opt-in) */}
