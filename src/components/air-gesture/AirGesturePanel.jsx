@@ -3,16 +3,6 @@ import { FaTimes, FaPause, FaPlay, FaStop, FaEye, FaEyeSlash } from 'react-icons
 import CameraPreview from './CameraPreview';
 import GestureStatus from './GestureStatus';
 
-const INSTRUCTIONS = [
-  { gesture: 'Swipe Right', action: 'Next section' },
-  { gesture: 'Swipe Left', action: 'Previous section' },
-  { gesture: 'Swipe Up / Down', action: 'Scroll content' },
-  { gesture: 'Open Palm', action: 'Hand ready' },
-  { gesture: '1 Finger / 2 Fingers', action: 'Move & click' },
-  { gesture: 'Closed Fist', action: 'Pause gestures' },
-  { gesture: 'Goodbye Wave', action: 'Turn OFF' },
-];
-
 export default function AirGesturePanel({
   isOpen,
   onClose,
@@ -134,20 +124,6 @@ export default function AirGesturePanel({
           </button>
         </div>
       )}
-
-      <div className="pt-2 border-t border-surface-border">
-        <p className="text-[11px] font-medium text-text-secondary mb-1.5">
-          Supported Gestures
-        </p>
-        <ul className="space-y-1 text-[11px] text-text-muted">
-          {INSTRUCTIONS.map((item) => (
-            <li key={item.gesture} className="flex items-center justify-between">
-              <span className="font-medium text-text-primary">{item.gesture}</span>
-              <span>{item.action}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
     </aside>
   );
 }
