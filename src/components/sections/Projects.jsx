@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FiGithub,
@@ -9,124 +9,8 @@ import {
   FiImage,
 } from 'react-icons/fi';
 import SectionHeader from '../ui/SectionHeader';
+import DepthCarousel from '../ui/DepthCarousel';
 import { projects } from '../../data/projects';
-
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.12,
-    },
-  },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-// Crisp Light-Theme Project Card with Dual Action Triggers
-const ProjectCard = ({ project, onSelect }) => {
-  return (
-    <motion.article
-      variants={cardVariants}
-      whileHover={{ y: -6 }}
-      transition={{ duration: 0.25, ease: 'easeOut' }}
-      onClick={() => onSelect(project)}
-      className="group relative bg-white rounded-3xl border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-blue-300/80 transition-all duration-300 overflow-hidden flex flex-col justify-between cursor-pointer"
-    >
-      {/* 16:10 Media Preview Frame */}
-      <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
-        <img
-          src={project.image}
-          alt={`${project.title} — ${project.tagline}`}
-          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-          loading="lazy"
-          decoding="async"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent pointer-events-none" />
-
-        {/* Status indicator badge */}
-        <div className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-slate-200/90 text-[10px] font-mono font-semibold tracking-wider uppercase text-slate-700 shadow-sm">
-          {project.status}
-        </div>
-
-        {/* Timeline badge */}
-        <div className="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-slate-900/75 backdrop-blur-sm text-[10px] font-mono text-white">
-          {project.timeline}
-        </div>
-      </div>
-
-      {/* Content Body */}
-      <div className="p-6 flex flex-col flex-1 justify-between">
-        <div>
-          {/* Category & Year */}
-          <div className="flex items-center justify-between gap-2 mb-2">
-            <span className="text-accent font-mono text-[11px] font-semibold uppercase tracking-wider">
-              {project.category}
-            </span>
-            <span className="text-slate-400 font-mono text-[11px]">
-              {project.year}
-            </span>
-          </div>
-
-          <h3 className="font-display font-bold text-lg sm:text-xl text-slate-900 group-hover:text-accent transition-colors duration-200 leading-snug mb-2">
-            {project.title}
-          </h3>
-
-          <p className="text-slate-600 text-xs sm:text-sm line-clamp-2 leading-relaxed mb-4">
-            {project.tagline}
-          </p>
-
-          {/* Technology pills */}
-          <div className="flex flex-wrap gap-1.5 mb-5">
-            {project.tags.slice(0, 4).map((tag) => (
-              <span
-                key={tag}
-                className="bg-slate-100/90 border border-slate-200/80 text-slate-700 text-[11px] font-mono font-medium px-2.5 py-0.5 rounded-full"
-              >
-                {tag}
-              </span>
-            ))}
-            {project.tags.length > 4 && (
-              <span className="text-slate-400 font-mono text-[10px] self-center ml-0.5">
-                +{project.tags.length - 4}
-              </span>
-            )}
-          </div>
-        </div>
-
-        {/* Dual Action Footer */}
-        <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-          {project.github ? (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-900 text-xs font-semibold transition-colors"
-              aria-label={`View ${project.title} source code on GitHub`}
-            >
-              <FiGithub size={14} />
-              <span>Source Code</span>
-            </a>
-          ) : (
-            <span className="text-slate-400 text-[11px] font-mono">Prototype</span>
-          )}
-
-          <span className="text-accent text-xs font-semibold inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform duration-200">
-            <span>Explore Details</span>
-            <FiArrowRight size={13} className="transition-transform duration-200 group-hover:translate-x-0.5" />
-          </span>
-        </div>
-      </div>
-    </motion.article>
-  );
-};
 
 // Case Study & Interactive Media Modal
 const CaseStudyPanel = ({ project, onClose }) => {
@@ -374,6 +258,58 @@ const CaseStudyPanel = ({ project, onClose }) => {
 
 const Projects = () => {
   const [selected, setSelected] = useState(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const carouselItems = useMemo(
+    () =>
+      projects.map((p) => ({
+        id: p.id,
+        image: p.image,
+        alt: p.title,
+        project: p,
+      })),
+    []
+  );
+
+  const activeProject = projects[activeIndex] || projects[0];
+
+  const handleCardSelect = useCallback((_, item) => {
+    if (item?.project) setSelected(item.project);
+  }, []);
+
+  const renderCardOverlay = useCallback((item, _idx, isActive) => {
+    const p = item.project;
+    return (
+      <>
+        <div className="flex items-center justify-between gap-2">
+          <span className="px-2.5 py-1 rounded-full bg-white/95 text-slate-800 text-[10px] font-mono font-semibold uppercase tracking-wider shadow-sm">
+            {p.status}
+          </span>
+          <span className="px-2 py-0.5 rounded-full bg-slate-900/65 text-white text-[10px] font-mono backdrop-blur-sm">
+            {p.year}
+          </span>
+        </div>
+
+        <div className="text-white">
+          <span className="block text-[10px] font-mono uppercase tracking-wider text-blue-200 font-semibold mb-1">
+            {p.category}
+          </span>
+          <h3 className="font-display font-bold text-lg leading-snug mb-1">
+            {p.title}
+          </h3>
+          <p className="text-slate-200 text-xs line-clamp-2 leading-relaxed">
+            {p.tagline}
+          </p>
+          {isActive && (
+            <span className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-white/95">
+              <span>Tap card for case study</span>
+              <FiArrowRight size={12} />
+            </span>
+          )}
+        </div>
+      </>
+    );
+  }, []);
 
   return (
     <section
@@ -385,44 +321,81 @@ const Projects = () => {
         <SectionHeader
           label="Selected Work"
           title={<>Engineered Systems & <span className="gradient-text">Featured Projects</span></>}
-          subtitle="A curated showcase of production web applications, autonomous AI agents, and intelligent backend workflows."
+          subtitle="Drag, use arrows, or scroll over the stack to explore each project."
         />
 
-        {/* Balanced 3-Column Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
-        >
-          {projects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              onSelect={setSelected}
-            />
-          ))}
-        </motion.div>
-
-        {/* Global GitHub CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="text-center mt-14"
-        >
-          <a
-            href="https://github.com/Jaithra2104"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-secondary inline-flex items-center gap-2 text-sm py-3 px-6"
+        {/* Two-column layout: Left = DepthCarousel, Right = Open reserved space for upcoming animation */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* LEFT: 3D DepthCarousel Project Stack */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6 flex flex-col items-center"
           >
-            <FiGithub size={16} />
-            <span>Explore full repository archive on GitHub</span>
-          </a>
-        </motion.div>
+            <div className="w-full h-[460px] sm:h-[490px] relative">
+              <DepthCarousel
+                items={carouselItems}
+                depth={220}
+                spread={90}
+                tilt={22}
+                tiltDirection="right"
+                perspective={1400}
+                visibleCards={4}
+                falloff={0.2}
+                blur={6}
+                autoplay={false}
+                loop
+                cardWidth={290}
+                cardHeight={375}
+                radius={20}
+                tint="#0f172a"
+                duration={700}
+                ease="power3.out"
+                autoplayDelay={3200}
+                showControls
+                showIndicators
+                onChange={setActiveIndex}
+                onCardSelect={handleCardSelect}
+                renderCardOverlay={renderCardOverlay}
+              />
+            </div>
+
+            {/* Compact action bar synced to active project */}
+            {activeProject && (
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setSelected(activeProject)}
+                  className="btn-primary text-xs py-2.5 px-5"
+                >
+                  <span>Explore {activeProject.title.split(' — ')[0]}</span>
+                  <FiArrowRight size={13} />
+                </button>
+
+                {activeProject.github && (
+                  <a
+                    href={activeProject.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-secondary text-xs py-2.5 px-5"
+                  >
+                    <FiGithub size={14} />
+                    <span>Source Code</span>
+                  </a>
+                )}
+              </div>
+            )}
+          </motion.div>
+
+          {/* RIGHT: Clean open reserved space for user's upcoming animation */}
+          <div
+            id="projects-right-slot"
+            className="lg:col-span-6 min-h-[260px] lg:min-h-[460px] w-full flex items-center justify-center"
+            aria-label="Reserved space for project showcase panel"
+          />
+        </div>
       </div>
 
       {/* Case Study Modal Dialog */}
