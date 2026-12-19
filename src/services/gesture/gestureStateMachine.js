@@ -37,6 +37,27 @@ export class GestureStateMachine {
 
   update(hasHand, detectedGesture, nowMs) {
     if (this.state === GESTURE_STATES.PAUSED) {
+      if (
+        hasHand &&
+        detectedGesture === GESTURE_TYPES.CLOSED_FIST &&
+        nowMs >= this.cooldownUntil
+      ) {
+        if (this.candidateGesture === GESTURE_TYPES.CLOSED_FIST) {
+          this.candidateFrames += 1;
+        } else {
+          this.candidateGesture = GESTURE_TYPES.CLOSED_FIST;
+          this.candidateFrames = 1;
+        }
+        if (this.candidateFrames >= GESTURE_CONFIG.stateMachine.fistHoldFrames) {
+          this.cooldownUntil = nowMs + GESTURE_CONFIG.stateMachine.cooldownMs;
+          this.candidateGesture = GESTURE_TYPES.NONE;
+          this.candidateFrames = 0;
+          return { state: this.state, confirmedGesture: GESTURE_TYPES.CLOSED_FIST };
+        }
+      } else {
+        this.candidateGesture = GESTURE_TYPES.NONE;
+        this.candidateFrames = 0;
+      }
       return { state: this.state, confirmedGesture: GESTURE_TYPES.NONE };
     }
 

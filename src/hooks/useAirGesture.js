@@ -274,13 +274,20 @@ export function useAirGesture({ pageOrder, activePageIndex, onNavigate }) {
             }
             break;
           case GESTURE_TYPES.CLOSED_FIST:
-            stateMachineRef.current.pause();
-            airMouseRef.current.reset();
-            setCursor(HIDDEN_CURSOR);
-            setHoverLabel('');
-            setIsPaused(true);
-            setLastAction('Gesture Control Paused');
-            setStatusMessage('Gesture Control Paused');
+            if (stateMachineRef.current.state === GESTURE_STATES.PAUSED) {
+              stateMachineRef.current.resume();
+              setIsPaused(false);
+              setLastAction('Resumed gestures');
+              setStatusMessage('Ready for interaction');
+            } else {
+              stateMachineRef.current.pause();
+              airMouseRef.current.reset();
+              setCursor(HIDDEN_CURSOR);
+              setHoverLabel('');
+              setIsPaused(true);
+              setLastAction('Gesture Control Paused');
+              setStatusMessage('Gesture Control Paused');
+            }
             break;
           case GESTURE_TYPES.GOODBYE_WAVE:
             setLastAction('GOODBYE! Gesture Control Deactivated');
