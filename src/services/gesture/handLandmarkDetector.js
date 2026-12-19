@@ -7,7 +7,6 @@ import { GESTURE_CONFIG } from './gestureConfig';
 export class HandLandmarkDetector {
   constructor() {
     this.handLandmarker = null;
-    this.faceLandmarker = null;
     this.isInitializing = false;
     this.isInferring = false;
     this.lastVideoTime = -1;
@@ -22,7 +21,7 @@ export class HandLandmarkDetector {
     this.isInitializing = true;
     try {
       const vision = await import('@mediapipe/tasks-vision');
-      const { FilesetResolver, HandLandmarker, FaceLandmarker } = vision;
+      const { FilesetResolver, HandLandmarker } = vision;
 
       const filesetResolver = await Promise.race([
         FilesetResolver.forVisionTasks(GESTURE_CONFIG.model.wasmBaseUrl),
@@ -61,22 +60,6 @@ export class HandLandmarkDetector {
         ]);
       }
 
-      // Initialize FaceLandmarker for eyeball cursor & 3-blink click
-      try {
-        this.faceLandmarker = await FaceLandmarker.createFromOptions(filesetResolver, {
-          baseOptions: {
-            modelAssetPath: GESTURE_CONFIG.model.faceModelAssetPath,
-            delegate: 'CPU',
-          },
-          runningMode: 'VIDEO',
-          numFaces: 1,
-          outputFaceBlendshapes: true,
-        });
-      } catch (faceErr) {
-        console.warn('[AirGesture] FaceLandmarker unavailable, eye tracking disabled:', faceErr);
-        this.faceLandmarker = null;
-      }
-
       return this.handLandmarker;
     } catch (err) {
       console.error('[AirGesture] Model init error:', err);
@@ -105,15 +88,8 @@ export class HandLandmarkDetector {
     this.lastVideoTime = videoElement.currentTime;
 
     try {
-      const handResult = this.handLandmarker.detectForVideo(videoElement, timestampMs);
-      const faceResult = this.faceLandmarker
-        ? this.faceLandmarker.detectForVideo(videoElement, timestampMs)
-        : null;
-      return {
-        landmarks: handResult?.landmarks || [],
-        faceLandmarks: faceResult?.faceLandmarks || [],
-        faceBlendshapes: faceResult?.faceBlendshapes || [],
-      };
+      const result = this.handLandmarker.detectForVideo(videoElement, timestampMs);
+      return result;
     } catch {
       return null;
     } finally {
@@ -129,14 +105,6 @@ export class HandLandmarkDetector {
         // Ignore close errors during teardown
       }
       this.handLandmarker = null;
-    }
-    if (this.faceLandmarker) {
-      try {
-        this.faceLandmarker.close();
-      } catch {
-        // Ignore close errors during teardown
-      }
-      this.faceLandmarker = null;
     }
     this.isInitializing = false;
     this.isInferring = false;

@@ -23,12 +23,6 @@ const GUIDE_ITEMS = [
     hint: 'Show an open palm to keep your hand ready.',
   },
   {
-    type: GESTURE_TYPES.PINCH,
-    label: 'Eye Gaze + 3 Blinks',
-    action: 'Air Mouse & Click',
-    hint: 'Look to move cursor. Blink 3 times to click.',
-  },
-  {
     type: GESTURE_TYPES.CLOSED_FIST,
     label: 'Closed Fist',
     action: 'Pause',

@@ -10,7 +10,6 @@ import { GestureRecognizer } from '../services/gesture/gestureRecognizer';
 import { GestureStateMachine } from '../services/gesture/gestureStateMachine';
 import { GestureActionExecutor } from '../services/gesture/gestureActionExecutor';
 import { AirMouseController } from '../services/gesture/airMouseController';
-import { EyeTracker } from '../services/gesture/eyeTracker';
 
 const ERROR_MESSAGES = {
   UNSUPPORTED_BROWSER: 'Your browser does not support webcam access.',
@@ -51,7 +50,6 @@ export function useAirGesture({ pageOrder, activePageIndex, onNavigate }) {
   const recognizerRef = useRef(new GestureRecognizer());
   const stateMachineRef = useRef(new GestureStateMachine());
   const airMouseRef = useRef(new AirMouseController());
-  const eyeTrackerRef = useRef(new EyeTracker());
 
   const activePageIndexRef = useRef(activePageIndex);
   activePageIndexRef.current = activePageIndex;
@@ -100,7 +98,6 @@ export function useAirGesture({ pageOrder, activePageIndex, onNavigate }) {
     recognizerRef.current.reset();
     stateMachineRef.current.reset();
     airMouseRef.current.reset();
-    eyeTrackerRef.current.reset();
     lastUiGestureRef.current = GESTURE_TYPES.NONE;
     lastUiHandRef.current = false;
     slowFramesRef.current = 0;
@@ -150,39 +147,6 @@ export function useAirGesture({ pageOrder, activePageIndex, onNavigate }) {
       }
 
       if (!result) return;
-
-      // Eye-tracking Air Mouse + 3-Blink Click (runs when not paused)
-      if (stateMachineRef.current.state !== GESTURE_STATES.PAUSED) {
-        const eye = eyeTrackerRef.current.process(
-          result.faceLandmarks,
-          result.faceBlendshapes,
-          nowMs
-        );
-        if (eye.hasFace) {
-          const pos = airMouseRef.current.updatePosition(eye.gazeX, eye.gazeY, nowMs);
-          let justClicked = false;
-          if (eye.tripleBlink && pos.hoveredTarget) {
-            if (executorRef.current.clickTarget(pos.hoveredTarget)) {
-              justClicked = true;
-              setLastAction(`Blink-clicked: ${pos.hoverLabel}`);
-              setStatusMessage(`Clicked: ${pos.hoverLabel}`);
-            }
-          }
-          setCursor({
-            visible: true,
-            x: pos.x,
-            y: pos.y,
-            isHovering: Boolean(pos.hoveredTarget),
-            isStable: pos.isStable,
-            justClicked,
-          });
-          setHoverLabel(pos.hoverLabel);
-        } else {
-          airMouseRef.current.reset();
-          setCursor(HIDDEN_CURSOR);
-          setHoverLabel('');
-        }
-      }
 
       const hasHand = Boolean(result.landmarks && result.landmarks.length > 0);
       if (hasHand !== lastUiHandRef.current) {
