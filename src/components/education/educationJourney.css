@@ -1,0 +1,550 @@
+/* ─── Curved Educational Journey — Scoped Styles ────────────────────────── */
+/* Inherits existing Alabaster & Sapphire tokens from src/index.css         */
+
+.edu-journey {
+  position: relative;
+  width: 100%;
+  padding-top: 5.75rem;
+  padding-bottom: 4.5rem;
+  color: var(--text-primary, #0f172a);
+}
+
+@media (min-width: 768px) {
+  .edu-journey {
+    padding-top: 6.25rem;
+    padding-bottom: 5.5rem;
+  }
+}
+
+.edu-journey__container {
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .edu-journey__container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+/* Header */
+.edu-journey__header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.edu-journey__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 0.875rem;
+}
+
+.edu-journey__eyebrow-line {
+  width: 1.5rem;
+  height: 1px;
+  background: var(--accent, #2563eb);
+}
+
+.edu-journey__eyebrow-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent, #2563eb);
+}
+
+.edu-journey__title {
+  font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: var(--text-primary, #0f172a);
+  margin-bottom: 0.875rem;
+}
+
+.edu-journey__title-accent {
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 52%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.edu-journey__subtitle {
+  max-width: 38rem;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-secondary, #475569);
+}
+
+/* Quick progress strip */
+.edu-journey__meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.edu-journey__step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.375rem 0.8rem;
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary, #475569);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  cursor: pointer;
+  transition: all 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.edu-journey__step-pill:hover {
+  border-color: rgba(37, 99, 235, 0.4);
+  color: var(--accent, #2563eb);
+}
+
+.edu-journey__step-pill:focus-visible {
+  outline: 2px solid var(--accent, #2563eb);
+  outline-offset: 2px;
+}
+
+.edu-journey__step-pill--active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+  box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.3);
+}
+
+.edu-journey__step-pill--active:hover {
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.edu-journey__step-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #cbd5e1;
+  transition: background 200ms ease;
+}
+
+.edu-journey__step-pill--completed .edu-journey__step-dot {
+  background: #10b981;
+}
+
+.edu-journey__step-pill--active .edu-journey__step-dot {
+  background: #60a5fa;
+}
+
+/* Winding Timeline Stage */
+.edu-journey__stage {
+  position: relative;
+  width: 100%;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.edu-journey__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 1;
+}
+
+.edu-journey__path-base {
+  fill: none;
+  stroke: rgba(15, 23, 42, 0.12);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 5 6;
+}
+
+.edu-journey__path-progress {
+  fill: none;
+  stroke: url(#eduJourneyGradient);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  will-change: stroke-dashoffset;
+}
+
+.edu-journey__path-glow {
+  fill: none;
+  stroke: rgba(37, 99, 235, 0.14);
+  stroke-width: 7;
+  stroke-linecap: round;
+  will-change: stroke-dashoffset;
+}
+
+/* Milestone Rows */
+.edu-journey__list {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .edu-journey__list {
+    gap: 2.75rem;
+  }
+}
+
+.edu-journey__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 152px;
+}
+
+/* Mobile: all cards aligned neatly on the right side of the left-lane curve */
+.edu-journey__card-slot {
+  width: calc(100% - 56px);
+  margin-left: 56px;
+}
+
+/* Tablet & Desktop: alternating balanced left / right layout around central curved path */
+@media (min-width: 640px) {
+  .edu-journey__row {
+    justify-content: flex-start;
+  }
+
+  .edu-journey__row--right {
+    justify-content: flex-end;
+  }
+
+  .edu-journey__card-slot {
+    width: calc(50% - 52px);
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .edu-journey__card-slot {
+    width: calc(50% - 84px);
+  }
+}
+
+/* Circular Milestone Node pinned directly onto the SVG curve */
+.edu-milestone {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.edu-milestone:focus-visible .edu-milestone__core {
+  box-shadow:
+    0 0 0 3px #ffffff,
+    0 0 0 5px var(--accent, #2563eb);
+}
+
+.edu-milestone__ring {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: rgba(37, 99, 235, 0.12);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 280ms ease, transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.edu-milestone__core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  color: #64748b;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  transition:
+    transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 260ms ease;
+}
+
+/* Completed state */
+.edu-milestone--completed .edu-milestone__core {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #059669;
+}
+
+/* Active state */
+.edu-milestone--active .edu-milestone__core,
+.edu-milestone--selected .edu-milestone__core {
+  background: var(--accent, #2563eb);
+  border-color: #ffffff;
+  color: #ffffff;
+  transform: scale(1.2);
+  box-shadow:
+    0 0 0 2px rgba(37, 99, 235, 0.32),
+    0 6px 14px -4px rgba(37, 99, 235, 0.42);
+}
+
+.edu-milestone--active .edu-milestone__ring,
+.edu-milestone--selected .edu-milestone__ring {
+  opacity: 1;
+  transform: scale(1.18);
+}
+
+/* Hovered state */
+.edu-milestone--hovered .edu-milestone__core,
+.edu-milestone:hover .edu-milestone__core {
+  transform: scale(1.18);
+  border-color: var(--accent, #2563eb);
+  box-shadow:
+    0 0 0 4px rgba(37, 99, 235, 0.14),
+    0 6px 14px -4px rgba(37, 99, 235, 0.28);
+}
+
+.edu-milestone--hovered .edu-milestone__ring,
+.edu-milestone:hover .edu-milestone__ring {
+  opacity: 0.9;
+  transform: scale(1.08);
+}
+
+/* Subtle connector line linking card toward node on tablet/desktop */
+.edu-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 1.375rem;
+  padding: 1.35rem 1.45rem;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 8px 22px -10px rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+  transition:
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms ease,
+    box-shadow 260ms ease,
+    background-color 240ms ease;
+}
+
+.edu-card:hover,
+.edu-card--hovered {
+  transform: translateY(-3px);
+  border-color: rgba(37, 99, 235, 0.34);
+  box-shadow:
+    0 16px 32px -12px rgba(15, 23, 42, 0.12),
+    0 4px 12px -4px rgba(37, 99, 235, 0.1);
+}
+
+.edu-card--active,
+.edu-card--selected {
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow:
+    0 0 0 1px rgba(37, 99, 235, 0.12),
+    0 18px 36px -14px rgba(37, 99, 235, 0.16);
+}
+
+.edu-card--selected {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+}
+
+.edu-card:focus-visible {
+  outline: 2px solid var(--accent, #2563eb);
+  outline-offset: 2px;
+}
+
+.edu-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.edu-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.edu-card__index {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent, #2563eb);
+  background: rgba(37, 99, 235, 0.08);
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+}
+
+.edu-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+}
+
+.edu-card__status--ongoing {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+.edu-card__status--completed {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
+}
+
+.edu-card__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: currentColor;
+}
+
+.edu-card__duration {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-muted, #64748b);
+}
+
+.edu-card__title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.edu-card__logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.edu-card__qualification {
+  font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--text-primary, #0f172a);
+}
+
+.edu-card__specialization {
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent, #2563eb);
+  margin-top: 0.15rem;
+}
+
+.edu-card__institution {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary, #475569);
+  margin-top: 0.35rem;
+  margin-bottom: 0.65rem;
+}
+
+.edu-card__description {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #475569);
+}
+
+.edu-card__details {
+  overflow: hidden;
+}
+
+.edu-card__achievements {
+  margin-top: 0.875rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.edu-card__achievement {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #334155;
+}
+
+.edu-card__achievement-icon {
+  color: var(--accent, #2563eb);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.edu-card__hint {
+  margin-top: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 500;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .edu-milestone__core,
+  .edu-milestone__ring,
+  .edu-card,
+  .edu-journey__step-pill {
+    transition: none;
+  }
+}
