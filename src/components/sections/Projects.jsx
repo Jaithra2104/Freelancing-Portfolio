@@ -405,28 +405,28 @@ const Projects = () => {
       aria-label="Featured projects by Jaithra Addepalli"
       className="section-padding relative"
     >
-      <div className="container-custom">
+      <div className="max-w-[1360px] mx-auto px-6">
         <SectionHeader
           label="Selected Work"
           title={<>Engineered Systems & <span className="gradient-text">Featured Projects</span></>}
           subtitle="Cycle through projects on the left — the interactive folder on the right updates automatically with links, screenshots, and video demos."
         />
 
-        {/* Connected two-column showcase: Left = DepthCarousel, Right = Synced FolderFloat */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        {/* Connected two-column showcase: Left = Larger DepthCarousel, Right = Larger Synced FolderFloat */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
           {/* LEFT: 3D DepthCarousel Project Stack */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 flex flex-col items-center"
+            className="lg:col-span-7 flex flex-col items-center"
           >
-            <div className="w-full h-[440px] sm:h-[470px] relative">
+            <div className="w-full h-[500px] sm:h-[560px] relative">
               <DepthCarousel
                 items={carouselItems}
-                depth={220}
-                spread={90}
+                depth={230}
+                spread={108}
                 tilt={22}
                 tiltDirection="right"
                 perspective={1400}
@@ -435,9 +435,9 @@ const Projects = () => {
                 blur={6}
                 autoplay={false}
                 loop
-                cardWidth={285}
-                cardHeight={365}
-                radius={20}
+                cardWidth={340}
+                cardHeight={440}
+                radius={22}
                 tint="#0f172a"
                 duration={700}
                 ease="power3.out"
@@ -454,7 +454,7 @@ const Projects = () => {
           {/* RIGHT: Live-connected FolderFloat with Explore, GitHub, Live, Screenshots & Videos */}
           <div
             id="projects-right-slot"
-            className="lg:col-span-6 w-full flex flex-col items-center justify-end min-h-[380px] sm:min-h-[430px] pt-36 pb-6 relative"
+            className="lg:col-span-5 w-full flex flex-col items-center justify-end min-h-[420px] sm:min-h-[480px] pt-40 pb-6 relative"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -481,11 +481,11 @@ const Projects = () => {
                   itemColor="#ffffff"
                   itemTextColor="#0f172a"
                   labelColor="#ffffff"
-                  width={224}
-                  height={156}
-                  radius={16}
-                  spread={185}
-                  lift={42}
+                  width={260}
+                  height={182}
+                  radius={18}
+                  spread={205}
+                  lift={48}
                   tilt={7}
                   flapAngle={36}
                   restAngle={16}
