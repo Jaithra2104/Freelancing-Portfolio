@@ -62,6 +62,7 @@ export class HandLandmarkDetector {
 
       return this.handLandmarker;
     } catch (err) {
+      console.error('[AirGesture] Model init error:', err);
       this.handLandmarker = null;
       throw new Error('MODEL_INIT_FAILED', { cause: err });
     } finally {
