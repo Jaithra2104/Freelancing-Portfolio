@@ -9,7 +9,9 @@ void main() {
   gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
 }`;
 
-// Vertical WebGL2 liquid-glass lens wipe adapted directly from LiquidDrag's shader math
+// Horizontal WebGL2 liquid-glass lens wipe faithful to LiquidDrag's exact shader math:
+// direction > 0 (scroll down / next) sweeps RIGHT -> LEFT
+// direction < 0 (scroll up / prev) sweeps LEFT -> RIGHT
 const fragment = `#version 300 es
 precision highp float;
 in vec2 uv;
@@ -26,38 +28,43 @@ void main() {
   float amount = smoothstep(0.0, 0.16, min(progress, 1.0 - progress));
   float speed = clamp(velocity, -3.0, 3.0);
 
-  // Move vertically: direction > 0 sweeps bottom -> top (next page), < 0 sweeps top -> bottom (prev page)
-  float axis = direction > 0.0 ? (1.0 - uv.y) : uv.y;
-  float xCentered = uv.x - 0.5;
-  float bow = bell(xCentered * 2.9);
-  float curl = cos(uv.x * 6.28 - 0.45) * 0.018;
+  // Horizontal axis matching LiquidDrag:
+  // direction > 0 moves right -> left (1.22 -> -0.22)
+  // direction < 0 moves left -> right (-0.22 -> 1.22)
+  float y = uv.y - 0.5;
+  float bow = bell(y * 3.45);
+  float curl = cos(uv.y * 6.28 - 0.45) * 0.017;
+  float edge = direction > 0.0
+    ? (1.22 - 1.44 * progress)
+    : (-0.22 + 1.44 * progress);
+  edge += amount * (curl + 0.035 * speed - 0.185 * tanh(speed * 0.62) * bow);
 
-  // Sweep edge from -0.22 to +1.22 so the full liquid curtain passes cleanly off-screen
-  float edge = -0.22 + 1.44 * progress + amount * (curl + 0.03 * speed - 0.13 * tanh(speed * 0.6) * bow);
-  float d = axis - edge;
-  float w = 1.0 + 0.08 * sin(uv.x * 5.4 - progress * 4.0) - 0.14 * bow;
-  float dist = d / w;
+  float d = uv.x - edge;
+  float w = 1.0 + 0.08 * sin(uv.y * 5.4 - progress * 4.0) - 0.16 * bow;
+  float x = d / w;
 
-  float lens = bell(dist * (12.0 + 2.0 * bow));
-  float band = bell(dist * 4.8);
-  float ridge = dist + 0.021 * cos(uv.x * 6.28) + 0.008 + 0.008 * sin(uv.x * 14.0);
+  float lens = bell(x * (14.0 + 2.0 * bow));
+  float band = bell(x * 5.2);
+  float ridge = x + 0.023 * cos(uv.y * 6.28) + 0.008 + 0.008 * sin(uv.y * 14.0);
 
-  // Subtle pastel chromatic dispersion & specular highlights across the liquid glass crest
-  float glint = smoothstep(-1.2, 1.2, speed);
-  float gleam = 0.24 * bell(ridge * 54.0) + 0.11 * bell(ridge * 28.0);
-  gleam += mix(0.22, 0.04, glint) * bell((ridge + 0.08) * 76.0);
-  gleam += mix(0.05, 0.22, glint) * bell((ridge - 0.12) * 78.0);
+  // Specular highlights & chromatic dispersion along the vertical glass crest
+  float glint = smoothstep(-1.25, 1.25, speed);
+  float gleam = 0.24 * bell(ridge * 58.0) + 0.11 * bell(ridge * 30.0);
+  gleam += mix(0.23, 0.035, glint) * bell((ridge + 0.083) * 84.0);
+  gleam += mix(0.052, 0.223, glint) * bell((ridge - 0.134) * 86.0);
+  gleam += 0.075 * bell((ridge - 0.207) * 50.0) + 0.061 * bell((ridge + 0.174) * 42.0);
 
-  // Soft tinted liquid curtain that conceals the midpoint page swap smoothly
-  vec3 tint = mix(fromColor, toColor, smoothstep(-0.18, 0.18, -dist));
-  vec3 glassColor = tint + amount * (gleam * (1.0 - tint * 0.52) + 0.11 * band * (1.0 - tint));
+  // Blend incoming/outgoing pastel page tints across the curved glass lens
+  float mixSide = direction > 0.0 ? smoothstep(-0.18, 0.18, x) : smoothstep(-0.18, 0.18, -x);
+  vec3 tint = mix(fromColor, toColor, mixSide);
+  vec3 glassColor = tint + amount * (gleam * (1.0 - tint * 0.52) + 0.12 * band * (1.0 - tint));
 
-  // Add subtle RGB prism fringe on the crest edge
-  glassColor.r += 0.045 * bell((ridge + 0.055) * 44.0) * amount;
-  glassColor.b += 0.065 * bell((ridge - 0.055) * 44.0) * amount;
+  // Subtle horizontal RGB prism fringe on the crest edge
+  glassColor.r += 0.05 * bell((ridge + 0.055) * 46.0) * amount;
+  glassColor.b += 0.07 * bell((ridge - 0.055) * 46.0) * amount;
 
   float envelope = smoothstep(0.0, 0.12, progress) * smoothstep(1.0, 0.88, progress);
-  float coreMask = smoothstep(0.38, 0.02, abs(dist));
+  float coreMask = smoothstep(0.38, 0.02, abs(x));
   float alpha = clamp((coreMask * 0.96 + gleam * 0.42 + lens * 0.12) * envelope, 0.0, 0.98);
 
   fragColor = vec4(glassColor * alpha, alpha);
@@ -119,6 +126,7 @@ export default function LiquidVerticalDeck({
     activeIndex,
   });
   const [overlayVisible, setOverlayVisible] = useState(false);
+  const [lastDir, setLastDir] = useState(1);
 
   const count = pages.length;
 
@@ -139,6 +147,7 @@ export default function LiquidVerticalDeck({
 
       const applySwap = () => {
         stateRef.current.activeIndex = clamped;
+        setLastDir(direction);
         onIndexChange?.(clamped);
         if (pageRef.current) {
           pageRef.current.scrollTop = 0;
@@ -261,15 +270,16 @@ export default function LiquidVerticalDeck({
 
     const handleWheel = (e) => {
       if (isModalOpen() || stateRef.current.animating) return;
-      // Ignore horizontal wheel gestures
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       const el = pageRef.current;
       if (!el) return;
 
-      const deltaY = e.deltaY;
-      if (deltaY > 0 && atBottom(el) && stateRef.current.activeIndex < count - 1) {
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (delta === 0) return;
+      const isHorizontalWheel = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+
+      if (delta > 0 && (isHorizontalWheel || atBottom(el)) && stateRef.current.activeIndex < count - 1) {
         e.preventDefault();
-        stateRef.current.wheelAccum += deltaY;
+        stateRef.current.wheelAccum += delta;
         clearTimeout(stateRef.current.wheelResetTimer);
         stateRef.current.wheelResetTimer = setTimeout(() => {
           stateRef.current.wheelAccum = 0;
@@ -278,9 +288,9 @@ export default function LiquidVerticalDeck({
           stateRef.current.wheelAccum = 0;
           runTransition(stateRef.current.activeIndex + 1, 1);
         }
-      } else if (deltaY < 0 && atTop(el) && stateRef.current.activeIndex > 0) {
+      } else if (delta < 0 && (isHorizontalWheel || atTop(el)) && stateRef.current.activeIndex > 0) {
         e.preventDefault();
-        stateRef.current.wheelAccum += deltaY;
+        stateRef.current.wheelAccum += delta;
         clearTimeout(stateRef.current.wheelResetTimer);
         stateRef.current.wheelResetTimer = setTimeout(() => {
           stateRef.current.wheelAccum = 0;
@@ -311,14 +321,23 @@ export default function LiquidVerticalDeck({
       stateRef.current.touchStartY = null;
       stateRef.current.touchStartX = null;
 
-      if (Math.abs(dx) > Math.abs(dy) || Math.abs(dy) < 55) return;
       const el = pageRef.current;
       if (!el) return;
 
-      if (dy > 0 && atBottom(el) && stateRef.current.activeIndex < count - 1) {
-        runTransition(stateRef.current.activeIndex + 1, 1);
-      } else if (dy < 0 && atTop(el) && stateRef.current.activeIndex > 0) {
-        runTransition(stateRef.current.activeIndex - 1, -1);
+      if (Math.abs(dy) >= Math.abs(dx)) {
+        if (Math.abs(dy) < 55) return;
+        if (dy > 0 && atBottom(el) && stateRef.current.activeIndex < count - 1) {
+          runTransition(stateRef.current.activeIndex + 1, 1);
+        } else if (dy < 0 && atTop(el) && stateRef.current.activeIndex > 0) {
+          runTransition(stateRef.current.activeIndex - 1, -1);
+        }
+      } else {
+        if (Math.abs(dx) < 55) return;
+        if (dx > 0 && stateRef.current.activeIndex < count - 1) {
+          runTransition(stateRef.current.activeIndex + 1, 1);
+        } else if (dx < 0 && stateRef.current.activeIndex > 0) {
+          runTransition(stateRef.current.activeIndex - 1, -1);
+        }
       }
     };
 
@@ -328,12 +347,12 @@ export default function LiquidVerticalDeck({
       const el = pageRef.current;
       if (!el) return;
 
-      if (e.key === 'PageDown' || (e.key === 'ArrowDown' && atBottom(el))) {
+      if (e.key === 'PageDown' || e.key === 'ArrowRight' || (e.key === 'ArrowDown' && atBottom(el))) {
         if (stateRef.current.activeIndex < count - 1) {
           e.preventDefault();
           runTransition(stateRef.current.activeIndex + 1, 1);
         }
-      } else if (e.key === 'PageUp' || (e.key === 'ArrowUp' && atTop(el))) {
+      } else if (e.key === 'PageUp' || e.key === 'ArrowLeft' || (e.key === 'ArrowUp' && atTop(el))) {
         if (stateRef.current.activeIndex > 0) {
           e.preventDefault();
           runTransition(stateRef.current.activeIndex - 1, -1);
@@ -387,7 +406,9 @@ export default function LiquidVerticalDeck({
       <div
         ref={pageRef}
         key={current.id}
-        className="liquid-deck__page relative z-10"
+        className={`liquid-deck__page relative z-10 ${
+          lastDir > 0 ? 'liquid-deck__page--next' : 'liquid-deck__page--prev'
+        }`}
         aria-label={current.label}
       >
         <div className="liquid-deck__inner">{current.content}</div>
