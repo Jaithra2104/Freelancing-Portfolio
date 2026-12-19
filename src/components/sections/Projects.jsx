@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FiGithub,
@@ -7,13 +7,26 @@ import {
   FiX,
   FiCheckCircle,
   FiImage,
+  FiPlayCircle,
+  FiCompass,
 } from 'react-icons/fi';
 import SectionHeader from '../ui/SectionHeader';
 import DepthCarousel from '../ui/DepthCarousel';
+import FolderFloat from '../ui/FolderFloat';
 import { projects } from '../../data/projects';
 
-// Case Study & Interactive Media Modal
-const CaseStudyPanel = ({ project, onClose }) => {
+const FOLDER_THEMES = {
+  1: { back: '#312e81', front: '#4f46e5' }, // Friday — Indigo
+  2: { back: '#1e3a8a', front: '#2563eb' }, // Taskora — Sapphire
+  3: { back: '#0c4a6e', front: '#0284c7' }, // Smart Rank — Ocean
+};
+
+// Case Study & Interactive Media Modal (supports deep-jumping to Video or Screenshots)
+const CaseStudyPanel = ({ project, initialSection = null, onClose }) => {
+  const modalBodyRef = useRef(null);
+  const videoRef = useRef(null);
+  const screenshotsRef = useRef(null);
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -31,6 +44,18 @@ const CaseStudyPanel = ({ project, onClose }) => {
     };
   }, [onClose]);
 
+  useEffect(() => {
+    if (!initialSection) return;
+    const timer = setTimeout(() => {
+      if (initialSection === 'video' && videoRef.current) {
+        videoRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (initialSection === 'screenshots' && screenshotsRef.current) {
+        screenshotsRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 220);
+    return () => clearTimeout(timer);
+  }, [initialSection, project]);
+
   if (!project) return null;
 
   return (
@@ -46,6 +71,7 @@ const CaseStudyPanel = ({ project, onClose }) => {
 
       {/* Modal Dialog */}
       <motion.div
+        ref={modalBodyRef}
         initial={{ opacity: 0, y: 32, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 20, scale: 0.98 }}
@@ -137,7 +163,7 @@ const CaseStudyPanel = ({ project, onClose }) => {
 
         {/* Video Demonstration Player */}
         {project.video && (
-          <div className="mb-6">
+          <div ref={videoRef} className="mb-6 scroll-mt-6">
             <h3 className="font-mono text-xs uppercase font-bold tracking-wider text-slate-900 mb-3">
               Video Walkthrough & Demonstration
             </h3>
@@ -172,7 +198,7 @@ const CaseStudyPanel = ({ project, onClose }) => {
 
         {/* Implementation Views Gallery */}
         {project.screenshots && project.screenshots.length > 0 && (
-          <div className="mb-6">
+          <div ref={screenshotsRef} className="mb-6 scroll-mt-6">
             <h3 className="font-mono text-xs uppercase font-bold tracking-wider text-slate-900 mb-3">
               Implementation Views
             </h3>
@@ -257,7 +283,7 @@ const CaseStudyPanel = ({ project, onClose }) => {
 };
 
 const Projects = () => {
-  const [selected, setSelected] = useState(null);
+  const [modalState, setModalState] = useState({ project: null, section: null });
   const [activeIndex, setActiveIndex] = useState(0);
 
   const carouselItems = useMemo(
@@ -272,10 +298,72 @@ const Projects = () => {
   );
 
   const activeProject = projects[activeIndex] || projects[0];
+  const shortTitle = activeProject.title.split(' — ')[0];
+  const folderTheme = FOLDER_THEMES[activeProject.id] || { back: '#1e3a8a', front: '#2563eb' };
 
-  const handleCardSelect = useCallback((_, item) => {
-    if (item?.project) setSelected(item.project);
+  const openProjectModal = useCallback((project, section = null) => {
+    setModalState({ project, section });
   }, []);
+
+  const closeModal = useCallback(() => {
+    setModalState({ project: null, section: null });
+  }, []);
+
+  const handleCardSelect = useCallback(
+    (_, item) => {
+      if (item?.project) openProjectModal(item.project, null);
+    },
+    [openProjectModal]
+  );
+
+  // Connected floating folder items for the currently selected project
+  const folderItems = useMemo(
+    () => [
+      { label: 'Explore', value: 'explore', icon: <FiCompass size={13} /> },
+      { label: 'GitHub', value: 'github', icon: <FiGithub size={13} /> },
+      {
+        label: activeProject.live ? 'Live Link' : 'Live Preview',
+        value: 'live',
+        icon: <FiExternalLink size={13} />,
+      },
+      {
+        label: `Screenshots (${activeProject.screenshots?.length || 0})`,
+        value: 'screenshots',
+        icon: <FiImage size={13} />,
+      },
+      {
+        label: 'Videos',
+        value: 'video',
+        icon: <FiPlayCircle size={13} />,
+      },
+    ],
+    [activeProject]
+  );
+
+  const handleFolderSelect = useCallback(
+    (value) => {
+      if (value === 'explore') {
+        openProjectModal(activeProject, null);
+      } else if (value === 'github') {
+        if (activeProject.github) {
+          window.open(activeProject.github, '_blank', 'noopener,noreferrer');
+        } else {
+          openProjectModal(activeProject, null);
+        }
+      } else if (value === 'live') {
+        if (activeProject.live) {
+          window.open(activeProject.live, '_blank', 'noopener,noreferrer');
+        } else {
+          openProjectModal(activeProject, null);
+        }
+      } else if (value === 'screenshots') {
+        openProjectModal(activeProject, 'screenshots');
+      } else if (value === 'video') {
+        openProjectModal(activeProject, 'video');
+      }
+    },
+    [activeProject, openProjectModal]
+  );
 
   const renderCardOverlay = useCallback((item, _idx, isActive) => {
     const p = item.project;
@@ -321,11 +409,11 @@ const Projects = () => {
         <SectionHeader
           label="Selected Work"
           title={<>Engineered Systems & <span className="gradient-text">Featured Projects</span></>}
-          subtitle="Drag, use arrows, or scroll over the stack to explore each project."
+          subtitle="Cycle through projects on the left — the interactive folder on the right updates automatically with links, screenshots, and video demos."
         />
 
-        {/* Two-column layout: Left = DepthCarousel, Right = Open reserved space for upcoming animation */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        {/* Connected two-column showcase: Left = DepthCarousel, Right = Synced FolderFloat */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* LEFT: 3D DepthCarousel Project Stack */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -334,7 +422,7 @@ const Projects = () => {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 flex flex-col items-center"
           >
-            <div className="w-full h-[460px] sm:h-[490px] relative">
+            <div className="w-full h-[440px] sm:h-[470px] relative">
               <DepthCarousel
                 items={carouselItems}
                 depth={220}
@@ -347,8 +435,8 @@ const Projects = () => {
                 blur={6}
                 autoplay={false}
                 loop
-                cardWidth={290}
-                cardHeight={375}
+                cardWidth={285}
+                cardHeight={365}
                 radius={20}
                 tint="#0f172a"
                 duration={700}
@@ -361,49 +449,76 @@ const Projects = () => {
                 renderCardOverlay={renderCardOverlay}
               />
             </div>
-
-            {/* Compact action bar synced to active project */}
-            {activeProject && (
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setSelected(activeProject)}
-                  className="btn-primary text-xs py-2.5 px-5"
-                >
-                  <span>Explore {activeProject.title.split(' — ')[0]}</span>
-                  <FiArrowRight size={13} />
-                </button>
-
-                {activeProject.github && (
-                  <a
-                    href={activeProject.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-secondary text-xs py-2.5 px-5"
-                  >
-                    <FiGithub size={14} />
-                    <span>Source Code</span>
-                  </a>
-                )}
-              </div>
-            )}
           </motion.div>
 
-          {/* RIGHT: Clean open reserved space for user's upcoming animation */}
+          {/* RIGHT: Live-connected FolderFloat with Explore, GitHub, Live, Screenshots & Videos */}
           <div
             id="projects-right-slot"
-            className="lg:col-span-6 min-h-[260px] lg:min-h-[460px] w-full flex items-center justify-center"
-            aria-label="Reserved space for project showcase panel"
-          />
+            className="lg:col-span-6 w-full flex flex-col items-center justify-end min-h-[380px] sm:min-h-[430px] pt-36 pb-6 relative"
+          >
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeProject.id}
+                initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -12, scale: 0.96 }}
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                className="flex flex-col items-center"
+              >
+                <FolderFloat
+                  items={folderItems}
+                  label={shortTitle}
+                  sublabel={`${activeProject.category} · 5 links`}
+                  trigger="hover"
+                  defaultOpen
+                  closeOnSelect={false}
+                  physics
+                  drift={0.5}
+                  onSelect={handleFolderSelect}
+                  folderColor={folderTheme.back}
+                  frontColor={folderTheme.front}
+                  paperColor="#f8fafc"
+                  itemColor="#ffffff"
+                  itemTextColor="#0f172a"
+                  labelColor="#ffffff"
+                  width={224}
+                  height={156}
+                  radius={16}
+                  spread={185}
+                  lift={42}
+                  tilt={7}
+                  flapAngle={36}
+                  restAngle={16}
+                  openDuration={520}
+                  stagger={50}
+                  bounce={0.32}
+                />
+
+                {/* Minimal active project metadata caption beneath folder */}
+                <div className="mt-7 text-center max-w-sm">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-accent font-semibold mb-1">
+                    {activeProject.timeline} · {activeProject.metrics}
+                  </p>
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    {activeProject.tagline}
+                  </p>
+                  <p className="text-slate-400 font-mono text-[10px] mt-2">
+                    Drag the floating pills or click any option to open
+                  </p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
 
       {/* Case Study Modal Dialog */}
       <AnimatePresence>
-        {selected && (
+        {modalState.project && (
           <CaseStudyPanel
-            project={selected}
-            onClose={() => setSelected(null)}
+            project={modalState.project}
+            initialSection={modalState.section}
+            onClose={closeModal}
           />
         )}
       </AnimatePresence>
