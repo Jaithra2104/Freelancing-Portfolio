@@ -3,7 +3,7 @@ export default function CameraPreview({ videoRef, showPreview, isEnabled }) {
     <div
       className={
         showPreview && isEnabled
-          ? 'relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-slate-900 border border-surface-border'
+          ? 'relative w-28 sm:w-full aspect-[4/3] mx-auto rounded-xl overflow-hidden bg-slate-900 border border-surface-border'
           : 'sr-only'
       }
       aria-hidden={!showPreview || !isEnabled}

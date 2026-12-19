@@ -53,7 +53,7 @@ export default function AIAssistantWidget({
       {isOpen && (
         <aside
           aria-label="AI Portfolio Assistant"
-          className="fixed bottom-[max(6.75rem,calc(env(safe-area-inset-bottom)+5.75rem))] left-[max(1rem,env(safe-area-inset-left))] z-40 w-[min(360px,calc(100vw-2rem))] max-h-[min(68dvh,440px)] rounded-2xl bg-bg-glass backdrop-blur-xl border border-surface-border shadow-capsule p-3.5 text-text-primary flex flex-col gap-2.5"
+          className="fixed bottom-[max(6.75rem,calc(env(safe-area-inset-bottom)+5.75rem))] left-[max(1rem,env(safe-area-inset-left))] z-40 w-[min(300px,calc(100vw-2rem))] sm:w-[min(360px,calc(100vw-2rem))] max-h-[46dvh] sm:max-h-[min(68dvh,440px)] rounded-2xl bg-bg-glass backdrop-blur-xl border border-surface-border shadow-capsule p-3 sm:p-3.5 text-text-primary flex flex-col gap-2"
         >
           {/* Header */}
           <div className="flex items-center justify-between">
@@ -87,7 +87,7 @@ export default function AIAssistantWidget({
           {/* Messages */}
           <div
             ref={listRef}
-            className="max-h-60 overflow-y-auto space-y-2 pr-1 text-xs"
+            className="max-h-32 sm:max-h-56 overflow-y-auto space-y-2 pr-1 text-xs"
           >
             {messages.map((m) => (
               <div
