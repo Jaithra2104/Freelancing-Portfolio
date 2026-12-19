@@ -222,7 +222,7 @@ function App() {
               activeIndex={activePageIndex}
               onIndexChange={handlePageIndexChange}
               controlRef={deckRef}
-              duration={760}
+              duration={920}
               showRail
               showCounter
             />

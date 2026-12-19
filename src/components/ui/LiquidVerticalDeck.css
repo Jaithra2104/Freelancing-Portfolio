@@ -42,6 +42,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  padding-bottom: 5rem;
 }
 
 @keyframes deckSlideFromRight {
@@ -180,6 +181,57 @@
   border-radius: 999px;
   pointer-events: none;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.liquid-deck__edge-indicator {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 42;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.12);
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.liquid-deck__edge-indicator--bottom {
+  bottom: 1.25rem;
+}
+
+.liquid-deck__edge-indicator--top {
+  top: 5.1rem;
+}
+
+.liquid-deck__edge-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.liquid-deck__edge-track {
+  width: 120px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
+
+.liquid-deck__edge-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #4f46e5);
+  transition: width 70ms linear;
 }
 
 @media (max-width: 640px) {

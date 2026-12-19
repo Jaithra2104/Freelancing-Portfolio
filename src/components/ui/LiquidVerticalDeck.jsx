@@ -104,12 +104,16 @@ function hexToRgb(hex) {
  * Supports mouse wheel, touch swipe, keyboard Arrow/Page keys, side rail dots,
  * and programmatic `controlRef.current.goTo(index)`.
  */
+const WHEEL_THRESHOLD = 320;
+const EDGE_PAUSE_MS = 450;
+const POST_TRANSITION_LOCK_MS = 420;
+
 export default function LiquidVerticalDeck({
   pages = [],
   activeIndex = 0,
   onIndexChange,
   controlRef,
-  duration = 760,
+  duration = 920,
   showRail = true,
   showCounter = true,
   disabled = false,
@@ -118,6 +122,9 @@ export default function LiquidVerticalDeck({
   const canvasRef = useRef(null);
   const stateRef = useRef({
     animating: false,
+    lockUntil: 0,
+    edgeReachedAt: 0,
+    edgeSide: null, // 'top' | 'bottom' | null
     frame: 0,
     wheelAccum: 0,
     wheelResetTimer: null,
@@ -127,6 +134,7 @@ export default function LiquidVerticalDeck({
   });
   const [overlayVisible, setOverlayVisible] = useState(false);
   const [lastDir, setLastDir] = useState(1);
+  const [edgeHint, setEdgeHint] = useState(null); // { dir: 1 | -1, progress: 0..1 }
 
   const count = pages.length;
 
@@ -147,6 +155,10 @@ export default function LiquidVerticalDeck({
 
       const applySwap = () => {
         stateRef.current.activeIndex = clamped;
+        stateRef.current.wheelAccum = 0;
+        stateRef.current.edgeSide = null;
+        stateRef.current.edgeReachedAt = 0;
+        setEdgeHint(null);
         setLastDir(direction);
         onIndexChange?.(clamped);
         if (pageRef.current) {
@@ -220,6 +232,7 @@ export default function LiquidVerticalDeck({
         } else {
           stateRef.current.frame = 0;
           stateRef.current.animating = false;
+          stateRef.current.lockUntil = performance.now() + POST_TRANSITION_LOCK_MS;
           gl.clearColor(0, 0, 0, 0);
           gl.clear(gl.COLOR_BUFFER_BIT);
           gl.deleteProgram(program);
@@ -268,39 +281,65 @@ export default function LiquidVerticalDeck({
     const atTop = (el) => el.scrollTop <= 4;
     const atBottom = (el) => el.scrollTop + el.clientHeight >= el.scrollHeight - 4;
 
+    const resetWheel = () => {
+      stateRef.current.wheelAccum = 0;
+      setEdgeHint(null);
+    };
+
     const handleWheel = (e) => {
       if (isModalOpen() || stateRef.current.animating) return;
+      if (performance.now() < stateRef.current.lockUntil) return;
       const el = pageRef.current;
       if (!el) return;
 
-      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      if (delta === 0) return;
       const isHorizontalWheel = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      const delta = isHorizontalWheel ? e.deltaX : e.deltaY;
+      if (delta === 0) return;
 
-      if (delta > 0 && (isHorizontalWheel || atBottom(el)) && stateRef.current.activeIndex < count - 1) {
-        e.preventDefault();
-        stateRef.current.wheelAccum += delta;
-        clearTimeout(stateRef.current.wheelResetTimer);
-        stateRef.current.wheelResetTimer = setTimeout(() => {
-          stateRef.current.wheelAccum = 0;
-        }, 200);
-        if (stateRef.current.wheelAccum >= 55) {
-          stateRef.current.wheelAccum = 0;
-          runTransition(stateRef.current.activeIndex + 1, 1);
-        }
-      } else if (delta < 0 && (isHorizontalWheel || atTop(el)) && stateRef.current.activeIndex > 0) {
-        e.preventDefault();
-        stateRef.current.wheelAccum += delta;
-        clearTimeout(stateRef.current.wheelResetTimer);
-        stateRef.current.wheelResetTimer = setTimeout(() => {
-          stateRef.current.wheelAccum = 0;
-        }, 200);
-        if (stateRef.current.wheelAccum <= -55) {
-          stateRef.current.wheelAccum = 0;
-          runTransition(stateRef.current.activeIndex - 1, -1);
-        }
-      } else {
+      const now = performance.now();
+      const goingNext = delta > 0 && (isHorizontalWheel || atBottom(el)) && stateRef.current.activeIndex < count - 1;
+      const goingPrev = delta < 0 && (isHorizontalWheel || atTop(el)) && stateRef.current.activeIndex > 0;
+
+      if (!goingNext && !goingPrev) {
+        stateRef.current.edgeSide = null;
+        stateRef.current.edgeReachedAt = 0;
+        resetWheel();
+        return;
+      }
+
+      // Require a deliberate pause at the page edge so fast momentum scrolling lets users read bottom content
+      const side = goingNext ? 'bottom' : 'top';
+      if (!isHorizontalWheel && stateRef.current.edgeSide !== side) {
+        stateRef.current.edgeSide = side;
+        stateRef.current.edgeReachedAt = now;
         stateRef.current.wheelAccum = 0;
+        return;
+      }
+      if (!isHorizontalWheel && now - stateRef.current.edgeReachedAt < EDGE_PAUSE_MS) {
+        return;
+      }
+
+      e.preventDefault();
+
+      // Reset accumulation if direction flips
+      if ((goingNext && stateRef.current.wheelAccum < 0) || (goingPrev && stateRef.current.wheelAccum > 0)) {
+        stateRef.current.wheelAccum = 0;
+      }
+
+      // Clamp single huge wheel ticks so users always get comfortable reading resistance
+      const clampedStep = Math.sign(delta) * Math.min(Math.abs(delta), 110);
+      stateRef.current.wheelAccum += clampedStep;
+      const progress = Math.min(1, Math.abs(stateRef.current.wheelAccum) / WHEEL_THRESHOLD);
+      setEdgeHint({ dir: goingNext ? 1 : -1, progress });
+
+      clearTimeout(stateRef.current.wheelResetTimer);
+      stateRef.current.wheelResetTimer = setTimeout(resetWheel, 600);
+
+      if (Math.abs(stateRef.current.wheelAccum) >= WHEEL_THRESHOLD) {
+        resetWheel();
+        stateRef.current.edgeSide = null;
+        stateRef.current.edgeReachedAt = 0;
+        runTransition(stateRef.current.activeIndex + (goingNext ? 1 : -1), goingNext ? 1 : -1);
       }
     };
 
@@ -445,6 +484,30 @@ export default function LiquidVerticalDeck({
             );
           })}
         </nav>
+      )}
+
+      {/* Scroll resistance progress indicator */}
+      {edgeHint && (
+        <div
+          className={`liquid-deck__edge-indicator ${
+            edgeHint.dir > 0
+              ? 'liquid-deck__edge-indicator--bottom'
+              : 'liquid-deck__edge-indicator--top'
+          }`}
+          aria-hidden="true"
+        >
+          <span className="liquid-deck__edge-label">
+            {edgeHint.dir > 0
+              ? `Keep scrolling → ${pages[activeIndex + 1]?.label || 'Next'}`
+              : `← ${pages[activeIndex - 1]?.label || 'Previous'} · Keep scrolling`}
+          </span>
+          <div className="liquid-deck__edge-track">
+            <div
+              className="liquid-deck__edge-fill"
+              style={{ width: `${Math.round(edgeHint.progress * 100)}%` }}
+            />
+          </div>
+        </div>
       )}
 
       {/* Minimal page counter */}
