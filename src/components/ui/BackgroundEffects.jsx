@@ -1,29 +1,29 @@
 const BackgroundEffects = () => {
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none z-0 bg-bg-primary">
-      {/* Ultra-subtle warm amber ambient wash at the top */}
+      {/* Subtle top indigo ambient wash */}
       <div
-        className="absolute -top-32 left-1/2 -translate-x-1/2 w-[1100px] h-[550px] pointer-events-none opacity-60 blur-[100px]"
+        className="absolute -top-40 left-1/2 -translate-x-1/2 w-[1100px] h-[520px] pointer-events-none opacity-70 blur-[120px]"
         style={{
-          background: 'radial-gradient(ellipse at top, rgba(194, 65, 12, 0.05) 0%, rgba(217, 119, 6, 0.02) 40%, transparent 70%)',
+          background: 'radial-gradient(ellipse at top, rgba(99, 102, 241, 0.14) 0%, rgba(79, 70, 229, 0.05) 45%, transparent 72%)',
         }}
       />
 
-      {/* Very faint secondary warm tint in bottom-right */}
+      {/* Hairline bottom-right depth tint */}
       <div
-        className="absolute -bottom-40 right-[-10%] w-[800px] h-[500px] pointer-events-none opacity-40 blur-[120px]"
+        className="absolute -bottom-48 right-[-10%] w-[800px] h-[500px] pointer-events-none opacity-50 blur-[130px]"
         style={{
-          background: 'radial-gradient(ellipse at center, rgba(234, 88, 12, 0.03) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse at center, rgba(129, 140, 248, 0.06) 0%, transparent 70%)',
         }}
       />
 
-      {/* Subtle warm architectural grid */}
+      {/* Architectural hairline grid */}
       <div
-        className="absolute inset-0 opacity-[0.035]"
+        className="absolute inset-0 opacity-[0.04]"
         style={{
           backgroundImage: `
-            linear-gradient(rgba(41, 37, 36, 0.4) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(41, 37, 36, 0.4) 1px, transparent 1px)
+            linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px)
           `,
           backgroundSize: '64px 64px',
         }}

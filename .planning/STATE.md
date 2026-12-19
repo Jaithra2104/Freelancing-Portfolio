@@ -23,11 +23,12 @@
 
 ## 2. Core Decisions Recorded
 
-- **Theme Strategy:** Light theme as the primary design, featuring warm ivory (`#fdfcf7`), warm sand (`#f7f5ee`), and deep charcoal text (`#1c1917`).
+- **Theme Strategy:** Sleek dark Obsidian & Indigo palette — deep matte obsidian (`#0a0a0c`), card surfaces (`#141418`), elevated surfaces (`#1a1a20`), off-white ink (`#f4f4f5`), zinc secondary text (`#a1a1aa`), crisp indigo accent (`#6366f1` / `#818cf8`), and hairline white borders.
 - **Typography:** `Plus Jakarta Sans` for display headlines + `Inter` for body copy + `JetBrains Mono` for code/metadata.
-- **Header:** Centered floating capsule navbar with frosted glass blur and delicate warm stone border.
-- **Atmosphere:** Pure minimal canvas with ultra-subtle warm amber ambient wash.
-- **Skills Section:** Retained original category card structure with animated skill progress bars and percentages, updated with warm light theme styling and colors.
+- **Header:** Centered floating capsule navbar with dark frosted blur and delicate hairline border.
+- **Atmosphere:** Matte obsidian canvas with ultra-subtle top indigo ambient wash and architectural hairline grid.
+- **Skills Section:** Retained original category card structure with animated skill progress bars and percentages, recolored to Obsidian & Indigo palette.
+- **Custom Animations:** User will provide custom animation snippets to integrate into specific requested sections.
 - **Workflow:** Standard GSD Phase execution with verification gates at the conclusion of each phase.
 
 ---

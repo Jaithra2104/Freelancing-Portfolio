@@ -114,11 +114,11 @@ const LearningInPublic = () => {
   }, []);
 
   const getLeetcodeIntensityClass = (count) => {
-    if (count === 0) return 'bg-white/[0.02] border border-white/[0.04]';
-    if (count <= 2) return 'bg-amber-600/20 border border-amber-500/20';
-    if (count <= 5) return 'bg-amber-500/40 border border-amber-400/30';
-    if (count <= 9) return 'bg-amber-500/70 border border-amber-400/50';
-    return 'bg-amber-400 border border-amber-300 shadow-[0_0_8px_rgba(245,158,11,0.5)]';
+    if (count === 0) return 'bg-white/[0.04] border border-white/[0.06]';
+    if (count <= 2) return 'bg-indigo-950/90 border border-indigo-800/50';
+    if (count <= 5) return 'bg-indigo-700/70 border border-indigo-500/50';
+    if (count <= 9) return 'bg-indigo-500 border border-indigo-400/60';
+    return 'bg-indigo-300 border border-indigo-200 shadow-[0_0_8px_rgba(99,102,241,0.5)]';
   };
 
   const generateLeetcodeGrid = () => {
@@ -139,8 +139,8 @@ const LearningInPublic = () => {
         const d = new Date(parseInt(ts) * 1000);
         calendarMap[getEpochDay(d)] = rawCal[ts];
       });
-    } catch (e) {
-      // ignore
+    } catch {
+      // ignore invalid JSON fallback
     }
 
     const grid = [];
@@ -283,8 +283,8 @@ const LearningInPublic = () => {
                     <span>Python</span>
                     <span>55%</span>
                   </div>
-                  <div className="h-1.5 w-full bg-white/[0.03] rounded-full overflow-hidden border border-white/[0.04]">
-                    <div className="h-full bg-gradient-to-r from-[#3776AB] to-[#FFD43B] rounded-full" style={{ width: '55%' }} />
+                  <div className="h-1.5 w-full bg-white/[0.04] rounded-full overflow-hidden border border-white/[0.06]">
+                    <div className="h-full bg-gradient-to-r from-indigo-500 to-indigo-300 rounded-full" style={{ width: '55%' }} />
                   </div>
                 </div>
 
@@ -294,8 +294,8 @@ const LearningInPublic = () => {
                     <span>React & JavaScript</span>
                     <span>30%</span>
                   </div>
-                  <div className="h-1.5 w-full bg-white/[0.03] rounded-full overflow-hidden border border-white/[0.04]">
-                    <div className="h-full bg-gradient-to-r from-[#61DAFB] to-[#4f46e5] rounded-full" style={{ width: '30%' }} />
+                  <div className="h-1.5 w-full bg-white/[0.04] rounded-full overflow-hidden border border-white/[0.06]">
+                    <div className="h-full bg-gradient-to-r from-sky-400 to-indigo-500 rounded-full" style={{ width: '30%' }} />
                   </div>
                 </div>
 
@@ -305,8 +305,8 @@ const LearningInPublic = () => {
                     <span>MySQL & SQLite</span>
                     <span>10%</span>
                   </div>
-                  <div className="h-1.5 w-full bg-white/[0.03] rounded-full overflow-hidden border border-white/[0.04]">
-                    <div className="h-full bg-gradient-to-r from-[#00758F] to-[#f29111] rounded-full" style={{ width: '10%' }} />
+                  <div className="h-1.5 w-full bg-white/[0.04] rounded-full overflow-hidden border border-white/[0.06]">
+                    <div className="h-full bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full" style={{ width: '10%' }} />
                   </div>
                 </div>
 
@@ -316,8 +316,8 @@ const LearningInPublic = () => {
                     <span>HTML & CSS</span>
                     <span>5%</span>
                   </div>
-                  <div className="h-1.5 w-full bg-white/[0.03] rounded-full overflow-hidden border border-white/[0.04]">
-                    <div className="h-full bg-gradient-to-r from-[#e34f26] to-[#1572b6] rounded-full" style={{ width: '5%' }} />
+                  <div className="h-1.5 w-full bg-white/[0.04] rounded-full overflow-hidden border border-white/[0.06]">
+                    <div className="h-full bg-gradient-to-r from-purple-400 to-indigo-400 rounded-full" style={{ width: '5%' }} />
                   </div>
                 </div>
               </div>
@@ -408,13 +408,13 @@ const LearningInPublic = () => {
           >
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <FiGrid className="text-amber-500" size={16} />
+                <FiGrid className="text-accent-light" size={16} />
                 <h3 className="font-display font-bold text-sm text-text-primary group-hover:text-accent-light transition-colors">
                   LeetCode Submissions Calendar
                 </h3>
                 <span className="text-[10px] text-text-muted opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
-                <span className="ml-auto text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 font-bold animate-pulse">
-                  Live Orange Heatmap
+                <span className="ml-auto text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/25 font-bold">
+                  Live Heatmap
                 </span>
               </div>
 
@@ -450,11 +450,11 @@ const LearningInPublic = () => {
                   <div className="flex items-center gap-4 text-[10px] font-mono text-text-secondary mt-5 pt-3 border-t border-white/[0.04]">
                     <div className="flex items-center gap-1">
                       <span>Less</span>
-                      <div className="w-2 h-2 rounded-sm bg-white/[0.02] border border-white/[0.04]" />
-                      <div className="w-2 h-2 rounded-sm bg-amber-600/20 border border-amber-500/20" />
-                      <div className="w-2 h-2 rounded-sm bg-amber-500/40 border border-amber-400/30" />
-                      <div className="w-2 h-2 rounded-sm bg-amber-500/70 border border-amber-400/50" />
-                      <div className="w-2 h-2 rounded-sm bg-amber-400 border border-amber-300" />
+                      <div className="w-2 h-2 rounded-sm bg-white/[0.04] border border-white/[0.06]" />
+                      <div className="w-2 h-2 rounded-sm bg-indigo-950/90 border border-indigo-800/50" />
+                      <div className="w-2 h-2 rounded-sm bg-indigo-700/70 border border-indigo-500/50" />
+                      <div className="w-2 h-2 rounded-sm bg-indigo-500 border border-indigo-400/60" />
+                      <div className="w-2 h-2 rounded-sm bg-indigo-300 border border-indigo-200" />
                       <span>More</span>
                     </div>
                   </div>
@@ -485,7 +485,7 @@ const LearningInPublic = () => {
                               </div>
                               <div className="h-1.5 w-full bg-white/[0.03] rounded-full overflow-hidden border border-white/[0.04]">
                                 <div
-                                  className="h-full bg-gradient-to-r from-amber-500 to-amber-600 rounded-full"
+                                  className="h-full bg-gradient-to-r from-indigo-500 to-indigo-300 rounded-full"
                                   style={{ width: `${pct}%` }}
                                 />
                               </div>

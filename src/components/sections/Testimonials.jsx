@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import SectionHeader from '../ui/SectionHeader';
 import { testimonials } from '../../data/testimonials';
@@ -23,7 +23,7 @@ const TestimonialCard = ({ testimonial }) => (
     className="glass-card rounded-2xl p-6 border border-white/[0.05] h-full flex flex-col justify-between hover:border-white/[0.09] transition-all duration-300 relative group"
   >
     {/* Softer glow effect on hover */}
-    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl pointer-events-none bg-[radial-gradient(circle_at_10%_10%,rgba(124,58,237,0.03)_0%,transparent_60%)]" />
+    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl pointer-events-none bg-[radial-gradient(circle_at_10%_10%,rgba(99,102,241,0.06)_0%,transparent_60%)]" />
 
     <div className="relative z-10">
       <StarRating rating={testimonial.rating} />
@@ -61,7 +61,7 @@ const Testimonials = () => {
 
   const total = testimonials.length;
 
-  const next = () => setCurrent((c) => (c + 1) % total);
+  const next = useCallback(() => setCurrent((c) => (c + 1) % total), [total]);
   const prev = () => setCurrent((c) => (c - 1 + total) % total);
 
   useEffect(() => {
@@ -69,7 +69,7 @@ const Testimonials = () => {
       autoRef.current = setInterval(next, 5000);
     }
     return () => clearInterval(autoRef.current);
-  }, [paused, current]);
+  }, [paused, current, next]);
 
   // Compute visible indices (show 1 on mobile, 2 on md, 3 on lg)
   const getVisible = () => {
@@ -82,7 +82,7 @@ const Testimonials = () => {
       <div
         className="absolute bottom-0 right-0 w-[500px] h-[300px] pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse at right bottom, rgba(79,70,229,0.04) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse at right bottom, rgba(99,102,241,0.06) 0%, transparent 70%)',
         }}
       />
 

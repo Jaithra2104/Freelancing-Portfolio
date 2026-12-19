@@ -36,9 +36,9 @@ const About = () => {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 w-full max-w-md mx-auto lg:max-w-none"
           >
-            <div className="bg-[#f7f5ee] rounded-3xl p-5 sm:p-6 border border-stone-200/90 shadow-sm">
+            <div className="bg-[#141418] rounded-3xl p-5 sm:p-6 border border-white/[0.08] shadow-card">
               {/* Photo Frame */}
-              <div className="relative rounded-2xl overflow-hidden border border-stone-200/80 shadow-xs aspect-[4/5] bg-stone-100 mb-5">
+              <div className="relative rounded-2xl overflow-hidden border border-white/[0.08] aspect-[4/5] bg-zinc-900 mb-5">
                 <img
                   src="/jaithra_profile.jpg"
                   alt="Jaithra Addepalli — Python & Full Stack Developer professional photo"
@@ -51,52 +51,52 @@ const About = () => {
               </div>
 
               {/* Identity Header */}
-              <div className="flex items-center justify-between pb-4 border-b border-stone-200/80">
+              <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
                 <div>
-                  <h3 className="font-display font-bold text-stone-900 text-base">
+                  <h3 className="font-display font-bold text-zinc-100 text-base">
                     Jaithra Addepalli
                   </h3>
-                  <p className="text-stone-500 text-xs font-medium">
+                  <p className="text-zinc-400 text-xs font-medium">
                     Python & Full Stack Developer
                   </p>
                 </div>
-                <div className="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center font-display font-bold text-xs shadow-xs">
+                <div className="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center font-display font-bold text-xs shadow-glow">
                   <span>JA</span>
                 </div>
               </div>
 
               {/* Quick Facts Grid */}
               <div className="grid grid-cols-2 gap-2.5 mt-4">
-                <div className="bg-white rounded-xl p-3 border border-stone-200/70 shadow-xs">
-                  <div className="flex items-center gap-1.5 text-stone-400 mb-1">
-                    <FiMapPin size={12} className="text-accent" />
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-stone-500 font-medium">Location</span>
+                <div className="bg-[#1a1a20] rounded-xl p-3 border border-white/[0.07]">
+                  <div className="flex items-center gap-1.5 text-zinc-500 mb-1">
+                    <FiMapPin size={12} className="text-accent-light" />
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 font-medium">Location</span>
                   </div>
-                  <span className="text-xs font-semibold text-stone-800 block">Hyderabad, IN</span>
+                  <span className="text-xs font-semibold text-zinc-200 block">Hyderabad, IN</span>
                 </div>
 
-                <div className="bg-white rounded-xl p-3 border border-stone-200/70 shadow-xs">
-                  <div className="flex items-center gap-1.5 text-stone-400 mb-1">
-                    <FiBookOpen size={12} className="text-accent" />
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-stone-500 font-medium">Education</span>
+                <div className="bg-[#1a1a20] rounded-xl p-3 border border-white/[0.07]">
+                  <div className="flex items-center gap-1.5 text-zinc-500 mb-1">
+                    <FiBookOpen size={12} className="text-accent-light" />
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 font-medium">Education</span>
                   </div>
-                  <span className="text-xs font-semibold text-stone-800 block">B.Tech CS / Eng</span>
+                  <span className="text-xs font-semibold text-zinc-200 block">B.Tech CS / Eng</span>
                 </div>
 
-                <div className="bg-white rounded-xl p-3 border border-stone-200/70 shadow-xs">
-                  <div className="flex items-center gap-1.5 text-stone-400 mb-1">
-                    <FiCode size={12} className="text-accent" />
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-stone-500 font-medium">Focus</span>
+                <div className="bg-[#1a1a20] rounded-xl p-3 border border-white/[0.07]">
+                  <div className="flex items-center gap-1.5 text-zinc-500 mb-1">
+                    <FiCode size={12} className="text-accent-light" />
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 font-medium">Focus</span>
                   </div>
-                  <span className="text-xs font-semibold text-stone-800 block">Full Stack · APIs</span>
+                  <span className="text-xs font-semibold text-zinc-200 block">Full Stack · APIs</span>
                 </div>
 
-                <div className="bg-white rounded-xl p-3 border border-stone-200/70 shadow-xs">
-                  <div className="flex items-center gap-1.5 text-stone-400 mb-1">
-                    <FiAward size={12} className="text-accent" />
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-stone-500 font-medium">Status</span>
+                <div className="bg-[#1a1a20] rounded-xl p-3 border border-white/[0.07]">
+                  <div className="flex items-center gap-1.5 text-zinc-500 mb-1">
+                    <FiAward size={12} className="text-accent-light" />
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 font-medium">Status</span>
                   </div>
-                  <span className="text-xs font-semibold text-emerald-700 block">Open for Work</span>
+                  <span className="text-xs font-semibold text-emerald-400 block">Open for Work</span>
                 </div>
               </div>
             </div>
@@ -113,18 +113,18 @@ const About = () => {
             {/* Section Tag */}
             <div className="inline-flex items-center gap-2 mb-3">
               <span className="w-5 h-px bg-accent" />
-              <span className="text-accent font-mono text-xs uppercase tracking-widest font-semibold">
+              <span className="text-accent-light font-mono text-xs uppercase tracking-widest font-semibold">
                 About Me
               </span>
             </div>
 
             {/* Headline */}
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-stone-900 tracking-tight leading-tight mb-6">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-zinc-100 tracking-tight leading-tight mb-6">
               I build software that solves practical problems.
             </h2>
 
             {/* Narrative Story */}
-            <div className="space-y-4 text-stone-600 text-base leading-relaxed mb-8">
+            <div className="space-y-4 text-zinc-400 text-base leading-relaxed mb-8">
               <p>
                 I'm Jaithra — a Python and full-stack developer who got into software engineering to build things that solve real-world problems. My early projects grew out of practical challenges, like creating a rank-based college admissions predictor for engineering students, which taught me the value of structured data modeling and thoughtful user experience.
               </p>
@@ -140,10 +140,10 @@ const About = () => {
             <div className="space-y-3 mb-8">
               {highlights.map((item, i) => (
                 <div key={i} className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <FiCheck size={12} className="text-accent" />
+                  <div className="w-5 h-5 rounded-full bg-accent/15 border border-accent/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <FiCheck size={12} className="text-accent-light" />
                   </div>
-                  <span className="text-stone-700 text-sm font-medium leading-relaxed">
+                  <span className="text-zinc-300 text-sm font-medium leading-relaxed">
                     {item}
                   </span>
                 </div>
@@ -152,14 +152,14 @@ const About = () => {
 
             {/* Core Tech Stack Badges */}
             <div>
-              <p className="text-stone-400 font-mono text-[11px] uppercase tracking-wider font-semibold mb-3">
+              <p className="text-zinc-500 font-mono text-[11px] uppercase tracking-wider font-semibold mb-3">
                 Core Stack & Technologies
               </p>
               <div className="flex flex-wrap gap-2">
                 {coreStack.map((tech) => (
                   <span
                     key={tech}
-                    className="px-3 py-1 rounded-full text-xs font-mono font-medium text-stone-700 bg-[#f7f5ee] border border-stone-200/90 shadow-2xs hover:border-accent/40 hover:text-accent transition-colors"
+                    className="px-3 py-1 rounded-full text-xs font-mono font-medium text-zinc-300 bg-[#141418] border border-white/[0.08] hover:border-accent/50 hover:text-accent-light transition-colors"
                   >
                     {tech}
                   </span>

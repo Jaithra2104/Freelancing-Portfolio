@@ -55,7 +55,7 @@ const ServiceCard = ({ service }) => {
       }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative glass-card rounded-2xl p-5 border border-white/[0.05] cursor-pointer transition-colors duration-300 hover:border-white/[0.1] hover:shadow-card group overflow-hidden flex flex-col justify-between"
+      className="relative bg-[#141418] rounded-2xl p-5 border border-white/[0.08] cursor-pointer transition-all duration-300 hover:border-indigo-500/40 hover:shadow-card-hover group overflow-hidden flex flex-col justify-between"
     >
       {/* Dynamic background spotlight */}
       <div
@@ -89,9 +89,9 @@ const ServiceCard = ({ service }) => {
           {service.highlights.map((item) => (
             <span
               key={item}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/[0.02] border border-white/[0.04] text-[9px] font-mono text-text-muted"
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#1a1a20] border border-white/[0.07] text-[10px] font-mono text-zinc-400"
             >
-              <FiCheck size={8} style={{ color: service.color }} />
+              <FiCheck size={9} style={{ color: service.color }} />
               {item}
             </span>
           ))}
@@ -135,13 +135,13 @@ const Services = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mt-12 rounded-2xl glass border border-white/[0.06] p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6"
+          className="mt-12 rounded-2xl bg-[#141418] border border-white/[0.08] p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6"
         >
           <div>
-            <h3 className="font-display font-bold text-lg text-text-primary mb-1">
+            <h3 className="font-display font-bold text-lg text-zinc-100 mb-1">
               Need a custom build?
             </h3>
-            <p className="text-text-muted text-[11px] leading-relaxed max-w-xl">
+            <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed max-w-xl">
               I collaborate with clients to construct automations, custom student final-year applications, and interactive web tools. Let's discuss your requirements.
             </p>
           </div>

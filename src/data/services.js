@@ -6,7 +6,7 @@ export const services = [
     description:
       "End-to-end web applications with a clean architecture, responsive UI, and reliable backend. I handle everything from database schema to deployment.",
     highlights: ["React frontends", "Flask backends", "MySQL & SQLite", "REST APIs"],
-    color: "#7c3aed",
+    color: "#818cf8",
   },
   {
     id: 2,
@@ -15,7 +15,7 @@ export const services = [
     description:
       "Python scripting, automation scripts, and backend services. Whether it's data processing, API integration, or workflow automation, I build it.",
     highlights: ["Flask applications", "Scripting & automation", "API development", "File & data processing"],
-    color: "#4f46e5",
+    color: "#6366f1",
   },
   {
     id: 3,
@@ -24,7 +24,7 @@ export const services = [
     description:
       "Practical AI integrations and workflow automation. I build tools that reduce repetitive work like voice assistants and custom workflow automation.",
     highlights: ["Voice & NLP interfaces", "n8n automation pipelines", "AI API integration", "Desktop automation"],
-    color: "#2563eb",
+    color: "#38bdf8",
   },
   {
     id: 4,
@@ -33,7 +33,7 @@ export const services = [
     description:
       "Clean, fast, premium portfolio sites. Focused on making a strong professional first impression with fluid animations and responsive layouts.",
     highlights: ["Custom React builds", "Mobile-first layouts", "Smooth scroll animations", "SEO optimized"],
-    color: "#7c3aed",
+    color: "#a78bfa",
   },
   {
     id: 5,
@@ -42,7 +42,7 @@ export const services = [
     description:
       "Helping CS and IT students build solid final-year projects. I work through requirements, architecture, and code together so you learn the process.",
     highlights: ["Web & Python projects", "Database schema design", "Documentation support", "Presentation mentoring"],
-    color: "#4f46e5",
+    color: "#6366f1",
   },
   {
     id: 6,
@@ -51,7 +51,7 @@ export const services = [
     description:
       "Data dashboards that make information readable. From Power BI reports to custom React dashboards, I turn raw data into useful visualizations.",
     highlights: ["Power BI dashboards", "React data visualization", "Database integration", "Interactive metrics"],
-    color: "#2563eb",
+    color: "#38bdf8",
   },
   {
     id: 7,
@@ -60,7 +60,7 @@ export const services = [
     description:
       "Approachable guidance on Python programming and Data Structures & Algorithms. I help students build problem-solving confidence.",
     highlights: ["Core Python concepts", "DSA problem solving", "Hands-on coding help", "Interactive debug sessions"],
-    color: "#7c3aed",
+    color: "#818cf8",
   },
   {
     id: 8,
@@ -69,6 +69,6 @@ export const services = [
     description:
       "Beginner-friendly introductory sessions and workshops on quantum computing concepts. Demystifying technology for curious minds.",
     highlights: ["Quantum concepts intro", "Beginner developer tools", "Workshop slide demos", "Resource collections"],
-    color: "#4f46e5",
+    color: "#a78bfa",
   },
 ];

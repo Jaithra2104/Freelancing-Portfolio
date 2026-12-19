@@ -52,9 +52,9 @@ const Hero = () => {
         >
           {/* Availability Status Badge */}
           <motion.div variants={itemVariants} className="flex justify-center mb-6">
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-stone-100 border border-stone-200/80 shadow-xs">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" />
-              <span className="text-stone-700 text-xs font-medium font-sans">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.1] backdrop-blur-sm">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
+              <span className="text-zinc-300 text-xs font-medium font-sans">
                 Available for freelance projects & roles
               </span>
             </div>
@@ -63,15 +63,15 @@ const Hero = () => {
           {/* Personal Name */}
           <motion.h1
             variants={itemVariants}
-            className="font-display font-extrabold text-stone-900 text-5xl sm:text-7xl lg:text-8xl tracking-tight leading-[1.05] mb-5"
+            className="font-display font-extrabold text-zinc-100 text-5xl sm:text-7xl lg:text-8xl tracking-tight leading-[1.05] mb-5"
           >
-            Jaithra Addepalli<span className="text-accent font-black">.</span>
+            Jaithra Addepalli<span className="text-accent-light font-black">.</span>
           </motion.h1>
 
           {/* Confident Static Headline */}
           <motion.h2
             variants={itemVariants}
-            className="font-display font-semibold text-stone-800 text-xl sm:text-2xl lg:text-3xl max-w-2xl mx-auto mb-5 tracking-tight leading-snug"
+            className="font-display font-semibold text-zinc-300 text-xl sm:text-2xl lg:text-3xl max-w-2xl mx-auto mb-5 tracking-tight leading-snug"
           >
             Python & Full Stack Developer building intelligent web applications, automation systems, and modern digital tools.
           </motion.h2>
@@ -79,7 +79,7 @@ const Hero = () => {
           {/* Concise Bio */}
           <motion.p
             variants={itemVariants}
-            className="text-stone-600 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-10"
+            className="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-10"
           >
             Specializing in clean Flask & Node backends, responsive React frontends, and custom automation workflows. Transforming complex requirements into reliable, production-ready software.
           </motion.p>
@@ -107,7 +107,7 @@ const Hero = () => {
             <a
               href="/resume.pdf"
               download="Jaithra_Addepalli_Resume.pdf"
-              className="inline-flex items-center gap-2 text-stone-600 hover:text-accent text-sm font-medium transition-colors px-4 py-2.5 rounded-full hover:bg-stone-100"
+              className="inline-flex items-center gap-2 text-zinc-400 hover:text-accent-light text-sm font-medium transition-colors px-4 py-2.5 rounded-full hover:bg-white/[0.05]"
               aria-label="Download Jaithra Addepalli resume PDF"
             >
               <FiDownload size={14} />
@@ -127,7 +127,7 @@ const Hero = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="w-10 h-10 rounded-full bg-white border border-stone-200/90 flex items-center justify-center text-stone-600 hover:text-accent hover:border-accent shadow-xs transition-all duration-200 hover:-translate-y-0.5"
+                className="w-10 h-10 rounded-full bg-[#141418] border border-white/[0.1] flex items-center justify-center text-zinc-400 hover:text-accent-light hover:border-accent/60 transition-all duration-200 hover:-translate-y-0.5"
               >
                 <Icon size={16} />
               </a>
@@ -138,7 +138,7 @@ const Hero = () => {
         {/* Scroll Hint */}
         <div
           onClick={scrollToAbout}
-          className="absolute -bottom-4 sm:bottom-0 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 cursor-pointer text-stone-400 hover:text-accent transition-colors duration-200"
+          className="absolute -bottom-4 sm:bottom-0 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 cursor-pointer text-zinc-500 hover:text-accent-light transition-colors duration-200"
           aria-label="Scroll to About section"
         >
           <motion.div

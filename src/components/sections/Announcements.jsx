@@ -30,8 +30,8 @@ const Announcements = ({ onBack }) => {
 
   return (
     <div className="min-h-screen pt-28 pb-20 relative px-4 sm:px-6 lg:px-8" role="region" aria-label="Announcements and developer updates">
-      {/* Decorative background glow elements */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full pointer-events-none opacity-20 blur-[100px] bg-accent-glow" />
+      {/* Subtle top indigo ambient wash */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full pointer-events-none opacity-15 blur-[120px] bg-indigo-500" />
 
       <div className="max-w-5xl mx-auto relative z-10">
         {/* Back Button */}
@@ -52,8 +52,9 @@ const Announcements = ({ onBack }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-muted border border-accent/20 text-xs font-semibold text-accent-light mb-4">
-              📢 Learning & Resources hub
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-muted border border-accent/25 text-xs font-semibold text-accent-light mb-4">
+              <FiBookOpen size={13} />
+              <span>Learning & Resources Hub</span>
             </span>
           </motion.div>
           <motion.h1
@@ -87,10 +88,10 @@ const Announcements = ({ onBack }) => {
               <button
                 key={category}
                 onClick={() => setActiveCategory(category)}
-                className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-xl transition-all duration-300 ${
+                className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-full transition-all duration-300 ${
                   activeCategory === category
                     ? 'bg-accent text-white shadow-glow'
-                    : 'bg-white/[0.03] border border-white/[0.05] text-text-secondary hover:text-white hover:bg-white/[0.06]'
+                    : 'bg-[#141418] border border-white/[0.08] text-zinc-400 hover:text-zinc-100 hover:border-white/[0.16]'
                 }`}
               >
                 {category}
@@ -128,7 +129,7 @@ const Announcements = ({ onBack }) => {
                   variants={cardVariants}
                   key={announcement.id}
                   exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
-                  className="glass-card rounded-2xl p-6 border border-white/[0.06] hover:border-accent/30 hover:shadow-card-hover transition-all duration-300 relative overflow-hidden group flex flex-col justify-between"
+                  className="bg-[#141418] rounded-2xl p-6 border border-white/[0.08] hover:border-indigo-500/40 hover:shadow-card-hover transition-all duration-300 relative overflow-hidden group flex flex-col justify-between"
                 >
                   {/* Pinned background light highlight */}
                   {announcement.isPinned && (

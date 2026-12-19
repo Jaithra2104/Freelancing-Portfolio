@@ -73,8 +73,8 @@ const Navbar = ({ currentView }) => {
           aria-label="Main navigation"
           className={`max-w-4xl mx-auto w-full pointer-events-auto rounded-full transition-all duration-300 flex items-center justify-between px-3.5 sm:px-5 py-2 sm:py-2.5 ${
             scrolled
-              ? 'bg-white/90 backdrop-blur-md border border-stone-200/90 shadow-capsule'
-              : 'bg-white/80 backdrop-blur-sm border border-stone-200/70 shadow-sm'
+              ? 'bg-[#111115]/90 backdrop-blur-md border border-white/[0.1] shadow-capsule'
+              : 'bg-[#111115]/70 backdrop-blur-sm border border-white/[0.08] shadow-sm'
           }`}
         >
           {/* Logo / Monogram Brand */}
@@ -88,11 +88,11 @@ const Navbar = ({ currentView }) => {
             }}
             className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-full pr-2"
           >
-            <div className="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center font-display font-bold text-xs shadow-sm transition-transform duration-300 group-hover:scale-105">
+            <div className="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center font-display font-bold text-xs shadow-glow transition-transform duration-300 group-hover:scale-105">
               <span>JA</span>
             </div>
-            <span className="font-display font-bold text-stone-900 text-sm sm:text-base tracking-tight">
-              Jaithra<span className="text-accent font-black">.</span>
+            <span className="font-display font-bold text-zinc-100 text-sm sm:text-base tracking-tight">
+              Jaithra<span className="text-accent-light font-black">.</span>
             </span>
           </button>
 
@@ -112,8 +112,8 @@ const Navbar = ({ currentView }) => {
                   aria-current={isActive ? 'page' : undefined}
                   className={`relative px-3 py-1.5 text-xs sm:text-sm font-medium rounded-full transition-colors duration-200 ${
                     isActive
-                      ? 'text-accent font-semibold bg-accent-muted'
-                      : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100/70'
+                      ? 'text-accent-light font-semibold bg-accent-muted'
+                      : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06]'
                   }`}
                 >
                   {link.label}
@@ -136,7 +136,7 @@ const Navbar = ({ currentView }) => {
           {/* Mobile Menu Toggle Button */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-2 text-stone-700 hover:text-stone-900 hover:bg-stone-100 rounded-full transition-colors focus:outline-none"
+            className="md:hidden p-2 text-zinc-300 hover:text-white hover:bg-white/[0.06] rounded-full transition-colors focus:outline-none"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
@@ -157,7 +157,7 @@ const Navbar = ({ currentView }) => {
             id="mobile-menu"
             role="menu"
             aria-label="Mobile navigation menu"
-            className="fixed top-18 left-4 right-4 z-50 bg-white/95 backdrop-blur-xl rounded-2xl border border-stone-200/90 shadow-2xl p-4 md:hidden"
+            className="fixed top-20 left-4 right-4 z-50 bg-[#141418]/95 backdrop-blur-xl rounded-2xl border border-white/[0.1] shadow-2xl p-4 md:hidden"
           >
             <div className="flex flex-col space-y-1">
               {navLinks.map((link) => (
@@ -165,14 +165,14 @@ const Navbar = ({ currentView }) => {
                   key={link.href}
                   onClick={() => handleNavClick(link.href)}
                   role="menuitem"
-                  className="w-full text-left px-3.5 py-2.5 text-stone-700 hover:text-accent hover:bg-stone-50 rounded-xl text-sm font-medium transition-colors"
+                  className="w-full text-left px-3.5 py-2.5 text-zinc-300 hover:text-accent-light hover:bg-white/[0.05] rounded-xl text-sm font-medium transition-colors"
                 >
                   {link.label}
                 </button>
               ))}
             </div>
 
-            <div className="mt-3 pt-3 border-t border-stone-100">
+            <div className="mt-3 pt-3 border-t border-white/[0.08]">
               <button
                 onClick={() => handleNavClick('#contact')}
                 className="btn-primary w-full justify-center text-xs py-2.5"

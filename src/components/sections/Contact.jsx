@@ -75,7 +75,7 @@ const Contact = () => {
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse at 50% 100%, rgba(124,58,237,0.06) 0%, transparent 60%)',
+          background: 'radial-gradient(ellipse at 50% 100%, rgba(99,102,241,0.09) 0%, transparent 60%)',
         }}
       />
 
@@ -106,7 +106,7 @@ const Contact = () => {
             </div>
 
             {/* Availability badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.02] border border-emerald-500/20">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span className="text-emerald-400 text-xs font-semibold">Available for select projects</span>
             </div>
@@ -156,7 +156,7 @@ const Contact = () => {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-3"
           >
-            <div className="glass-card rounded-2xl p-6 md:p-8 border border-white/[0.06]">
+            <div className="bg-[#141418] rounded-3xl p-6 md:p-8 border border-white/[0.08] shadow-card">
               <form onSubmit={handleSubmit} className="space-y-4">
                 {/* Name + Email row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

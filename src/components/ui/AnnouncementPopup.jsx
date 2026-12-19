@@ -45,10 +45,10 @@ const AnnouncementPopup = ({ onOpen }) => {
           exit={{ opacity: 0, y: 30, scale: 0.95 }}
           transition={{ type: 'spring', stiffness: 260, damping: 25 }}
           onClick={handleAction}
-          className="fixed bottom-6 right-6 z-50 max-w-sm w-full mx-auto md:w-96 glass-card rounded-2xl p-4 border border-accent/20 hover:border-accent/40 shadow-glow hover:shadow-card-hover cursor-pointer group select-none overflow-hidden"
+          className="fixed bottom-6 right-6 z-50 max-w-sm w-full mx-auto md:w-96 bg-[#141418]/95 backdrop-blur-xl rounded-2xl p-4 border border-indigo-500/30 hover:border-indigo-400/50 shadow-2xl cursor-pointer group select-none overflow-hidden"
         >
           {/* Subtle background glow */}
-          <div className="absolute inset-0 bg-gradient-to-r from-accent/5 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/10 to-transparent pointer-events-none" />
 
           <div className="flex gap-3.5 relative z-10">
             {/* Icon Column */}

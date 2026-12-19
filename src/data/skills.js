@@ -2,7 +2,7 @@ export const skills = [
   {
     category: "Frontend",
     icon: "FiMonitor",
-    color: "#c2410c",
+    color: "#818cf8",
     items: [
       { name: "React", level: 88 },
       { name: "JavaScript", level: 85 },
@@ -14,7 +14,7 @@ export const skills = [
   {
     category: "Backend",
     icon: "FiServer",
-    color: "#ea580c",
+    color: "#6366f1",
     items: [
       { name: "Python", level: 90 },
       { name: "Flask", level: 88 },
@@ -26,7 +26,7 @@ export const skills = [
   {
     category: "Tools & Automation",
     icon: "FiTool",
-    color: "#0284c7",
+    color: "#38bdf8",
     items: [
       { name: "n8n Workflows", level: 78 },
       { name: "Automation Scripting", level: 85 },
@@ -38,7 +38,7 @@ export const skills = [
   {
     category: "AI & Emerging Tech",
     icon: "FiCpu",
-    color: "#7c3aed",
+    color: "#a78bfa",
     items: [
       { name: "SpeechRecognition", level: 82 },
       { name: "OpenAI API", level: 78 },
