@@ -8,6 +8,7 @@ import {
   FiArrowDown,
 } from 'react-icons/fi';
 import { SiLeetcode } from 'react-icons/si';
+import RotatingText from '../ui/RotatingText';
 
 const socialLinks = [
   { icon: FiGithub, href: 'https://github.com/Jaithra2104', label: 'GitHub' },
@@ -75,25 +76,47 @@ const Hero = ({ onNavigate }) => {
 
         <motion.h1
           variants={itemVariants}
-          className="font-display font-extrabold text-slate-900 text-5xl sm:text-7xl lg:text-8xl tracking-tight leading-[1.03] mb-6"
+          className="font-display font-extrabold text-slate-900 text-5xl sm:text-7xl lg:text-8xl tracking-tight leading-[1.03] mb-5"
         >
           Jaithra Addepalli<span className="text-accent">.</span>
         </motion.h1>
 
-        {/* Crisp Role Headline */}
-        <motion.h2
+        {/* Rotating Expertise Pill */}
+        <motion.div
           variants={itemVariants}
-          className="font-display font-semibold text-slate-800 text-xl sm:text-2xl lg:text-3xl max-w-2xl mx-auto mb-5 leading-snug tracking-tight"
+          className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 font-display font-bold text-xl sm:text-2xl lg:text-3xl text-slate-800 mb-5 tracking-tight"
         >
-          Python & Full Stack Developer building intelligent web applications, automation systems, and clean digital products.
-        </motion.h2>
+          <span>Building</span>
+          <RotatingText
+            texts={[
+              'Full Stack Web Apps',
+              'AI Automation Systems',
+              'Flask REST APIs',
+              'React Interfaces',
+            ]}
+            effect="slide"
+            direction="up"
+            highlight
+            highlightColor="#2563eb"
+            staggerFrom="last"
+            staggerDuration={0.025}
+            splitLevelClassName="overflow-hidden pb-0.5 sm:pb-1"
+            rotationInterval={2200}
+            splitBy="characters"
+            blur={0}
+            auto
+            loop
+            pauseOnHover={false}
+            mainClassName="px-3.5 py-1 rounded-xl font-bold shadow-sm"
+          />
+        </motion.div>
 
-        {/* Short Intro */}
+        {/* Crisp Role Subtitle */}
         <motion.p
           variants={itemVariants}
           className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-10"
         >
-          Based in Hyderabad, India. I turn complex ideas into fast Flask APIs, refined React interfaces, and practical AI automation workflows.
+          Python &amp; Full Stack Developer based in Hyderabad, India — turning complex ideas into fast APIs, refined React interfaces, and practical AI workflows.
         </motion.p>
 
         {/* Primary Action CTAs */}

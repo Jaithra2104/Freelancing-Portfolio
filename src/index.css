@@ -275,3 +275,57 @@ textarea.form-input {
   resize: vertical;
   min-height: 140px;
 }
+
+/* Realme-style Air Gesture Guide Animations (respects prefers-reduced-motion) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes agSwipeRight {
+    0%, 100% { transform: translateX(-8px); opacity: 0.6; }
+    50% { transform: translateX(10px); opacity: 1; }
+  }
+  @keyframes agSwipeLeft {
+    0%, 100% { transform: translateX(8px); opacity: 0.6; }
+    50% { transform: translateX(-10px); opacity: 1; }
+  }
+  @keyframes agSwipeUp {
+    0%, 100% { transform: translateY(7px); opacity: 0.6; }
+    50% { transform: translateY(-8px); opacity: 1; }
+  }
+  @keyframes agSwipeDown {
+    0%, 100% { transform: translateY(-7px); opacity: 0.6; }
+    50% { transform: translateY(8px); opacity: 1; }
+  }
+  @keyframes agOpenPalm {
+    0%, 100% { transform: scale(0.92); opacity: 0.8; }
+    50% { transform: scale(1.06); opacity: 1; }
+  }
+  @keyframes agPinchHold {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(0.84); }
+  }
+  @keyframes agPinchRelease {
+    0% { transform: scale(0.82); opacity: 0.85; }
+    60%, 100% { transform: scale(1.08); opacity: 1; }
+  }
+  @keyframes agClosedFist {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(0.86); }
+  }
+  @keyframes agGoodbyeWave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-16deg); }
+    75% { transform: rotate(16deg); }
+  }
+
+  .ag-anim-swipe-right { animation: agSwipeRight 1.5s ease-in-out infinite; }
+  .ag-anim-swipe-left { animation: agSwipeLeft 1.5s ease-in-out infinite; }
+  .ag-anim-swipe-up { animation: agSwipeUp 1.5s ease-in-out infinite; }
+  .ag-anim-swipe-down { animation: agSwipeDown 1.5s ease-in-out infinite; }
+  .ag-anim-open-palm { animation: agOpenPalm 1.8s ease-in-out infinite; }
+  .ag-anim-pinch-hold { animation: agPinchHold 1.4s ease-in-out infinite; }
+  .ag-anim-pinch-release { animation: agPinchRelease 1.2s ease-out infinite; }
+  .ag-anim-closed-fist { animation: agClosedFist 1.6s ease-in-out infinite; }
+  .ag-anim-goodbye-wave {
+    transform-origin: 50% 80%;
+    animation: agGoodbyeWave 1.1s ease-in-out infinite;
+  }
+}

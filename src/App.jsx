@@ -14,6 +14,11 @@ import Testimonials from './components/sections/Testimonials';
 import Contact from './components/sections/Contact';
 import JsonLd from './components/seo/JsonLd';
 import SEOHead from './components/seo/SEOHead';
+import AirGestureButton from './components/air-gesture/AirGestureButton';
+import AirGesturePanel from './components/air-gesture/AirGesturePanel';
+import GestureGuideHUD from './components/air-gesture/GestureGuideHUD';
+import VirtualCursor from './components/air-gesture/VirtualCursor';
+import { useAirGesture } from './hooks/useAirGesture';
 
 const PAGE_ORDER = [
   'hero',
@@ -36,6 +41,7 @@ function getInitialPageIndex() {
 
 function App() {
   const [activePageIndex, setActivePageIndex] = useState(getInitialPageIndex);
+  const [isGesturePanelOpen, setIsGesturePanelOpen] = useState(false);
   const deckRef = useRef(null);
 
   // Keep browser hash in sync with active full-screen page
@@ -145,6 +151,12 @@ function App() {
 
   const activePageId = PAGE_ORDER[activePageIndex] || 'hero';
 
+  const airGesture = useAirGesture({
+    pageOrder: PAGE_ORDER,
+    activePageIndex,
+    onNavigate: handleNavigate,
+  });
+
   return (
     <div className="relative min-h-screen bg-bg-primary text-text-primary overflow-x-hidden">
       {/* SEO — Structured Data & Dynamic Head */}
@@ -171,6 +183,44 @@ function App() {
           showCounter
         />
       </main>
+
+      {/* Air Gesture Control + Air Mouse (opt-in, local-only) */}
+      <GestureGuideHUD
+        isEnabled={airGesture.isEnabled}
+        isPaused={airGesture.isPaused}
+        handDetected={airGesture.handDetected}
+        detectedGesture={airGesture.detectedGesture}
+        statusMessage={airGesture.statusMessage}
+        hoverLabel={airGesture.hoverLabel}
+        onTogglePause={airGesture.togglePause}
+        onStop={airGesture.stopAirGestureMode}
+      />
+      <VirtualCursor cursor={airGesture.cursor} />
+      <AirGestureButton
+        isEnabled={airGesture.isEnabled}
+        isPaused={airGesture.isPaused}
+        isInitializing={airGesture.isInitializing}
+        isPanelOpen={isGesturePanelOpen}
+        onClick={() => setIsGesturePanelOpen((prev) => !prev)}
+      />
+      <AirGesturePanel
+        isOpen={isGesturePanelOpen}
+        onClose={() => setIsGesturePanelOpen(false)}
+        videoRef={airGesture.videoRef}
+        isEnabled={airGesture.isEnabled}
+        isPaused={airGesture.isPaused}
+        isInitializing={airGesture.isInitializing}
+        permissionState={airGesture.permissionState}
+        detectedGesture={airGesture.detectedGesture}
+        handDetected={airGesture.handDetected}
+        lastAction={airGesture.lastAction}
+        error={airGesture.error}
+        perfWarning={airGesture.perfWarning}
+        isSupported={airGesture.isSupported}
+        onStart={airGesture.start}
+        onStop={airGesture.stop}
+        onTogglePause={airGesture.togglePause}
+      />
     </div>
   );
 }
