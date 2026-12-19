@@ -13,7 +13,7 @@ const NAV_ITEMS = [
 ];
 
 const LogoMark = (
-  <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+  <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
     <circle cx="16" cy="16" r="15" fill="#0f172a" />
     <text
       x="16"
@@ -171,7 +171,7 @@ const Navbar = ({ activePageId = 'hero', onNavigate }) => {
           indicator="dot"
           layout="split"
           surface="glass"
-          size="md"
+          size="lg"
           bounce={0.3}
           stretch={0.5}
           collapse="auto"
@@ -187,7 +187,7 @@ const Navbar = ({ activePageId = 'hero', onNavigate }) => {
           setRevealed(true);
         }}
         aria-label="Show navigation bar"
-        className={`fixed top-3.5 left-1/2 -translate-x-1/2 z-40 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-slate-200/90 shadow-sm text-slate-700 hover:text-accent hover:border-blue-300 font-mono text-[11px] font-semibold transition-all duration-300 ${
+        className={`fixed top-3.5 left-1/2 -translate-x-1/2 z-40 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/85 backdrop-blur-md border border-slate-200/90 shadow-sm text-slate-700 hover:text-accent hover:border-blue-300 font-mono text-xs font-semibold transition-all duration-300 ${
           !isVisible
             ? 'translate-y-0 opacity-100 pointer-events-auto'
             : '-translate-y-10 opacity-0 pointer-events-none'
