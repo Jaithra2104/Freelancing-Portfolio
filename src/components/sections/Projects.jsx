@@ -29,7 +29,7 @@ const cardVariants = {
   },
 };
 
-// Clean Obsidian & Indigo Project Card with Dual Action Triggers
+// Crisp Light-Theme Project Card with Dual Action Triggers
 const ProjectCard = ({ project, onSelect }) => {
   return (
     <motion.article
@@ -37,10 +37,10 @@ const ProjectCard = ({ project, onSelect }) => {
       whileHover={{ y: -6 }}
       transition={{ duration: 0.25, ease: 'easeOut' }}
       onClick={() => onSelect(project)}
-      className="group relative bg-[#141418] rounded-3xl border border-white/[0.08] shadow-card hover:shadow-card-hover hover:border-indigo-500/40 transition-all duration-300 overflow-hidden flex flex-col justify-between cursor-pointer"
+      className="group relative bg-white rounded-3xl border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-blue-300/80 transition-all duration-300 overflow-hidden flex flex-col justify-between cursor-pointer"
     >
-      {/* 16:9 Media Preview Frame */}
-      <div className="relative aspect-[16/10] overflow-hidden bg-zinc-900">
+      {/* 16:10 Media Preview Frame */}
+      <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
         <img
           src={project.image}
           alt={`${project.title} — ${project.tagline}`}
@@ -48,15 +48,15 @@ const ProjectCard = ({ project, onSelect }) => {
           loading="lazy"
           decoding="async"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#141418] via-[#141418]/20 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent pointer-events-none" />
 
         {/* Status indicator badge */}
-        <div className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-[#0a0a0c]/85 backdrop-blur-sm border border-white/[0.12] text-[10px] font-mono font-semibold tracking-wider uppercase text-zinc-200">
+        <div className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-slate-200/90 text-[10px] font-mono font-semibold tracking-wider uppercase text-slate-700 shadow-sm">
           {project.status}
         </div>
 
         {/* Timeline badge */}
-        <div className="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-indigo-500/20 backdrop-blur-sm border border-indigo-400/30 text-[10px] font-mono text-indigo-200">
+        <div className="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-slate-900/75 backdrop-blur-sm text-[10px] font-mono text-white">
           {project.timeline}
         </div>
       </div>
@@ -66,19 +66,19 @@ const ProjectCard = ({ project, onSelect }) => {
         <div>
           {/* Category & Year */}
           <div className="flex items-center justify-between gap-2 mb-2">
-            <span className="text-accent-light font-mono text-[11px] font-semibold uppercase tracking-wider">
+            <span className="text-accent font-mono text-[11px] font-semibold uppercase tracking-wider">
               {project.category}
             </span>
-            <span className="text-zinc-500 font-mono text-[11px]">
+            <span className="text-slate-400 font-mono text-[11px]">
               {project.year}
             </span>
           </div>
 
-          <h3 className="font-display font-bold text-lg sm:text-xl text-zinc-100 group-hover:text-accent-light transition-colors duration-200 leading-snug mb-2">
+          <h3 className="font-display font-bold text-lg sm:text-xl text-slate-900 group-hover:text-accent transition-colors duration-200 leading-snug mb-2">
             {project.title}
           </h3>
 
-          <p className="text-zinc-400 text-xs sm:text-sm line-clamp-2 leading-relaxed mb-4">
+          <p className="text-slate-600 text-xs sm:text-sm line-clamp-2 leading-relaxed mb-4">
             {project.tagline}
           </p>
 
@@ -87,13 +87,13 @@ const ProjectCard = ({ project, onSelect }) => {
             {project.tags.slice(0, 4).map((tag) => (
               <span
                 key={tag}
-                className="bg-[#1a1a20] border border-white/[0.08] text-zinc-300 text-[11px] font-mono font-medium px-2.5 py-0.5 rounded-full"
+                className="bg-slate-100/90 border border-slate-200/80 text-slate-700 text-[11px] font-mono font-medium px-2.5 py-0.5 rounded-full"
               >
                 {tag}
               </span>
             ))}
             {project.tags.length > 4 && (
-              <span className="text-zinc-500 font-mono text-[10px] self-center ml-0.5">
+              <span className="text-slate-400 font-mono text-[10px] self-center ml-0.5">
                 +{project.tags.length - 4}
               </span>
             )}
@@ -101,24 +101,24 @@ const ProjectCard = ({ project, onSelect }) => {
         </div>
 
         {/* Dual Action Footer */}
-        <div className="pt-4 border-t border-white/[0.07] flex items-center justify-between">
+        <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
           {project.github ? (
             <a
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-zinc-100 text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-900 text-xs font-semibold transition-colors"
               aria-label={`View ${project.title} source code on GitHub`}
             >
               <FiGithub size={14} />
               <span>Source Code</span>
             </a>
           ) : (
-            <span className="text-zinc-500 text-[11px] font-mono">Prototype</span>
+            <span className="text-slate-400 text-[11px] font-mono">Prototype</span>
           )}
 
-          <span className="text-accent-light text-xs font-semibold inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform duration-200">
+          <span className="text-accent text-xs font-semibold inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform duration-200">
             <span>Explore Details</span>
             <FiArrowRight size={13} className="transition-transform duration-200 group-hover:translate-x-0.5" />
           </span>
@@ -130,7 +130,6 @@ const ProjectCard = ({ project, onSelect }) => {
 
 // Case Study & Interactive Media Modal
 const CaseStudyPanel = ({ project, onClose }) => {
-  // Lock body scroll and register Escape listener
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -158,8 +157,8 @@ const CaseStudyPanel = ({ project, onClose }) => {
       className="fixed inset-0 z-[200] flex items-center justify-center p-4 sm:p-6"
       onClick={onClose}
     >
-      {/* Obsidian dimmed backdrop */}
-      <div className="absolute inset-0 bg-black/75 backdrop-blur-md" />
+      {/* Airy frosted backdrop */}
+      <div className="absolute inset-0 bg-slate-900/35 backdrop-blur-md" />
 
       {/* Modal Dialog */}
       <motion.div
@@ -167,7 +166,7 @@ const CaseStudyPanel = ({ project, onClose }) => {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 20, scale: 0.98 }}
         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        className="relative bg-[#141418] rounded-3xl border border-white/[0.1] shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto z-[210] p-6 sm:p-8"
+        className="relative bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto z-[210] p-6 sm:p-8"
         role="dialog"
         aria-modal="true"
         aria-label={`Case study: ${project.title}`}
@@ -177,7 +176,7 @@ const CaseStudyPanel = ({ project, onClose }) => {
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-zinc-400 hover:text-zinc-100 border border-white/[0.08] transition-colors flex items-center justify-center z-20"
+          className="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 transition-colors flex items-center justify-center z-20"
           aria-label="Close dialog"
         >
           <FiX size={16} />
@@ -186,42 +185,42 @@ const CaseStudyPanel = ({ project, onClose }) => {
         {/* Modal Header */}
         <div className="mb-6 pr-10">
           <div className="flex flex-wrap items-center gap-2 mb-2.5">
-            <span className="text-accent-light font-mono text-[11px] font-semibold uppercase tracking-wider">
+            <span className="text-accent font-mono text-[11px] font-semibold uppercase tracking-wider">
               {project.category}
             </span>
-            <span className="text-zinc-600 font-mono text-[11px]">•</span>
-            <span className="px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/[0.08] text-zinc-300 text-[10px] font-mono font-medium">
+            <span className="text-slate-300 font-mono text-[11px]">•</span>
+            <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-mono font-medium">
               {project.status}
             </span>
-            <span className="text-zinc-600 font-mono text-[11px]">•</span>
-            <span className="text-zinc-500 font-mono text-[11px]">
+            <span className="text-slate-300 font-mono text-[11px]">•</span>
+            <span className="text-slate-500 font-mono text-[11px]">
               {project.timeline}
             </span>
           </div>
 
-          <h2 className="font-display font-bold text-2xl sm:text-3xl text-zinc-100 leading-tight mb-2">
+          <h2 className="font-display font-bold text-2xl sm:text-3xl text-slate-900 leading-tight mb-2">
             {project.title}
           </h2>
-          <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
             {project.tagline}
           </p>
         </div>
 
         {/* Problem & Solution Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-          <div className="rounded-2xl p-5 border border-white/[0.08] bg-[#1a1a20]">
-            <span className="text-[10px] uppercase tracking-wider font-bold text-zinc-500 font-mono block mb-1.5">
+          <div className="rounded-2xl p-5 border border-slate-200/90 bg-slate-50">
+            <span className="text-[10px] uppercase tracking-wider font-bold text-slate-500 font-mono block mb-1.5">
               The Problem
             </span>
-            <p className="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+            <p className="text-slate-700 text-xs sm:text-sm leading-relaxed">
               {project.problem}
             </p>
           </div>
-          <div className="rounded-2xl p-5 border border-indigo-500/25 bg-indigo-500/[0.08]">
-            <span className="text-[10px] uppercase tracking-wider font-bold text-accent-light font-mono block mb-1.5">
+          <div className="rounded-2xl p-5 border border-blue-200/80 bg-blue-50/50">
+            <span className="text-[10px] uppercase tracking-wider font-bold text-accent font-mono block mb-1.5">
               The Solution
             </span>
-            <p className="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+            <p className="text-slate-700 text-xs sm:text-sm leading-relaxed">
               {project.solution}
             </p>
           </div>
@@ -229,23 +228,23 @@ const CaseStudyPanel = ({ project, onClose }) => {
 
         {/* Architectural Narrative */}
         <div className="mb-6">
-          <h3 className="font-mono text-xs uppercase font-bold tracking-wider text-zinc-100 mb-2">
+          <h3 className="font-mono text-xs uppercase font-bold tracking-wider text-slate-900 mb-2">
             Engineering Overview
           </h3>
-          <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+          <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
             {project.description}
           </p>
         </div>
 
         {/* Key Features */}
-        <div className="mb-6 p-5 rounded-2xl bg-[#1a1a20] border border-white/[0.08]">
-          <h3 className="font-mono text-xs uppercase font-bold tracking-wider text-zinc-100 mb-3">
+        <div className="mb-6 p-5 rounded-2xl bg-slate-50 border border-slate-200/90">
+          <h3 className="font-mono text-xs uppercase font-bold tracking-wider text-slate-900 mb-3">
             Key Capabilities & Features
           </h3>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {project.features.map((feature) => (
-              <li key={feature} className="flex items-start gap-2.5 text-xs text-zinc-300">
-                <FiCheckCircle size={14} className="mt-0.5 text-accent-light shrink-0" />
+              <li key={feature} className="flex items-start gap-2.5 text-xs text-slate-700">
+                <FiCheckCircle size={14} className="mt-0.5 text-accent shrink-0" />
                 <span>{feature}</span>
               </li>
             ))}
@@ -255,10 +254,10 @@ const CaseStudyPanel = ({ project, onClose }) => {
         {/* Video Demonstration Player */}
         {project.video && (
           <div className="mb-6">
-            <h3 className="font-mono text-xs uppercase font-bold tracking-wider text-zinc-100 mb-3">
+            <h3 className="font-mono text-xs uppercase font-bold tracking-wider text-slate-900 mb-3">
               Video Walkthrough & Demonstration
             </h3>
-            <div className="relative rounded-2xl overflow-hidden border border-white/[0.08] bg-black shadow-sm w-full min-h-[220px] flex items-center justify-center">
+            <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-sm w-full min-h-[220px] flex items-center justify-center">
               <video
                 src={project.video}
                 controls
@@ -271,14 +270,14 @@ const CaseStudyPanel = ({ project, onClose }) => {
                   if (fallback) fallback.classList.remove('hidden');
                 }}
               />
-              <div className="hidden flex-col items-center justify-center p-6 text-center bg-[#1a1a20] font-mono text-zinc-400 w-full min-h-[200px]">
-                <FiExternalLink size={24} className="text-accent-light mb-2" />
-                <span className="text-xs font-semibold text-zinc-200 mb-1">Demo Video Stream</span>
+              <div className="hidden flex-col items-center justify-center p-6 text-center bg-slate-100 font-mono text-slate-600 w-full min-h-[200px]">
+                <FiExternalLink size={24} className="text-accent mb-2" />
+                <span className="text-xs font-semibold text-slate-700 mb-1">Demo Video Stream</span>
                 <a
                   href={project.video}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[11px] text-accent-light hover:underline break-all max-w-md"
+                  className="text-[11px] text-accent hover:underline break-all max-w-md"
                 >
                   Open video recording directly in new tab
                 </a>
@@ -290,14 +289,14 @@ const CaseStudyPanel = ({ project, onClose }) => {
         {/* Implementation Views Gallery */}
         {project.screenshots && project.screenshots.length > 0 && (
           <div className="mb-6">
-            <h3 className="font-mono text-xs uppercase font-bold tracking-wider text-zinc-100 mb-3">
+            <h3 className="font-mono text-xs uppercase font-bold tracking-wider text-slate-900 mb-3">
               Implementation Views
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {project.screenshots.map((shot, idx) => (
                 <div
                   key={idx}
-                  className="relative rounded-2xl overflow-hidden aspect-video border border-white/[0.08] bg-[#1a1a20] flex items-center justify-center group"
+                  className="relative rounded-2xl overflow-hidden aspect-video border border-slate-200/90 bg-slate-50 flex items-center justify-center group"
                 >
                   <img
                     src={shot}
@@ -311,10 +310,10 @@ const CaseStudyPanel = ({ project, onClose }) => {
                       if (fallback) fallback.classList.remove('hidden');
                     }}
                   />
-                  <div className="hidden flex-col items-center justify-center p-4 text-center font-mono text-zinc-500 select-none">
-                    <FiImage size={20} className="text-zinc-600 mb-1.5" />
-                    <span className="text-[11px] font-medium text-zinc-400">View {idx + 1} Preview</span>
-                    <span className="text-[9px] text-zinc-600 mt-0.5">{shot.replace('/images/', '')}</span>
+                  <div className="hidden flex-col items-center justify-center p-4 text-center font-mono text-slate-500 select-none">
+                    <FiImage size={20} className="text-slate-400 mb-1.5" />
+                    <span className="text-[11px] font-medium text-slate-600">View {idx + 1} Preview</span>
+                    <span className="text-[9px] text-slate-400 mt-0.5">{shot.replace('/images/', '')}</span>
                   </div>
                 </div>
               ))}
@@ -324,14 +323,14 @@ const CaseStudyPanel = ({ project, onClose }) => {
 
         {/* Full Tech Stack */}
         <div className="mb-6">
-          <h3 className="font-mono text-xs uppercase font-bold tracking-wider text-zinc-100 mb-2.5">
+          <h3 className="font-mono text-xs uppercase font-bold tracking-wider text-slate-900 mb-2.5">
             Technologies & Libraries
           </h3>
           <div className="flex flex-wrap gap-2">
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="bg-[#1a1a20] border border-white/[0.08] text-zinc-300 text-xs font-mono font-medium px-3 py-1 rounded-full"
+                className="bg-slate-100 border border-slate-200/90 text-slate-700 text-xs font-mono font-medium px-3 py-1 rounded-full"
               >
                 {tag}
               </span>
@@ -340,7 +339,7 @@ const CaseStudyPanel = ({ project, onClose }) => {
         </div>
 
         {/* Footer Actions */}
-        <div className="flex flex-wrap items-center gap-3 pt-6 border-t border-white/[0.08]">
+        <div className="flex flex-wrap items-center gap-3 pt-6 border-t border-slate-200">
           {project.github && (
             <a
               href={project.github}
@@ -363,7 +362,7 @@ const CaseStudyPanel = ({ project, onClose }) => {
               <span>Live Demonstration</span>
             </a>
           ) : (
-            <span className="text-xs text-zinc-400 font-mono px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/[0.08]">
+            <span className="text-xs text-slate-500 font-mono px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200/80">
               Direct Repository Access Available
             </span>
           )}
@@ -373,7 +372,6 @@ const CaseStudyPanel = ({ project, onClose }) => {
   );
 };
 
-// Main Projects Section
 const Projects = () => {
   const [selected, setSelected] = useState(null);
 
@@ -419,7 +417,7 @@ const Projects = () => {
             href="https://github.com/Jaithra2104"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-secondary inline-flex items-center gap-2 text-sm py-3 px-6 shadow-xs hover:shadow-sm"
+            className="btn-secondary inline-flex items-center gap-2 text-sm py-3 px-6"
           >
             <FiGithub size={16} />
             <span>Explore full repository archive on GitHub</span>

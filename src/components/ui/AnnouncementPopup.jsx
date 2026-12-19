@@ -6,25 +6,20 @@ import { announcements } from '../../data/announcements';
 const AnnouncementPopup = ({ onOpen }) => {
   const [visible, setVisible] = useState(false);
 
-  // Get the latest announcement (e.g. first pinned one, or just the very first one in the list)
   const latestAnnouncement = announcements.find((a) => a.isPinned) || announcements[0];
 
   useEffect(() => {
-    // Check if user has already dismissed this announcement in the current session
     const isDismissed = sessionStorage.getItem(`announcement-dismissed-${latestAnnouncement?.id}`);
-    
     if (!isDismissed && latestAnnouncement) {
-      // Show the popup after a brief delay
       const timer = setTimeout(() => {
         setVisible(true);
-      }, 2000);
-
+      }, 2200);
       return () => clearTimeout(timer);
     }
   }, [latestAnnouncement]);
 
   const handleDismiss = (e) => {
-    e.stopPropagation(); // Prevent trigger navigation
+    e.stopPropagation();
     setVisible(false);
     sessionStorage.setItem(`announcement-dismissed-${latestAnnouncement?.id}`, 'true');
   };
@@ -40,47 +35,41 @@ const AnnouncementPopup = ({ onOpen }) => {
     <AnimatePresence>
       {visible && (
         <motion.div
-          initial={{ opacity: 0, y: 50, scale: 0.9 }}
+          initial={{ opacity: 0, y: 40, scale: 0.94 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 30, scale: 0.95 }}
-          transition={{ type: 'spring', stiffness: 260, damping: 25 }}
+          exit={{ opacity: 0, y: 24, scale: 0.96 }}
+          transition={{ type: 'spring', stiffness: 260, damping: 24 }}
           onClick={handleAction}
-          className="fixed bottom-6 right-6 z-50 max-w-sm w-full mx-auto md:w-96 bg-[#141418]/95 backdrop-blur-xl rounded-2xl p-4 border border-indigo-500/30 hover:border-indigo-400/50 shadow-2xl cursor-pointer group select-none overflow-hidden"
+          className="fixed bottom-6 right-6 z-50 max-w-sm w-[calc(100%-3rem)] md:w-96 bg-white/95 backdrop-blur-lg rounded-2xl p-4 border border-slate-200/90 hover:border-blue-300 shadow-capsule hover:shadow-card-hover cursor-pointer group select-none overflow-hidden"
         >
-          {/* Subtle background glow */}
-          <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/10 to-transparent pointer-events-none" />
-
           <div className="flex gap-3.5 relative z-10">
-            {/* Icon Column */}
-            <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent-light group-hover:scale-110 transition-transform duration-300">
-              <FiBell size={16} className="animate-pulse" />
+            <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-accent group-hover:scale-105 transition-transform duration-200">
+              <FiBell size={16} />
             </div>
 
-            {/* Content Column */}
-            <div className="flex-1 min-w-0 pr-4">
+            <div className="flex-1 min-w-0 pr-5">
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-[10px] font-bold text-accent-light uppercase tracking-wider">
+                <span className="text-[10px] font-bold text-accent uppercase tracking-wider font-mono">
                   New Announcement
                 </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-accent animate-ping" />
+                <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
               </div>
-              <h4 className="font-display font-bold text-xs text-white truncate mb-1">
+              <h4 className="font-display font-bold text-xs text-slate-900 truncate mb-1">
                 {latestAnnouncement.title}
               </h4>
-              <p className="text-[11px] text-text-secondary leading-normal line-clamp-2">
+              <p className="text-[11px] text-slate-600 leading-normal line-clamp-2">
                 {latestAnnouncement.description}
               </p>
 
-              <div className="flex items-center gap-1 text-[11px] font-semibold text-accent-light mt-3 group-hover:translate-x-1 transition-transform duration-300">
+              <div className="flex items-center gap-1 text-[11px] font-semibold text-accent mt-2.5 group-hover:translate-x-1 transition-transform duration-200">
                 <span>View announcements</span>
                 <FiArrowRight size={12} />
               </div>
             </div>
 
-            {/* Close button */}
             <button
               onClick={handleDismiss}
-              className="absolute -top-1 -right-1 p-1.5 rounded-lg text-text-muted hover:text-white hover:bg-white/[0.05] transition-all duration-200"
+              className="absolute -top-1 -right-1 p-1.5 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-slate-100 transition-colors"
               aria-label="Dismiss announcement"
             >
               <FiX size={14} />

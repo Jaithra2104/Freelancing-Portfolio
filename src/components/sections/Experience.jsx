@@ -49,13 +49,13 @@ const Experience = () => {
           viewport={{ once: true, amount: 0.05 }}
           className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start"
         >
-          {/* ================= LEFT COLUMN: Work Experience (7 cols) ================= */}
+          {/* LEFT COLUMN: Work Experience */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="flex items-center gap-2.5 pb-2 border-b border-white/[0.08]">
-              <div className="w-8 h-8 rounded-full bg-accent/15 border border-accent/25 flex items-center justify-center text-accent-light">
+            <div className="flex items-center gap-2.5 pb-2 border-b border-slate-200/80">
+              <div className="w-8 h-8 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center text-accent">
                 <FiBriefcase size={15} />
               </div>
-              <h3 className="font-display font-bold text-zinc-100 text-lg">
+              <h3 className="font-display font-bold text-slate-900 text-lg">
                 Work & Freelance Experience
               </h3>
             </div>
@@ -65,34 +65,34 @@ const Experience = () => {
                 <motion.div
                   key={exp.id}
                   variants={itemVariants}
-                  className="bg-[#141418] rounded-2xl p-5 sm:p-6 border border-white/[0.08] shadow-card hover:border-indigo-500/35 transition-colors"
+                  className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-card hover:border-blue-300/70 transition-colors"
                 >
                   {/* Card Header */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                     <div>
-                      <h4 className="font-display font-bold text-zinc-100 text-base leading-snug">
+                      <h4 className="font-display font-bold text-slate-900 text-base leading-snug">
                         {exp.role}
                       </h4>
-                      <p className="text-zinc-400 text-xs font-medium mt-0.5">
-                        {exp.organization} · <span className="text-accent-light font-semibold">{exp.type}</span>
+                      <p className="text-slate-500 text-xs font-medium mt-0.5">
+                        {exp.organization} · <span className="text-accent font-semibold">{exp.type}</span>
                       </p>
                     </div>
-                    <span className="self-start sm:self-center px-3 py-1 rounded-full text-xs font-mono font-medium text-zinc-300 bg-[#1a1a20] border border-white/[0.08] whitespace-nowrap">
+                    <span className="self-start sm:self-center px-3 py-1 rounded-full text-xs font-mono font-medium text-slate-700 bg-slate-100 border border-slate-200/80 whitespace-nowrap">
                       {exp.duration}
                     </span>
                   </div>
 
                   {/* Description */}
-                  <p className="text-zinc-400 text-sm leading-relaxed mb-4">
+                  <p className="text-slate-600 text-sm leading-relaxed mb-4">
                     {exp.description}
                   </p>
 
                   {/* Highlights Bullet Points */}
                   <div className="space-y-2 mb-4">
                     {exp.highlights.map((item, i) => (
-                      <div key={i} className="flex items-start gap-2.5 text-xs text-zinc-300 leading-relaxed">
-                        <div className="w-4 h-4 rounded-full bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <FiCheck size={10} className="text-accent-light" />
+                      <div key={i} className="flex items-start gap-2.5 text-xs text-slate-700 leading-relaxed">
+                        <div className="w-4 h-4 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center flex-shrink-0 mt-0.5">
+                          <FiCheck size={10} className="text-accent" />
                         </div>
                         <span>{item}</span>
                       </div>
@@ -100,11 +100,11 @@ const Experience = () => {
                   </div>
 
                   {/* Tech Stack Tags */}
-                  <div className="flex flex-wrap gap-1.5 pt-3.5 border-t border-white/[0.07]">
+                  <div className="flex flex-wrap gap-1.5 pt-3.5 border-t border-slate-100">
                     {exp.tech.map((t) => (
                       <span
                         key={t}
-                        className="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-medium text-zinc-300 bg-[#1a1a20] border border-white/[0.07]"
+                        className="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-medium text-slate-700 bg-slate-50 border border-slate-200/80"
                       >
                         {t}
                       </span>
@@ -115,14 +115,14 @@ const Experience = () => {
             </div>
           </div>
 
-          {/* ================= RIGHT COLUMN: Education & Certifications (5 cols) ================= */}
+          {/* RIGHT COLUMN: Education & Certifications */}
           <div className="lg:col-span-5 space-y-6">
             {/* Education Header */}
-            <div className="flex items-center gap-2.5 pb-2 border-b border-white/[0.08]">
-              <div className="w-8 h-8 rounded-full bg-accent/15 border border-accent/25 flex items-center justify-center text-accent-light">
+            <div className="flex items-center gap-2.5 pb-2 border-b border-slate-200/80">
+              <div className="w-8 h-8 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center text-accent">
                 <FiBookOpen size={15} />
               </div>
-              <h3 className="font-display font-bold text-zinc-100 text-lg">
+              <h3 className="font-display font-bold text-slate-900 text-lg">
                 Academic Education
               </h3>
             </div>
@@ -130,39 +130,39 @@ const Experience = () => {
             {/* Academic Education Card */}
             <motion.div
               variants={itemVariants}
-              className="bg-[#141418] rounded-2xl p-5 sm:p-6 border border-white/[0.08] shadow-card"
+              className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-card"
             >
               <div className="flex items-start justify-between gap-2 mb-2">
                 <div>
-                  <h4 className="font-display font-bold text-zinc-100 text-base leading-snug">
+                  <h4 className="font-display font-bold text-slate-900 text-base leading-snug">
                     {academicEducation.degree}
                   </h4>
-                  <p className="text-accent-light text-xs font-mono font-semibold mt-0.5">
+                  <p className="text-accent text-xs font-mono font-semibold mt-0.5">
                     {academicEducation.field}
                   </p>
                 </div>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-medium text-zinc-300 bg-[#1a1a20] border border-white/[0.08] whitespace-nowrap">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-medium text-slate-700 bg-slate-100 border border-slate-200/80 whitespace-nowrap">
                   {academicEducation.duration}
                 </span>
               </div>
 
-              <p className="text-zinc-400 text-xs mb-3 font-medium">
+              <p className="text-slate-500 text-xs mb-3 font-medium">
                 {academicEducation.institution} · {academicEducation.location}
               </p>
 
-              <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed mb-4">
+              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
                 {academicEducation.description}
               </p>
 
               <div>
-                <p className="text-zinc-500 font-mono text-[10px] uppercase tracking-wider font-semibold mb-2">
+                <p className="text-slate-400 font-mono text-[10px] uppercase tracking-wider font-semibold mb-2">
                   Foundational Coursework
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {academicEducation.coursework.map((course) => (
                     <span
                       key={course}
-                      className="px-2 py-0.5 rounded text-[11px] font-sans font-medium text-zinc-300 bg-[#1a1a20] border border-white/[0.07]"
+                      className="px-2 py-0.5 rounded text-[11px] font-sans font-medium text-slate-700 bg-slate-50 border border-slate-200/80"
                     >
                       {course}
                     </span>
@@ -174,10 +174,10 @@ const Experience = () => {
             {/* Verified Certifications */}
             <div className="pt-2">
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-7 h-7 rounded-full bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
+                <div className="w-7 h-7 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
                   <FiAward size={14} />
                 </div>
-                <h4 className="font-display font-bold text-zinc-100 text-base">
+                <h4 className="font-display font-bold text-slate-900 text-base">
                   Verified Certifications & Milestones
                 </h4>
               </div>
@@ -187,7 +187,7 @@ const Experience = () => {
                   <motion.div
                     key={cert.id}
                     variants={itemVariants}
-                    className="bg-[#141418] rounded-xl p-4 border border-white/[0.08] hover:border-indigo-500/40 transition-colors group"
+                    className="bg-white rounded-xl p-4 border border-slate-200/85 shadow-sm hover:border-blue-300 transition-colors group"
                   >
                     <a
                       href={cert.link}
@@ -196,19 +196,19 @@ const Experience = () => {
                       className="flex items-start justify-between gap-3 group"
                     >
                       <div>
-                        <h5 className="font-display font-bold text-zinc-100 text-xs sm:text-sm group-hover:text-accent-light transition-colors leading-snug">
+                        <h5 className="font-display font-bold text-slate-900 text-xs sm:text-sm group-hover:text-accent transition-colors leading-snug">
                           {cert.title}
                         </h5>
-                        <p className="text-zinc-400 text-[11px] mt-0.5">
-                          {cert.issuer} · <span className="text-emerald-400 font-medium">{cert.badge}</span>
+                        <p className="text-slate-500 text-[11px] mt-0.5">
+                          {cert.issuer} · <span className="text-emerald-700 font-medium">{cert.badge}</span>
                         </p>
                       </div>
-                      <div className="w-6 h-6 rounded-full bg-[#1a1a20] border border-white/[0.08] flex items-center justify-center text-zinc-400 group-hover:text-accent-light group-hover:border-accent/40 transition-colors flex-shrink-0 mt-0.5">
+                      <div className="w-6 h-6 rounded-full bg-slate-50 border border-slate-200/80 flex items-center justify-center text-slate-400 group-hover:text-accent group-hover:bg-blue-50 transition-colors flex-shrink-0 mt-0.5">
                         <FiArrowUpRight size={13} />
                       </div>
                     </a>
 
-                    <p className="text-zinc-400 text-xs mt-2 leading-relaxed">
+                    <p className="text-slate-600 text-xs mt-2 leading-relaxed">
                       {cert.description}
                     </p>
                   </motion.div>
@@ -219,19 +219,19 @@ const Experience = () => {
             {/* Active Research & Interests Callout */}
             <motion.div
               variants={itemVariants}
-              className="bg-[#111115] rounded-2xl p-4 sm:p-5 border border-white/[0.07]"
+              className="bg-[#f1f5f9] rounded-2xl p-4 sm:p-5 border border-slate-200/80"
             >
               <div className="flex items-center gap-2 mb-3">
-                <FiLayers size={14} className="text-accent-light" />
-                <h5 className="font-display font-bold text-zinc-100 text-xs uppercase tracking-wider">
+                <FiLayers size={14} className="text-accent" />
+                <h5 className="font-display font-bold text-slate-900 text-xs uppercase tracking-wider">
                   Active Technical Interests
                 </h5>
               </div>
               <div className="space-y-2">
                 {activeResearch.map((item, i) => (
                   <div key={i} className="text-xs">
-                    <span className="font-semibold text-zinc-200">{item.title}:</span>{' '}
-                    <span className="text-zinc-400">{item.description}</span>
+                    <span className="font-semibold text-slate-800">{item.title}:</span>{' '}
+                    <span className="text-slate-600">{item.description}</span>
                   </div>
                 ))}
               </div>

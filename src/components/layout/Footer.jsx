@@ -3,13 +3,13 @@ import { FiGithub, FiLinkedin, FiMail, FiArrowUp } from 'react-icons/fi';
 import { SiLeetcode } from 'react-icons/si';
 
 const footerLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Services', href: '#services' },
-  { label: 'Journey', href: '#experience' },
-  { label: 'Announcements', href: '#announcements' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About', href: '#about', tint: '#d5e6f4' },
+  { label: 'Skills', href: '#skills', tint: '#d9eee6' },
+  { label: 'Projects', href: '#projects', tint: '#dfe3f7' },
+  { label: 'Services', href: '#services', tint: '#dce7f5' },
+  { label: 'Journey', href: '#experience', tint: '#f2e4d8' },
+  { label: 'Announcements', href: '#announcements', tint: '#dbeafe' },
+  { label: 'Contact', href: '#contact', tint: '#e0e6f5' },
 ];
 
 const socialLinks = [
@@ -19,10 +19,20 @@ const socialLinks = [
   { icon: FiMail, href: 'mailto:jaithraaddepalli17@gmail.com', label: 'Email' },
 ];
 
-const Footer = ({ currentView, onNavigateToAnnouncements }) => {
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+const Footer = ({ currentView, onNavigate, onNavigateToAnnouncements }) => {
+  const scrollToTop = () => {
+    if (onNavigate) {
+      onNavigate('#', { color: '#d5e6f4', direction: -1 });
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
-  const handleNavClick = (href) => {
+  const handleNavClick = (href, tint) => {
+    if (onNavigate) {
+      onNavigate(href, { color: tint });
+      return;
+    }
     if (href === '#announcements') {
       onNavigateToAnnouncements();
       return;
@@ -36,35 +46,35 @@ const Footer = ({ currentView, onNavigateToAnnouncements }) => {
   };
 
   return (
-    <footer className="relative border-t border-white/[0.08] bg-[#111115] text-zinc-400 mt-16 sm:mt-24">
+    <footer className="relative border-t border-slate-200/80 bg-[#f1f5f9] text-slate-600 mt-16 sm:mt-24">
       <div className="container-custom py-14 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 sm:gap-12 mb-12">
           {/* Brand Column */}
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center font-display font-bold text-xs shadow-glow">
+              <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-display font-bold text-xs shadow-sm">
                 <span>JA</span>
               </div>
-              <span className="font-display font-bold text-zinc-100 text-lg tracking-tight">
-                Jaithra<span className="text-accent-light font-black">.</span>
+              <span className="font-display font-bold text-slate-900 text-lg tracking-tight">
+                Jaithra<span className="text-accent font-black">.</span>
               </span>
             </div>
-            <p className="text-zinc-400 text-sm leading-relaxed max-w-sm">
+            <p className="text-slate-600 text-sm leading-relaxed max-w-sm">
               Python & Full Stack Developer building clean web applications, automation pipelines, and AI systems. Available for freelance projects and technical consulting.
             </p>
           </div>
 
           {/* Navigation Links Column */}
           <nav aria-label="Footer navigation">
-            <p className="font-display font-bold text-xs text-zinc-100 uppercase tracking-wider mb-4">
+            <p className="font-display font-bold text-xs text-slate-900 uppercase tracking-wider mb-4">
               Navigation
             </p>
             <div className="grid grid-cols-2 gap-2.5">
               {footerLinks.map((link) => (
                 <button
                   key={link.href}
-                  onClick={() => handleNavClick(link.href)}
-                  className="text-left text-zinc-400 text-sm hover:text-accent-light font-medium transition-colors duration-150 py-0.5"
+                  onClick={() => handleNavClick(link.href, link.tint)}
+                  className="text-left text-slate-600 text-sm hover:text-accent font-medium transition-colors duration-150 py-0.5"
                 >
                   {link.label}
                 </button>
@@ -74,7 +84,7 @@ const Footer = ({ currentView, onNavigateToAnnouncements }) => {
 
           {/* Connect Column */}
           <div aria-label="Social links and availability">
-            <p className="font-display font-bold text-xs text-zinc-100 uppercase tracking-wider mb-4">
+            <p className="font-display font-bold text-xs text-slate-900 uppercase tracking-wider mb-4">
               Connect
             </p>
             <div className="flex gap-2.5 mb-5">
@@ -87,29 +97,29 @@ const Footer = ({ currentView, onNavigateToAnnouncements }) => {
                   aria-label={label}
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-9 h-9 rounded-full bg-[#1a1a20] border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-accent-light hover:border-accent/50 transition-colors"
+                  className="w-9 h-9 rounded-full bg-white border border-slate-200/90 shadow-sm flex items-center justify-center text-slate-600 hover:text-accent hover:border-accent/40 transition-colors"
                 >
                   <Icon size={15} />
                 </motion.a>
               ))}
             </div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-emerald-400 text-xs font-semibold">Available for select projects</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-emerald-800 text-xs font-semibold">Available for select projects</span>
             </div>
           </div>
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between pt-6 border-t border-white/[0.07] gap-4">
-          <p className="text-zinc-500 text-xs">
+        <div className="flex flex-col sm:flex-row items-center justify-between pt-6 border-t border-slate-200/80 gap-4">
+          <p className="text-slate-500 text-xs">
             © {new Date().getFullYear()} Jaithra Addepalli. Designed & built with care.
           </p>
           <motion.button
             onClick={scrollToTop}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.95 }}
-            className="w-8 h-8 rounded-full bg-[#1a1a20] border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-accent-light hover:border-accent/50 transition-colors"
+            className="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:text-accent hover:border-accent transition-colors shadow-sm"
             aria-label="Scroll to top"
           >
             <FiArrowUp size={14} />

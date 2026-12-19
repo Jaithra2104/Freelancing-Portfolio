@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" fill="none">
+  <rect x="135" y="72" width="530" height="356" rx="30" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Timeline vertical spine -->
+  <line x1="222" y1="126" x2="222" y2="374" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+  <!-- Node 1 -->
+  <circle cx="222" cy="144" r="14" fill="#2563eb"/>
+  <circle cx="222" cy="144" r="5" fill="#ffffff"/>
+  <rect x="258" y="114" width="372" height="62" rx="16" fill="#eff6ff" stroke="#bfdbfe"/>
+  <rect x="280" y="132" width="150" height="12" rx="6" fill="#0f172a"/>
+  <rect x="280" y="152" width="210" height="8" rx="4" fill="#3b82f6" opacity="0.55"/>
+  <rect x="548" y="132" width="60" height="22" rx="11" fill="#ffffff" stroke="#bfdbfe"/>
+  <!-- Node 2 -->
+  <circle cx="222" cy="250" r="14" fill="#4f46e5"/>
+  <circle cx="222" cy="250" r="5" fill="#ffffff"/>
+  <rect x="258" y="220" width="372" height="62" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="280" y="238" width="175" height="12" rx="6" fill="#0f172a"/>
+  <rect x="280" y="258" width="190" height="8" rx="4" fill="#64748b" opacity="0.4"/>
+  <rect x="548" y="238" width="60" height="22" rx="11" fill="#ffffff" stroke="#e2e8f0"/>
+  <!-- Node 3 -->
+  <circle cx="222" cy="356" r="14" fill="#10b981"/>
+  <circle cx="222" cy="356" r="5" fill="#ffffff"/>
+  <rect x="258" y="326" width="372" height="62" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="280" y="344" width="142" height="12" rx="6" fill="#0f172a"/>
+  <rect x="280" y="364" width="228" height="8" rx="4" fill="#64748b" opacity="0.35"/>
+  <rect x="548" y="344" width="60" height="22" rx="11" fill="#ecfdf5" stroke="#a7f3d0"/>
+</svg>

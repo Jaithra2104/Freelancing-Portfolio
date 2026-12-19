@@ -23,12 +23,12 @@
 
 ## 2. Core Decisions Recorded
 
-- **Theme Strategy:** Sleek dark Obsidian & Indigo palette — deep matte obsidian (`#0a0a0c`), card surfaces (`#141418`), elevated surfaces (`#1a1a20`), off-white ink (`#f4f4f5`), zinc secondary text (`#a1a1aa`), crisp indigo accent (`#6366f1` / `#818cf8`), and hairline white borders.
+- **Theme Strategy:** Crisp Alabaster & Sapphire professional light theme — cool alabaster (`#f8fafc`), mist secondary (`#f1f5f9`), pure gallery white cards (`#ffffff`), deep slate ink (`#0f172a`), slate body (`#475569`), sapphire blue accent (`#2563eb` / `#3b82f6` / `#4f46e5`), and soft pastel slide tones inspired by LiquidDrag.
 - **Typography:** `Plus Jakarta Sans` for display headlines + `Inter` for body copy + `JetBrains Mono` for code/metadata.
-- **Header:** Centered floating capsule navbar with dark frosted blur and delicate hairline border.
-- **Atmosphere:** Matte obsidian canvas with ultra-subtle top indigo ambient wash and architectural hairline grid.
-- **Skills Section:** Retained original category card structure with animated skill progress bars and percentages, recolored to Obsidian & Indigo palette.
-- **Custom Animations:** User will provide custom animation snippets to integrate into specific requested sections.
+- **Header:** Centered floating capsule navbar with airy white frosted blur and delicate slate border.
+- **Atmosphere:** Bright minimal canvas with airy sky/ice top ambient wash and delicate slate hairline grid.
+- **Skills Section:** Retained original category card structure with animated skill progress bars and percentages, styled in crisp light theme with sapphire/indigo/sky/emerald accents.
+- **Custom Animations:** Reusable `LiquidDrag` WebGL2 shader carousel (`src/components/ui/LiquidDrag.jsx` + `.css`) integrated as Hero portfolio navigator with bespoke vector slides (`public/nav/*.svg`), plus `LiquidPageTransition` WebGL2 liquid-glass wipe overlay for page/section navigation.
 - **Workflow:** Standard GSD Phase execution with verification gates at the conclusion of each phase.
 
 ---

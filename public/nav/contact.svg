@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" fill="none">
+  <rect x="145" y="76" width="510" height="348" rx="30" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Envelope / message header -->
+  <rect x="182" y="110" width="136" height="26" rx="13" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="250" y="127" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="11" fill="#1d4ed8">New Inquiry</text>
+  <rect x="182" y="156" width="212" height="44" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="408" y="156" width="210" height="44" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="182" y="214" width="436" height="44" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="182" y="272" width="436" height="72" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <!-- Send CTA button -->
+  <rect x="182" y="360" width="436" height="42" rx="21" fill="#2563eb"/>
+  <text x="400" y="385" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="13" fill="#ffffff">Send Message →</text>
+  <!-- Floating badge -->
+  <circle cx="606" cy="123" r="14" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <circle cx="606" cy="123" r="5" fill="#10b981"/>
+</svg>

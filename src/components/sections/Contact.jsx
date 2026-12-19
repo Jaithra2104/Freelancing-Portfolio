@@ -5,7 +5,6 @@ import {
   FiMail, FiMapPin, FiLinkedin, FiGithub,
   FiSend, FiCheck, FiAlertCircle,
 } from 'react-icons/fi';
-
 import { SiLeetcode } from 'react-icons/si';
 
 const socialLinks = [
@@ -17,7 +16,7 @@ const socialLinks = [
 
 const Contact = () => {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
-  const [status, setStatus] = useState('idle'); // idle | loading | success | error
+  const [status, setStatus] = useState('idle');
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -30,7 +29,6 @@ const Contact = () => {
     const accessKey = import.meta.env.VITE_WEB3FORMS_KEY;
 
     if (!accessKey) {
-      // Fallback: Simulate submission if environment key is not configured yet
       await new Promise((r) => setTimeout(r, 1500));
       setStatus('success');
       setForm({ name: '', email: '', subject: '', message: '' });
@@ -43,7 +41,7 @@ const Contact = () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          Accept: 'application/json',
         },
         body: JSON.stringify({
           access_key: accessKey,
@@ -51,7 +49,7 @@ const Contact = () => {
           email: form.email,
           subject: form.subject,
           message: `${form.message}\n\nContact Email: ${form.email}`,
-        })
+        }),
       });
 
       const result = await response.json();
@@ -71,14 +69,6 @@ const Contact = () => {
 
   return (
     <section id="contact" aria-label="Contact Jaithra Addepalli" className="section-padding relative">
-      {/* Background glow */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: 'radial-gradient(ellipse at 50% 100%, rgba(99,102,241,0.09) 0%, transparent 60%)',
-        }}
-      />
-
       <div className="container-custom relative z-10">
         <SectionHeader
           label="Collaboration"
@@ -89,47 +79,43 @@ const Contact = () => {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 max-w-5xl mx-auto">
           {/* Left — Contact Info */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-2 space-y-8"
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-2 space-y-7"
           >
-            {/* Info */}
             <div>
-              <h3 className="font-display font-bold text-lg text-text-primary mb-3 leading-snug">
+              <h3 className="font-display font-bold text-lg sm:text-xl text-slate-900 mb-3 leading-snug">
                 Have an idea, automation tool, startup concept, or student project in mind? Let’s turn it into something real.
               </h3>
-              <p className="text-text-secondary text-xs leading-relaxed">
+              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                 Whether you need a performant React interface, an automated scraper pipeline, a backend Flask REST API, or an academic final-year application — I can help you build and deploy it.
               </p>
             </div>
 
-            {/* Availability badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-emerald-400 text-xs font-semibold">Available for select projects</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-emerald-800 text-xs font-semibold">Available for select projects</span>
             </div>
 
-            {/* Contact details */}
-            <div className="space-y-3.5">
-              <div className="flex items-center gap-3 text-text-secondary text-xs">
-                <div className="w-8 h-8 rounded-lg glass flex items-center justify-center">
-                  <FiMail size={13} className="text-accent-light" />
+            <div className="space-y-3">
+              <div className="flex items-center gap-3 text-slate-700 text-xs sm:text-sm">
+                <div className="w-9 h-9 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center">
+                  <FiMail size={14} className="text-accent" />
                 </div>
                 <span>jaithraaddepalli17@gmail.com</span>
               </div>
-              <div className="flex items-center gap-3 text-text-secondary text-xs">
-                <div className="w-8 h-8 rounded-lg glass flex items-center justify-center">
-                  <FiMapPin size={13} className="text-accent-light" />
+              <div className="flex items-center gap-3 text-slate-700 text-xs sm:text-sm">
+                <div className="w-9 h-9 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center">
+                  <FiMapPin size={14} className="text-accent" />
                 </div>
                 <span>Hyderabad, India · Remote-friendly</span>
               </div>
             </div>
 
-            {/* Social Links */}
-            <div className="space-y-3">
-              <p className="text-text-primary text-[10px] font-bold uppercase tracking-wider font-mono">Connect</p>
+            <div className="space-y-2.5">
+              <p className="text-slate-500 text-[11px] font-bold uppercase tracking-wider font-mono">Connect</p>
               {socialLinks.map(({ icon: Icon, href, label, username }) => (
                 <motion.a
                   key={label}
@@ -137,12 +123,12 @@ const Contact = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ x: 4 }}
-                  className="flex items-center gap-3 text-text-secondary hover:text-accent-light transition-colors duration-200 group"
+                  className="flex items-center gap-3 text-slate-600 hover:text-accent transition-colors duration-200 group"
                 >
-                  <div className="w-8 h-8 rounded-lg glass border border-white/[0.06] group-hover:border-accent/30 flex items-center justify-center transition-all duration-200">
-                    <Icon size={13} />
+                  <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 shadow-sm group-hover:border-accent/40 flex items-center justify-center transition-colors">
+                    <Icon size={14} />
                   </div>
-                  <span className="text-xs">{username}</span>
+                  <span className="text-xs font-medium truncate">{username}</span>
                 </motion.a>
               ))}
             </div>
@@ -150,18 +136,17 @@ const Contact = () => {
 
           {/* Right — Contact Form */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-3"
           >
-            <div className="bg-[#141418] rounded-3xl p-6 md:p-8 border border-white/[0.08] shadow-card">
+            <div className="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/90 shadow-card">
               <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Name + Email row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1">
-                    <label htmlFor="contact-name" className="block text-text-secondary text-[10px] font-mono uppercase tracking-wider">
+                  <div className="space-y-1.5">
+                    <label htmlFor="contact-name" className="block text-slate-600 text-[11px] font-mono uppercase tracking-wider font-semibold">
                       Your Name
                     </label>
                     <input
@@ -172,11 +157,11 @@ const Contact = () => {
                       onChange={handleChange}
                       placeholder="e.g. Rahul"
                       required
-                      className="form-input text-xs"
+                      className="form-input text-sm"
                     />
                   </div>
-                  <div className="space-y-1">
-                    <label htmlFor="contact-email" className="block text-text-secondary text-[10px] font-mono uppercase tracking-wider">
+                  <div className="space-y-1.5">
+                    <label htmlFor="contact-email" className="block text-slate-600 text-[11px] font-mono uppercase tracking-wider font-semibold">
                       Email Address
                     </label>
                     <input
@@ -187,14 +172,13 @@ const Contact = () => {
                       onChange={handleChange}
                       placeholder="e.g. rahul@example.com"
                       required
-                      className="form-input text-xs"
+                      className="form-input text-sm"
                     />
                   </div>
                 </div>
 
-                {/* Subject */}
-                <div className="space-y-1">
-                  <label htmlFor="contact-subject" className="block text-text-secondary text-[10px] font-mono uppercase tracking-wider">
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-subject" className="block text-slate-600 text-[11px] font-mono uppercase tracking-wider font-semibold">
                     Subject
                   </label>
                   <input
@@ -205,13 +189,12 @@ const Contact = () => {
                     onChange={handleChange}
                     placeholder="What project are we discussing?"
                     required
-                    className="form-input text-xs"
+                    className="form-input text-sm"
                   />
                 </div>
 
-                {/* Message */}
-                <div className="space-y-1">
-                  <label htmlFor="contact-message" className="block text-text-secondary text-[10px] font-mono uppercase tracking-wider">
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-message" className="block text-slate-600 text-[11px] font-mono uppercase tracking-wider font-semibold">
                     Message
                   </label>
                   <textarea
@@ -222,18 +205,17 @@ const Contact = () => {
                     placeholder="Tell me a bit about the requirements, goals, or timeline..."
                     required
                     rows={4}
-                    className="form-input text-xs resize-none"
+                    className="form-input text-sm resize-none"
                   />
                 </div>
 
-                {/* Submit */}
                 <motion.button
                   type="submit"
                   disabled={status === 'loading' || status === 'success'}
                   whileHover={status === 'idle' ? { scale: 1.01, y: -1 } : {}}
                   whileTap={status === 'idle' ? { scale: 0.99 } : {}}
-                  className={`w-full btn-primary justify-center py-3 text-xs tracking-wider uppercase font-semibold transition-all duration-300 ${
-                    status === 'success' ? 'bg-emerald-600 hover:bg-emerald-600' : ''
+                  className={`w-full btn-primary justify-center py-3.5 text-xs tracking-wider uppercase font-semibold transition-all duration-300 ${
+                    status === 'success' ? '!bg-emerald-600 !border-emerald-600' : ''
                   } ${status === 'loading' ? 'opacity-70 cursor-wait' : ''}`}
                 >
                   {status === 'idle' && (
@@ -266,8 +248,8 @@ const Contact = () => {
                   )}
                 </motion.button>
 
-                <p className="text-text-muted text-[10px] text-center mt-3">
-                  I typically respond within 24 hours. Let's make something clean.
+                <p className="text-slate-500 text-xs text-center pt-1">
+                  I typically respond within 24 hours.
                 </p>
               </form>
             </div>

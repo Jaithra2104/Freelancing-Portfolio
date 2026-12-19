@@ -3,16 +3,16 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FiMenu, FiX, FiArrowUpRight } from 'react-icons/fi';
 
 const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Services', href: '#services' },
-  { label: 'Journey', href: '#experience' },
-  { label: 'Announcements', href: '#announcements' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About', href: '#about', tint: '#d5e6f4' },
+  { label: 'Skills', href: '#skills', tint: '#d9eee6' },
+  { label: 'Projects', href: '#projects', tint: '#dfe3f7' },
+  { label: 'Services', href: '#services', tint: '#dce7f5' },
+  { label: 'Journey', href: '#experience', tint: '#f2e4d8' },
+  { label: 'Announcements', href: '#announcements', tint: '#dbeafe' },
+  { label: 'Contact', href: '#contact', tint: '#e0e6f5' },
 ];
 
-const Navbar = ({ currentView }) => {
+const Navbar = ({ currentView, onNavigate }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
@@ -21,7 +21,6 @@ const Navbar = ({ currentView }) => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
 
-      // Only track scroll section when on home page
       if (currentView !== 'home') return;
 
       const sections = navLinks
@@ -41,21 +40,21 @@ const Navbar = ({ currentView }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [currentView]);
 
-  const handleNavClick = (href) => {
+  const handleNavClick = (href, tint) => {
     setMobileOpen(false);
+    if (onNavigate) {
+      onNavigate(href, { color: tint });
+      return;
+    }
     if (href === '#announcements') {
       window.location.assign('#announcements');
       return;
     }
-
     if (currentView === 'announcements') {
       window.location.assign(href);
     } else {
       const id = href.replace('#', '');
-      const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -66,33 +65,27 @@ const Navbar = ({ currentView }) => {
         className="fixed top-3 sm:top-4 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none transition-all duration-300"
       >
         <motion.nav
-          initial={{ y: -30, opacity: 0 }}
+          initial={{ y: -26, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           role="navigation"
           aria-label="Main navigation"
           className={`max-w-4xl mx-auto w-full pointer-events-auto rounded-full transition-all duration-300 flex items-center justify-between px-3.5 sm:px-5 py-2 sm:py-2.5 ${
             scrolled
-              ? 'bg-[#111115]/90 backdrop-blur-md border border-white/[0.1] shadow-capsule'
-              : 'bg-[#111115]/70 backdrop-blur-sm border border-white/[0.08] shadow-sm'
+              ? 'bg-white/90 backdrop-blur-lg border border-slate-200/90 shadow-capsule'
+              : 'bg-white/78 backdrop-blur-md border border-slate-200/75 shadow-card'
           }`}
         >
           {/* Logo / Monogram Brand */}
           <button
-            onClick={() => {
-              if (currentView === 'announcements') {
-                window.location.assign('#');
-              } else {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }
-            }}
+            onClick={() => handleNavClick('#', '#d5e6f4')}
             className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-full pr-2"
           >
-            <div className="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center font-display font-bold text-xs shadow-glow transition-transform duration-300 group-hover:scale-105">
+            <div className="w-8 h-8 rounded-full bg-slate-900 group-hover:bg-accent text-white flex items-center justify-center font-display font-bold text-xs shadow-sm transition-colors duration-300">
               <span>JA</span>
             </div>
-            <span className="font-display font-bold text-zinc-100 text-sm sm:text-base tracking-tight">
-              Jaithra<span className="text-accent-light font-black">.</span>
+            <span className="font-display font-bold text-slate-900 text-sm sm:text-base tracking-tight">
+              Jaithra<span className="text-accent font-black">.</span>
             </span>
           </button>
 
@@ -108,12 +101,12 @@ const Navbar = ({ currentView }) => {
               return (
                 <button
                   key={link.href}
-                  onClick={() => handleNavClick(link.href)}
+                  onClick={() => handleNavClick(link.href, link.tint)}
                   aria-current={isActive ? 'page' : undefined}
                   className={`relative px-3 py-1.5 text-xs sm:text-sm font-medium rounded-full transition-colors duration-200 ${
                     isActive
-                      ? 'text-accent-light font-semibold bg-accent-muted'
-                      : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06]'
+                      ? 'text-accent font-semibold bg-accent-muted'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
                   }`}
                 >
                   {link.label}
@@ -125,7 +118,7 @@ const Navbar = ({ currentView }) => {
           {/* Right Action CTA */}
           <div className="hidden sm:flex items-center gap-2">
             <button
-              onClick={() => handleNavClick('#contact')}
+              onClick={() => handleNavClick('#contact', '#e0e6f5')}
               className="btn-primary text-xs py-2 px-4 shadow-sm"
             >
               <span>Get in Touch</span>
@@ -136,7 +129,7 @@ const Navbar = ({ currentView }) => {
           {/* Mobile Menu Toggle Button */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-2 text-zinc-300 hover:text-white hover:bg-white/[0.06] rounded-full transition-colors focus:outline-none"
+            className="md:hidden p-2 text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-full transition-colors focus:outline-none"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
@@ -157,24 +150,24 @@ const Navbar = ({ currentView }) => {
             id="mobile-menu"
             role="menu"
             aria-label="Mobile navigation menu"
-            className="fixed top-20 left-4 right-4 z-50 bg-[#141418]/95 backdrop-blur-xl rounded-2xl border border-white/[0.1] shadow-2xl p-4 md:hidden"
+            className="fixed top-20 left-4 right-4 z-50 bg-white/95 backdrop-blur-xl rounded-2xl border border-slate-200/90 shadow-2xl p-4 md:hidden"
           >
             <div className="flex flex-col space-y-1">
               {navLinks.map((link) => (
                 <button
                   key={link.href}
-                  onClick={() => handleNavClick(link.href)}
+                  onClick={() => handleNavClick(link.href, link.tint)}
                   role="menuitem"
-                  className="w-full text-left px-3.5 py-2.5 text-zinc-300 hover:text-accent-light hover:bg-white/[0.05] rounded-xl text-sm font-medium transition-colors"
+                  className="w-full text-left px-3.5 py-2.5 text-slate-700 hover:text-accent hover:bg-slate-50 rounded-xl text-sm font-medium transition-colors"
                 >
                   {link.label}
                 </button>
               ))}
             </div>
 
-            <div className="mt-3 pt-3 border-t border-white/[0.08]">
+            <div className="mt-3 pt-3 border-t border-slate-100">
               <button
-                onClick={() => handleNavClick('#contact')}
+                onClick={() => handleNavClick('#contact', '#e0e6f5')}
                 className="btn-primary w-full justify-center text-xs py-2.5"
               >
                 <span>Get in Touch</span>

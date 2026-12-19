@@ -37,19 +37,19 @@ const SkillCard = ({ category, icon, color, items }) => {
   return (
     <motion.div
       variants={itemVariants}
-      whileHover={{ y: -6, borderColor: `${color}66` }}
-      className="bg-[#141418] rounded-2xl p-6 border border-white/[0.08] shadow-card hover:shadow-card-hover transition-all duration-300 group"
+      whileHover={{ y: -6, borderColor: `${color}55` }}
+      className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card hover:shadow-card-hover transition-all duration-300 group"
       style={{ '--accent-color': color }}
     >
       {/* Category header */}
       <div className="flex items-center gap-3 mb-6">
         <div
           className="w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110"
-          style={{ background: `${color}1f`, border: `1px solid ${color}33` }}
+          style={{ background: `${color}14`, border: `1px solid ${color}25` }}
         >
           <Icon size={18} style={{ color }} />
         </div>
-        <h3 className="font-display font-semibold text-zinc-100 text-lg">
+        <h3 className="font-display font-semibold text-slate-900 text-lg">
           {category}
         </h3>
       </div>
@@ -59,14 +59,14 @@ const SkillCard = ({ category, icon, color, items }) => {
         {items.map(({ name, level }) => (
           <div key={name}>
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-zinc-300 text-sm font-medium">
+              <span className="text-slate-700 text-sm font-medium">
                 {name}
               </span>
-              <span className="text-zinc-500 text-xs font-mono font-medium">
+              <span className="text-slate-500 text-xs font-mono font-medium">
                 {level}%
               </span>
             </div>
-            <div className="h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+            <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
               <motion.div
                 initial={{ width: 0 }}
                 whileInView={{ width: `${level}%` }}
@@ -74,7 +74,7 @@ const SkillCard = ({ category, icon, color, items }) => {
                 transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 className="h-full rounded-full"
                 style={{
-                  background: `linear-gradient(90deg, ${color}, ${color}bb)`,
+                  background: `linear-gradient(90deg, ${color}, ${color}cc)`,
                 }}
               />
             </div>
