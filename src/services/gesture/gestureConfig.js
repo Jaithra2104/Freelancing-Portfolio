@@ -55,13 +55,12 @@ export const GESTURE_CONFIG = {
     waveWindowMs: 1400,
     waveMinReversals: 3, // ~2 left-right cycles
 
-    // Air Mouse (Eye Tracking + 3-Blink Click)
-    airMouseSensitivity: 1.8,
-    airMouseSmoothing: 0.3,
-    hoverStabilizeMs: 180,
-    blinkThreshold: 0.52,
-    blinkRequiredCount: 3,
-    blinkWindowMs: 2400,
+    // Air Mouse (Single Index Finger + 3s Dwell-to-Click)
+    airMouseSensitivity: 1.4,
+    airMouseSmoothing: 0.35,
+    hoverStabilizeMs: 150,
+    dwellClickMs: 3000,
+    indexPointConsecutiveFrames: 3,
 
     // Open palm & Closed fist
     fingerExtendedRatio: 1.05, // tip-to-wrist > pip-to-wrist * ratio
@@ -105,7 +104,7 @@ export const GESTURE_TYPES = {
   SWIPE_RIGHT: 'SWIPE_RIGHT',
   SWIPE_UP: 'SWIPE_UP',
   SWIPE_DOWN: 'SWIPE_DOWN',
-  PINCH: 'PINCH',
+  INDEX_POINT: 'INDEX_POINT',
   CLOSED_FIST: 'CLOSED_FIST',
   GOODBYE_WAVE: 'GOODBYE_WAVE',
 };

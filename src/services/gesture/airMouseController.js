@@ -10,10 +10,12 @@ export class AirMouseController {
     this.y = typeof window !== 'undefined' ? window.innerHeight / 2 : 0;
     this.hoveredElement = null;
     this.hoverStartedAt = 0;
+    this.lastClickedElement = null;
   }
 
   reset() {
     this.clearHover();
+    this.lastClickedElement = null;
   }
 
   clearHover() {
@@ -72,16 +74,36 @@ export class AirMouseController {
 
     if (approved !== this.hoveredElement) {
       this.clearHover();
-      if (approved) {
+      if (!approved) {
+        this.lastClickedElement = null;
+      } else {
         this.hoveredElement = approved;
         this.hoveredElement.setAttribute('data-air-hover', 'true');
         this.hoverStartedAt = nowMs;
       }
     }
 
+    const elapsed = this.hoveredElement ? Math.max(0, nowMs - this.hoverStartedAt) : 0;
     const isStable =
       Boolean(this.hoveredElement) &&
-      nowMs - this.hoverStartedAt >= GESTURE_CONFIG.thresholds.hoverStabilizeMs;
+      elapsed >= GESTURE_CONFIG.thresholds.hoverStabilizeMs;
+
+    const alreadyClicked =
+      Boolean(this.hoveredElement) && this.hoveredElement === this.lastClickedElement;
+
+    const dwellProgress =
+      this.hoveredElement && !alreadyClicked
+        ? Math.min(1, elapsed / GESTURE_CONFIG.thresholds.dwellClickMs)
+        : 0;
+
+    const shouldClick =
+      Boolean(this.hoveredElement) &&
+      !alreadyClicked &&
+      elapsed >= GESTURE_CONFIG.thresholds.dwellClickMs;
+
+    if (shouldClick) {
+      this.lastClickedElement = this.hoveredElement;
+    }
 
     return {
       x: Math.round(this.x),
@@ -89,6 +111,8 @@ export class AirMouseController {
       hoveredTarget: this.hoveredElement,
       hoverLabel: this.getTargetLabel(this.hoveredElement),
       isStable,
+      dwellProgress,
+      shouldClick,
     };
   }
 

@@ -16,14 +16,14 @@ export class GestureRecognizer {
     this.smoothedLandmarks = null;
     this.palmHistory = [];
     this.waveHistory = [];
-    this.isPinching = false;
+    this.indexPointFrames = 0;
   }
 
   reset() {
     this.smoothedLandmarks = null;
     this.palmHistory = [];
     this.waveHistory = [];
-    this.isPinching = false;
+    this.indexPointFrames = 0;
   }
 
   smooth(landmarks) {
@@ -166,16 +166,23 @@ export class GestureRecognizer {
     const ringCurled = this.isFingerCurled(lm, 16, 14);
     const pinkyCurled = this.isFingerCurled(lm, 20, 18);
 
-    // 3. Single index finger pointing (Air Mouse + Dwell-Touch)
-    if (indexExt && !middleExt && !ringExt && !pinkyExt) {
-      this.palmHistory = [];
-      this.waveHistory = [];
-      return {
-        gesture: GESTURE_TYPES.PINCH,
-        pinchHeld: true,
-        pinchReleased: false,
-        pinchPoint: { x: lm[8].x, y: lm[8].y },
-      };
+    // Thumb folded check: thumb tip (4) close to index MCP (5) relative to palm size
+    const palmSize = distance2D(lm[5], lm[0]) || 0.1;
+    const thumbFolded = distance2D(lm[4], lm[5]) < palmSize * 0.65;
+
+    // 2. Single index finger pointing (strictly 1 extended index finger, others curled/folded)
+    if (indexExt && middleCurled && ringCurled && pinkyCurled && thumbFolded) {
+      this.indexPointFrames += 1;
+      if (this.indexPointFrames >= GESTURE_CONFIG.thresholds.indexPointConsecutiveFrames) {
+        this.palmHistory = [];
+        this.waveHistory = [];
+        return {
+          gesture: GESTURE_TYPES.INDEX_POINT,
+          pointCoords: { x: lm[8].x, y: lm[8].y },
+        };
+      }
+    } else {
+      this.indexPointFrames = 0;
     }
 
     // 4. Closed fist (pause)

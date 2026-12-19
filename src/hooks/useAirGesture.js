@@ -159,12 +159,65 @@ export function useAirGesture({ pageOrder, activePageIndex, onNavigate }) {
 
       let classified = {
         gesture: GESTURE_TYPES.NONE,
+        pointCoords: null,
       };
 
       if (hasHand) {
         classified = recognizerRef.current.classify(result.landmarks[0], nowMs);
       } else {
         recognizerRef.current.reset();
+        airMouseRef.current.reset();
+        setCursor(HIDDEN_CURSOR);
+        setHoverLabel('');
+      }
+
+      // Air Mouse mode: Single Index Finger + 3-Second Dwell-to-Click
+      if (
+        stateMachineRef.current.state !== GESTURE_STATES.PAUSED &&
+        classified.gesture === GESTURE_TYPES.INDEX_POINT &&
+        classified.pointCoords
+      ) {
+        const pos = airMouseRef.current.updatePosition(
+          classified.pointCoords.x,
+          classified.pointCoords.y,
+          nowMs
+        );
+
+        let justClicked = false;
+        if (pos.shouldClick && pos.hoveredTarget) {
+          if (executorRef.current.clickTarget(pos.hoveredTarget)) {
+            justClicked = true;
+            setLastAction(`Clicked: ${pos.hoverLabel}`);
+            setStatusMessage(`Clicked: ${pos.hoverLabel}`);
+          }
+        } else if (pos.hoveredTarget && pos.dwellProgress > 0) {
+          const secsLeft = Math.ceil((1 - pos.dwellProgress) * 3);
+          setStatusMessage(`Hold on "${pos.hoverLabel}" (${secsLeft}s)`);
+        } else {
+          setStatusMessage('Air Mouse Active');
+        }
+
+        setCursor({
+          visible: true,
+          x: pos.x,
+          y: pos.y,
+          isHovering: Boolean(pos.hoveredTarget),
+          dwellProgress: pos.dwellProgress,
+          justClicked,
+        });
+        setHoverLabel(pos.hoverLabel);
+        if (lastUiGestureRef.current !== GESTURE_TYPES.INDEX_POINT) {
+          lastUiGestureRef.current = GESTURE_TYPES.INDEX_POINT;
+          setDetectedGesture(GESTURE_TYPES.INDEX_POINT);
+        }
+        return;
+      }
+
+      // Deactivate Air Mouse cursor when single-index-finger pose is no longer recognized
+      if (lastUiGestureRef.current === GESTURE_TYPES.INDEX_POINT) {
+        airMouseRef.current.reset();
+        setCursor(HIDDEN_CURSOR);
+        setHoverLabel('');
       }
 
       const { state, confirmedGesture } = stateMachineRef.current.update(

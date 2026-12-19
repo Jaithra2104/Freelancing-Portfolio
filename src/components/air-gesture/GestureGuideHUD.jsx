@@ -23,6 +23,12 @@ const GUIDE_ITEMS = [
     hint: 'Show an open palm to keep your hand ready.',
   },
   {
+    type: GESTURE_TYPES.INDEX_POINT,
+    label: 'Index Finger',
+    action: '3s Dwell Click',
+    hint: 'Point 1 index finger to move. Hold 3s on a button to click.',
+  },
+  {
     type: GESTURE_TYPES.CLOSED_FIST,
     label: 'Closed Fist',
     action: 'Pause',

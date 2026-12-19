@@ -8,6 +8,7 @@ const INSTRUCTIONS = [
   { gesture: 'Swipe Left', action: 'Previous section' },
   { gesture: 'Swipe Up / Down', action: 'Scroll content' },
   { gesture: 'Open Palm', action: 'Hand ready' },
+  { gesture: 'Index Finger (3s)', action: 'Move & click' },
   { gesture: 'Closed Fist', action: 'Pause gestures' },
   { gesture: 'Goodbye Wave', action: 'Turn OFF' },
 ];
