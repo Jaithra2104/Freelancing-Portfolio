@@ -21,6 +21,7 @@ import VirtualCursor from './components/air-gesture/VirtualCursor';
 import { useAirGesture } from './hooks/useAirGesture';
 import AIAssistantWidget from './components/ai-assistant/AIAssistantWidget';
 import { useAIAssistant } from './hooks/useAIAssistant';
+import MobileToast from './components/ui/MobileToast';
 
 const PAGE_ORDER = [
   'hero',
@@ -43,7 +44,15 @@ function getInitialPageIndex() {
 
 function App() {
   const [activePageIndex, setActivePageIndex] = useState(getInitialPageIndex);
+  const [toastMessage, setToastMessage] = useState('');
   const deckRef = useRef(null);
+  const toastTimerRef = useRef(null);
+
+  const showToast = useCallback((msg) => {
+    setToastMessage(msg);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToastMessage(''), 3500);
+  }, []);
 
   // Keep browser hash in sync with active full-screen page
   const handlePageIndexChange = useCallback((index) => {
@@ -162,6 +171,18 @@ function App() {
     onNavigate: handleNavigate,
   });
 
+  useEffect(() => {
+    if (airGesture.isEnabled) {
+      showToast('Air Gestures turned ON');
+    }
+  }, [airGesture.isEnabled, showToast]);
+
+  useEffect(() => {
+    if (aiAssistant.status === 'listening') {
+      showToast('Listening... Speak and ask about Jaithra');
+    }
+  }, [aiAssistant.status, showToast]);
+
   return (
     <div className="relative min-h-screen bg-bg-primary text-text-primary overflow-x-hidden">
       {/* SEO — Structured Data & Dynamic Head */}
@@ -188,6 +209,9 @@ function App() {
           showCounter
         />
       </main>
+
+      {/* Top push notification toast */}
+      <MobileToast message={toastMessage} />
 
       {/* Air Gesture Control + Air Mouse (opt-in, local-only) */}
       <GestureGuideHUD
