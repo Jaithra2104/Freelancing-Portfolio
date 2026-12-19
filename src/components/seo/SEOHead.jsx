@@ -9,12 +9,6 @@ const viewMeta = {
       'Jaithra Addepalli is a Python & Full Stack Developer building web applications, AI tools, and automation systems with Flask, React, and modern technologies. Available for freelance projects.',
     canonical: SITE_URL + '/',
   },
-  announcements: {
-    title: 'Announcements — Jaithra Addepalli | Developer Updates & Resources',
-    description:
-      'Latest announcements, courses, certifications, and developer resources shared by Jaithra Addepalli — Python & Full Stack Developer.',
-    canonical: SITE_URL + '/#announcements',
-  },
 };
 
 const SEOHead = ({ currentView = 'home' }) => {

@@ -8,11 +8,10 @@ const navLinks = [
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
   { label: 'Services', href: '#services' },
-  { label: 'Announcements', href: '#announcements' },
   { label: 'Contact', href: '#contact' },
 ];
 
-const Navbar = ({ currentView, activePageId, onNavigate }) => {
+const Navbar = ({ activePageId, onNavigate }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleNavClick = (href) => {
@@ -21,18 +20,10 @@ const Navbar = ({ currentView, activePageId, onNavigate }) => {
       onNavigate(href);
       return;
     }
-    if (href === '#announcements') {
-      window.location.assign('#announcements');
-      return;
-    }
     window.location.assign(href);
   };
 
-  const isHomeActive = (link) => {
-    if (currentView === 'announcements') return link.href === '#announcements';
-    if (!activePageId) return false;
-    return link.href === `#${activePageId}`;
-  };
+  const isActive = (link) => activePageId && link.href === `#${activePageId}`;
 
   return (
     <>
@@ -64,7 +55,7 @@ const Navbar = ({ currentView, activePageId, onNavigate }) => {
           {/* Desktop Navigation Links */}
           <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
-              const active = isHomeActive(link);
+              const active = isActive(link);
               return (
                 <button
                   key={link.href}
@@ -121,7 +112,7 @@ const Navbar = ({ currentView, activePageId, onNavigate }) => {
           >
             <div className="flex flex-col space-y-1">
               {navLinks.map((link) => {
-                const active = isHomeActive(link);
+                const active = isActive(link);
                 return (
                   <button
                     key={link.href}

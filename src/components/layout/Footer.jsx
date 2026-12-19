@@ -3,13 +3,12 @@ import { FiGithub, FiLinkedin, FiMail, FiArrowUp } from 'react-icons/fi';
 import { SiLeetcode } from 'react-icons/si';
 
 const footerLinks = [
-  { label: 'About', href: '#about', tint: '#d5e6f4' },
-  { label: 'Skills', href: '#skills', tint: '#d9eee6' },
-  { label: 'Projects', href: '#projects', tint: '#dfe3f7' },
-  { label: 'Services', href: '#services', tint: '#dce7f5' },
-  { label: 'Journey', href: '#experience', tint: '#f2e4d8' },
-  { label: 'Announcements', href: '#announcements', tint: '#dbeafe' },
-  { label: 'Contact', href: '#contact', tint: '#e0e6f5' },
+  { label: 'About', href: '#about' },
+  { label: 'Journey', href: '#experience' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Services', href: '#services' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 const socialLinks = [
@@ -19,30 +18,22 @@ const socialLinks = [
   { icon: FiMail, href: 'mailto:jaithraaddepalli17@gmail.com', label: 'Email' },
 ];
 
-const Footer = ({ currentView, onNavigate, onNavigateToAnnouncements, compact = false }) => {
+const Footer = ({ onNavigate, compact = false }) => {
   const scrollToTop = () => {
     if (onNavigate) {
-      onNavigate('#', { color: '#d5e6f4', direction: -1 });
+      onNavigate('#hero');
       return;
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleNavClick = (href, tint) => {
+  const handleNavClick = (href) => {
     if (onNavigate) {
-      onNavigate(href, { color: tint });
+      onNavigate(href);
       return;
     }
-    if (href === '#announcements') {
-      onNavigateToAnnouncements();
-      return;
-    }
-    if (currentView === 'announcements') {
-      window.location.assign(href);
-    } else {
-      const id = href.replace('#', '');
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    }
+    const id = href.replace('#', '');
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -77,7 +68,7 @@ const Footer = ({ currentView, onNavigate, onNavigateToAnnouncements, compact = 
               {footerLinks.map((link) => (
                 <button
                   key={link.href}
-                  onClick={() => handleNavClick(link.href, link.tint)}
+                  onClick={() => handleNavClick(link.href)}
                   className="text-left text-slate-600 text-sm hover:text-accent font-medium transition-colors duration-150 py-0.5"
                 >
                   {link.label}
