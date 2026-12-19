@@ -29,7 +29,7 @@ export default function AirGestureButton({
       aria-label={`Air Gesture Control (${isEnabled ? (isPaused ? 'Paused' : 'On') : 'Off'})`}
       aria-expanded={isPanelOpen}
       aria-pressed={isEnabled}
-      className={`fixed bottom-5 left-5 z-40 inline-flex items-center gap-2.5 rounded-full px-3.5 py-2 text-xs font-medium transition-colors duration-200 border backdrop-blur-md shadow-capsule focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+      className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-[max(1rem,env(safe-area-inset-left))] z-40 inline-flex items-center gap-2.5 rounded-full px-3.5 py-2 text-xs font-medium transition-colors duration-200 border backdrop-blur-md shadow-capsule focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
         isEnabled
           ? 'bg-accent text-white border-accent-light/40 hover:bg-accent-hover'
           : 'bg-bg-glass text-text-primary border-surface-border hover:border-surface-borderHover hover:bg-white'

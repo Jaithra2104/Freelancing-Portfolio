@@ -31,7 +31,7 @@ export default function AirGesturePanel({
   return (
     <aside
       aria-label="Air Gesture Control Panel"
-      className="fixed bottom-16 left-5 z-40 w-[min(320px,calc(100vw-2.5rem))] rounded-2xl bg-bg-glass backdrop-blur-xl border border-surface-border shadow-capsule p-4 text-text-primary space-y-3"
+      className="fixed bottom-[max(3.75rem,calc(env(safe-area-inset-bottom)+2.75rem))] left-[max(1rem,env(safe-area-inset-left))] z-40 w-[min(320px,calc(100vw-2rem))] max-h-[min(70dvh,420px)] overflow-y-auto rounded-2xl bg-bg-glass backdrop-blur-xl border border-surface-border shadow-capsule p-4 text-text-primary space-y-3"
     >
       <div className="flex items-center justify-between">
         <div>
