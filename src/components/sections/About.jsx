@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { FiCheck, FiMapPin, FiBookOpen, FiCode, FiAward } from 'react-icons/fi';
+import Lanyard from '../ui/Lanyard';
 
 const highlights = [
   'Clean, production-ready Flask backends & React frontends',
@@ -27,87 +28,44 @@ const About = () => {
       className="section-padding relative"
     >
       <div className="container-custom relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left Column — Developer Card with Quick Highlights */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 w-full max-w-md mx-auto lg:max-w-none"
-          >
-            <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-card">
-              {/* Photo Frame */}
-              <div className="relative rounded-2xl overflow-hidden border border-slate-200/80 aspect-[4/5] bg-slate-100 mb-5">
-                <img
-                  src="/jaithra_profile.jpg"
-                  alt="Jaithra Addepalli — Python & Full Stack Developer professional photo"
-                  width={380}
-                  height={475}
-                  decoding="async"
-                  className="w-full h-full object-cover object-center pointer-events-none"
-                  loading="lazy"
-                />
-              </div>
-
-              {/* Identity Header */}
-              <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-                <div>
-                  <h3 className="font-display font-bold text-slate-900 text-base">
-                    Jaithra Addepalli
-                  </h3>
-                  <p className="text-slate-500 text-xs font-medium">
-                    Python & Full Stack Developer
-                  </p>
-                </div>
-                <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-display font-bold text-xs shadow-sm">
-                  <span>JA</span>
-                </div>
-              </div>
-
-              {/* Quick Facts Grid */}
-              <div className="grid grid-cols-2 gap-2.5 mt-4">
-                <div className="bg-slate-50 rounded-xl p-3 border border-slate-200/70">
-                  <div className="flex items-center gap-1.5 mb-1">
-                    <FiMapPin size={12} className="text-accent" />
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-medium">Location</span>
-                  </div>
-                  <span className="text-xs font-semibold text-slate-800 block">Hyderabad, IN</span>
-                </div>
-
-                <div className="bg-slate-50 rounded-xl p-3 border border-slate-200/70">
-                  <div className="flex items-center gap-1.5 mb-1">
-                    <FiBookOpen size={12} className="text-accent" />
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-medium">Education</span>
-                  </div>
-                  <span className="text-xs font-semibold text-slate-800 block">B.Tech CS / Eng</span>
-                </div>
-
-                <div className="bg-slate-50 rounded-xl p-3 border border-slate-200/70">
-                  <div className="flex items-center gap-1.5 mb-1">
-                    <FiCode size={12} className="text-accent" />
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-medium">Focus</span>
-                  </div>
-                  <span className="text-xs font-semibold text-slate-800 block">Full Stack · APIs</span>
-                </div>
-
-                <div className="bg-emerald-50/70 rounded-xl p-3 border border-emerald-200/70">
-                  <div className="flex items-center gap-1.5 mb-1">
-                    <FiAward size={12} className="text-emerald-600" />
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-700 font-medium">Status</span>
-                  </div>
-                  <span className="text-xs font-semibold text-emerald-700 block">Open for Work</span>
-                </div>
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Column — Interactive 3D Hanging Lanyard Photo Badge */}
+          <div className="lg:col-span-5 w-full flex flex-col items-center justify-start relative">
+            <div className="w-full h-[520px] sm:h-[600px] -mt-6 sm:-mt-12 relative">
+              <Lanyard
+                frontImage="/jaithra_profile.jpg"
+                backImage="/lanyard-back.svg"
+                imageFit="cover"
+                cardColor="#ffffff"
+                orientation="portrait"
+                finish="glossy"
+                cornerRadius={0.3}
+                size={0.58}
+                anchor="center"
+                strapLength={0.44}
+                strapColor="#1e293b"
+                strapWidth={0.68}
+                metal="silver"
+                gravity={1}
+                damping={0.5}
+                elasticity={0.5}
+                breeze={0.5}
+                interactive
+                intro
+              />
             </div>
-          </motion.div>
 
-          {/* Right Column — Narrative & Highlights */}
+            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-slate-500 mt-1 select-none">
+              Drag to swing · Click card to flip
+            </p>
+          </div>
+
+          {/* Right Column — Narrative, Highlights, Quick Facts & Core Stack */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
             {/* Section Tag */}
@@ -119,12 +77,12 @@ const About = () => {
             </div>
 
             {/* Headline */}
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight mb-6">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight mb-5">
               I build software that solves practical problems.
             </h2>
 
             {/* Narrative Story */}
-            <div className="space-y-4 text-slate-600 text-base leading-relaxed mb-8">
+            <div className="space-y-3.5 text-slate-600 text-sm sm:text-base leading-relaxed mb-7">
               <p>
                 I'm Jaithra — a Python and full-stack developer who got into software engineering to build things that solve real-world problems. My early projects grew out of practical challenges, like creating a rank-based college admissions predictor for engineering students, which taught me the value of structured data modeling and thoughtful user experience.
               </p>
@@ -137,7 +95,7 @@ const About = () => {
             </div>
 
             {/* Highlights Checklist */}
-            <div className="space-y-3 mb-8">
+            <div className="space-y-2.5 mb-7">
               {highlights.map((item, i) => (
                 <div key={i} className="flex items-start gap-3">
                   <div className="w-5 h-5 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -148,6 +106,41 @@ const About = () => {
                   </span>
                 </div>
               ))}
+            </div>
+
+            {/* Quick Facts Row */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-7">
+              <div className="bg-white/90 rounded-xl p-3 border border-slate-200/80 shadow-sm">
+                <div className="flex items-center gap-1.5 mb-1">
+                  <FiMapPin size={12} className="text-accent" />
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-medium">Location</span>
+                </div>
+                <span className="text-xs font-semibold text-slate-800 block">Hyderabad, IN</span>
+              </div>
+
+              <div className="bg-white/90 rounded-xl p-3 border border-slate-200/80 shadow-sm">
+                <div className="flex items-center gap-1.5 mb-1">
+                  <FiBookOpen size={12} className="text-accent" />
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-medium">Education</span>
+                </div>
+                <span className="text-xs font-semibold text-slate-800 block">B.Tech CS / Eng</span>
+              </div>
+
+              <div className="bg-white/90 rounded-xl p-3 border border-slate-200/80 shadow-sm">
+                <div className="flex items-center gap-1.5 mb-1">
+                  <FiCode size={12} className="text-accent" />
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-medium">Focus</span>
+                </div>
+                <span className="text-xs font-semibold text-slate-800 block">Full Stack · APIs</span>
+              </div>
+
+              <div className="bg-emerald-50/85 rounded-xl p-3 border border-emerald-200/80 shadow-sm">
+                <div className="flex items-center gap-1.5 mb-1">
+                  <FiAward size={12} className="text-emerald-600" />
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-700 font-medium">Status</span>
+                </div>
+                <span className="text-xs font-semibold text-emerald-700 block">Open for Work</span>
+              </div>
             </div>
 
             {/* Core Tech Stack Badges */}

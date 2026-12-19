@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1125" viewBox="0 0 800 1125" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e0e7ff"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1125" fill="url(#bg)"/>
+  <!-- Top decorative accent band -->
+  <rect x="0" y="0" width="800" height="18" fill="url(#badge)"/>
+  <!-- Slot clearance area -->
+  <rect x="300" y="130" width="200" height="28" rx="14" fill="#cbd5e1" opacity="0.35"/>
+  <!-- Monogram badge -->
+  <circle cx="400" cy="340" r="88" fill="url(#badge)"/>
+  <text x="400" y="366" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-weight="800" font-size="72" fill="#ffffff">JA</text>
+  <!-- Name & Title -->
+  <text x="400" y="495" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-weight="800" font-size="48" fill="#0f172a">Jaithra Addepalli</text>
+  <text x="400" y="545" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="25" fill="#2563eb">Python &amp; Full Stack Developer</text>
+  <!-- Divider -->
+  <line x1="160" y1="600" x2="640" y2="600" stroke="#cbd5e1" stroke-width="2"/>
+  <!-- Info Rows -->
+  <rect x="110" y="645" width="580" height="72" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="148" y="689" font-family="JetBrains Mono, monospace" font-weight="600" font-size="20" fill="#64748b">LOC</text>
+  <text x="240" y="689" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="24" fill="#0f172a">Hyderabad, India · Remote</text>
+
+  <rect x="110" y="738" width="580" height="72" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="148" y="782" font-family="JetBrains Mono, monospace" font-weight="600" font-size="20" fill="#64748b">DEG</text>
+  <text x="240" y="782" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="24" fill="#0f172a">B.Tech Computer Science</text>
+
+  <rect x="110" y="831" width="580" height="72" rx="18" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="2"/>
+  <circle cx="164" cy="867" r="9" fill="#10b981"/>
+  <text x="192" y="875" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="24" fill="#065f46">Available for Freelance &amp; Roles</text>
+
+  <!-- Minimal barcode / footer mark -->
+  <text x="400" y="990" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="19" fill="#64748b">jaithraaddepalli.site</text>
+  <text x="400" y="1028" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="16" fill="#94a3b8">CLICK CARD TO FLIP FRONT</text>
+</svg>
