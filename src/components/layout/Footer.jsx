@@ -19,7 +19,7 @@ const socialLinks = [
   { icon: FiMail, href: 'mailto:jaithraaddepalli17@gmail.com', label: 'Email' },
 ];
 
-const Footer = ({ currentView, onNavigate, onNavigateToAnnouncements }) => {
+const Footer = ({ currentView, onNavigate, onNavigateToAnnouncements, compact = false }) => {
   const scrollToTop = () => {
     if (onNavigate) {
       onNavigate('#', { color: '#d5e6f4', direction: -1 });
@@ -46,8 +46,12 @@ const Footer = ({ currentView, onNavigate, onNavigateToAnnouncements }) => {
   };
 
   return (
-    <footer className="relative border-t border-slate-200/80 bg-[#f1f5f9] text-slate-600 mt-16 sm:mt-24">
-      <div className="container-custom py-14 sm:py-16">
+    <footer
+      className={`relative border-t border-slate-200/80 ${
+        compact ? 'bg-white/60 backdrop-blur-sm mt-4' : 'bg-[#f1f5f9] mt-16 sm:mt-24'
+      } text-slate-600`}
+    >
+      <div className={`container-custom ${compact ? 'py-8 sm:py-10' : 'py-14 sm:py-16'}`}>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 sm:gap-12 mb-12">
           {/* Brand Column */}
           <div className="space-y-4">

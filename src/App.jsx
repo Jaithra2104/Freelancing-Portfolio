@@ -1,16 +1,14 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import './index.css';
-import BackgroundEffects from './components/ui/BackgroundEffects';
-import ScrollProgress from './components/ui/ScrollProgress';
-import LiquidPageTransition from './components/ui/LiquidPageTransition';
+import LiquidVerticalDeck from './components/ui/LiquidVerticalDeck';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Hero from './components/sections/Hero';
 import About from './components/sections/About';
+import Experience from './components/sections/Experience';
 import Skills from './components/sections/Skills';
 import Projects from './components/sections/Projects';
 import Services from './components/sections/Services';
-import Experience from './components/sections/Experience';
 import LearningInPublic from './components/sections/LearningInPublic';
 import Testimonials from './components/sections/Testimonials';
 import Contact from './components/sections/Contact';
@@ -19,10 +17,47 @@ import AnnouncementPopup from './components/ui/AnnouncementPopup';
 import JsonLd from './components/seo/JsonLd';
 import SEOHead from './components/seo/SEOHead';
 
-function App() {
-  const [currentView, setCurrentView] = useState('home');
-  const transitionRef = useRef(null);
+const PAGE_ORDER = [
+  'hero',
+  'about',
+  'experience',
+  'skills',
+  'projects',
+  'services',
+  'learning-in-public',
+  'testimonials',
+  'contact',
+];
 
+function getInitialPageIndex() {
+  if (typeof window === 'undefined') return 0;
+  const hash = window.location.hash.replace('#', '');
+  const idx = PAGE_ORDER.indexOf(hash);
+  return idx >= 0 ? idx : 0;
+}
+
+function getInitialView() {
+  if (typeof window === 'undefined') return 'home';
+  return window.location.hash === '#announcements' ? 'announcements' : 'home';
+}
+
+function App() {
+  const [currentView, setCurrentView] = useState(getInitialView);
+  const [activePageIndex, setActivePageIndex] = useState(getInitialPageIndex);
+  const deckRef = useRef(null);
+
+  // Keep browser hash in sync with active vertical page
+  const handlePageIndexChange = useCallback((index) => {
+    setActivePageIndex(index);
+    const id = PAGE_ORDER[index];
+    if (id && id !== 'hero') {
+      window.history.replaceState(null, '', `#${id}`);
+    } else {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  }, []);
+
+  // Respond to browser back/forward hash changes
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash;
@@ -31,80 +66,134 @@ function App() {
         window.scrollTo({ top: 0, behavior: 'instant' });
       } else {
         setCurrentView('home');
-        if (hash && hash !== '#') {
-          setTimeout(() => {
-            const id = hash.replace('#', '');
-            const el = document.getElementById(id);
-            if (el) {
-              el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-          }, 80);
+        const id = hash.replace('#', '');
+        const idx = PAGE_ORDER.indexOf(id);
+        if (idx >= 0) {
+          setActivePageIndex(idx);
         }
       }
     };
 
-    handleHashChange();
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  // Unified page/section navigator with LiquidDrag-style WebGL2 wipe
+  // Unified navigator across full-screen vertical pages & Announcements view
   const handleNavigate = useCallback(
-    (href = '#', opts = {}) => {
-      const perform = () => {
-        if (href === '#announcements') {
-          window.history.pushState(null, '', '#announcements');
-          setCurrentView('announcements');
-          window.scrollTo({ top: 0, behavior: 'instant' });
-          return;
-        }
+    (href = '#hero') => {
+      if (href === '#announcements') {
+        window.history.pushState(null, '', '#announcements');
+        setCurrentView('announcements');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
+      }
 
-        const goingHome = currentView === 'announcements';
-        if (goingHome) {
-          window.history.pushState(null, '', href === '#' ? window.location.pathname : href);
-          setCurrentView('home');
-        }
+      const id = href === '#' || !href ? 'hero' : href.replace('#', '');
+      const targetIdx = PAGE_ORDER.indexOf(id);
 
-        if (href === '#' || href === '#hero') {
-          window.scrollTo({ top: 0, behavior: 'instant' });
-          return;
-        }
+      if (currentView === 'announcements') {
+        window.history.pushState(
+          null,
+          '',
+          id === 'hero' ? window.location.pathname : `#${id}`
+        );
+        setActivePageIndex(targetIdx >= 0 ? targetIdx : 0);
+        setCurrentView('home');
+        return;
+      }
 
-        const id = href.replace('#', '');
-        const scrollToTarget = () => {
-          const el = document.getElementById(id);
-          if (el) {
-            el.scrollIntoView({ behavior: 'instant', block: 'start' });
-          }
-        };
-
-        if (goingHome) {
-          requestAnimationFrame(() => setTimeout(scrollToTarget, 40));
+      if (targetIdx >= 0) {
+        if (deckRef.current?.goTo) {
+          deckRef.current.goTo(targetIdx);
         } else {
-          scrollToTarget();
+          setActivePageIndex(targetIdx);
         }
-      };
-
-      if (transitionRef.current?.run) {
-        transitionRef.current.run(perform, {
-          color: opts.color || '#dbeafe',
-          direction: opts.direction ?? 1,
-          duration: opts.duration ?? 680,
-        });
-      } else {
-        perform();
       }
     },
     [currentView]
   );
 
   const navigateToAnnouncements = useCallback(() => {
-    handleNavigate('#announcements', { color: '#dbeafe', direction: 1 });
+    handleNavigate('#announcements');
   }, [handleNavigate]);
 
   const navigateToHome = useCallback(() => {
-    handleNavigate('#', { color: '#d5e6f4', direction: -1 });
+    handleNavigate('#hero');
   }, [handleNavigate]);
+
+  // Exact vertical full-screen page order requested:
+  // 1. Intro -> 2. Complete Introduction -> 3. Educational Journey -> 4. Skills -> 5. Projects -> 6. Remaining sections
+  const pages = useMemo(
+    () => [
+      {
+        id: 'hero',
+        label: 'Intro',
+        background: '#d5e6f4',
+        content: <Hero onNavigate={handleNavigate} />,
+      },
+      {
+        id: 'about',
+        label: 'About',
+        background: '#f2f6fb',
+        content: <About />,
+      },
+      {
+        id: 'experience',
+        label: 'Journey',
+        background: '#f3e7dc',
+        content: <Experience />,
+      },
+      {
+        id: 'skills',
+        label: 'Skills',
+        background: '#d9eee6',
+        content: <Skills />,
+      },
+      {
+        id: 'projects',
+        label: 'Projects',
+        background: '#e0e3f7',
+        content: <Projects />,
+      },
+      {
+        id: 'services',
+        label: 'Services',
+        background: '#dce8f5',
+        content: <Services onNavigate={handleNavigate} />,
+      },
+      {
+        id: 'learning-in-public',
+        label: 'Activity',
+        background: '#edf2f7',
+        content: <LearningInPublic />,
+      },
+      {
+        id: 'testimonials',
+        label: 'Feedback',
+        background: '#e3e6f6',
+        content: <Testimonials />,
+      },
+      {
+        id: 'contact',
+        label: 'Contact',
+        background: '#eef2f7',
+        content: (
+          <div className="w-full">
+            <Contact />
+            <Footer
+              currentView={currentView}
+              onNavigate={handleNavigate}
+              onNavigateToAnnouncements={navigateToAnnouncements}
+              compact
+            />
+          </div>
+        ),
+      },
+    ],
+    [currentView, handleNavigate, navigateToAnnouncements]
+  );
+
+  const activePageId = PAGE_ORDER[activePageIndex] || 'hero';
 
   return (
     <div className="relative min-h-screen bg-bg-primary text-text-primary overflow-x-hidden">
@@ -117,46 +206,41 @@ function App() {
         Skip to main content
       </a>
 
-      {/* Global background effects */}
-      <BackgroundEffects />
-
-      {/* Scroll progress indicator */}
-      <ScrollProgress />
-
-      {/* Liquid-glass page navigation transition overlay */}
-      <LiquidPageTransition triggerRef={transitionRef} />
-
-      {/* Navigation */}
-      <Navbar currentView={currentView} onNavigate={handleNavigate} />
+      {/* Floating Navigation Capsule */}
+      <Navbar
+        currentView={currentView}
+        activePageId={activePageId}
+        onNavigate={handleNavigate}
+      />
 
       {/* Main content */}
       <main id="main-content" role="main" aria-label="Portfolio content">
         {currentView === 'home' ? (
           <>
-            <Hero onNavigate={handleNavigate} />
-            <About />
-            <Skills />
-            <Projects />
-            <Services onNavigate={handleNavigate} />
-            <Experience />
-            <LearningInPublic />
-            <Testimonials />
-            <Contact />
+            <LiquidVerticalDeck
+              pages={pages}
+              activeIndex={activePageIndex}
+              onIndexChange={handlePageIndexChange}
+              controlRef={deckRef}
+              duration={760}
+              showRail
+              showCounter
+            />
 
             {/* Floating Announcement Popup */}
             <AnnouncementPopup onOpen={navigateToAnnouncements} />
           </>
         ) : (
-          <Announcements onBack={navigateToHome} />
+          <div className="min-h-screen bg-[#e8f0fb]">
+            <Announcements onBack={navigateToHome} />
+            <Footer
+              currentView={currentView}
+              onNavigate={handleNavigate}
+              onNavigateToAnnouncements={navigateToAnnouncements}
+            />
+          </div>
         )}
       </main>
-
-      {/* Footer */}
-      <Footer
-        currentView={currentView}
-        onNavigate={handleNavigate}
-        onNavigateToAnnouncements={navigateToAnnouncements}
-      />
     </div>
   );
 }

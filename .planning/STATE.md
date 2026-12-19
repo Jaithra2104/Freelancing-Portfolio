@@ -28,7 +28,7 @@
 - **Header:** Centered floating capsule navbar with airy white frosted blur and delicate slate border.
 - **Atmosphere:** Bright minimal canvas with airy sky/ice top ambient wash and delicate slate hairline grid.
 - **Skills Section:** Retained original category card structure with animated skill progress bars and percentages, styled in crisp light theme with sapphire/indigo/sky/emerald accents.
-- **Custom Animations:** Reusable `LiquidDrag` WebGL2 shader carousel (`src/components/ui/LiquidDrag.jsx` + `.css`) integrated as Hero portfolio navigator with bespoke vector slides (`public/nav/*.svg`), plus `LiquidPageTransition` WebGL2 liquid-glass wipe overlay for page/section navigation.
+- **Custom Animations:** Full-screen vertical WebGL2 liquid-glass page deck (`src/components/ui/LiquidVerticalDeck.jsx` + `.css`) adapted from the user's `LiquidDrag` shader math — transitions vertically through **Intro → About → Journey (Education & Experience) → Skills → Projects → Services → Activity → Feedback → Contact (+ compact Footer)** via wheel, trackpad, touch swipe, arrow keys, Navbar, or right-side rail dots. Reusable `LiquidDrag.jsx` template is preserved in `src/components/ui/`.
 - **Workflow:** Standard GSD Phase execution with verification gates at the conclusion of each phase.
 
 ---

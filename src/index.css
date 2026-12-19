@@ -143,13 +143,13 @@ body {
   }
 
   .section-padding {
-    padding-top: 4rem;
-    padding-bottom: 4rem;
+    padding-top: 5.75rem;
+    padding-bottom: 3rem;
   }
   @media (min-width: 768px) {
     .section-padding {
-      padding-top: 6rem;
-      padding-bottom: 6rem;
+      padding-top: 6.25rem;
+      padding-bottom: 3.5rem;
     }
   }
 
