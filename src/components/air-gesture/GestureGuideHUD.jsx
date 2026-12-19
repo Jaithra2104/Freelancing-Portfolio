@@ -24,9 +24,9 @@ const GUIDE_ITEMS = [
   },
   {
     type: GESTURE_TYPES.PINCH,
-    label: 'Pinch & Hold',
-    action: 'Air Mouse',
-    hint: 'Pinch and hold to move the cursor.',
+    label: 'Eye Gaze + 3 Blinks',
+    action: 'Air Mouse & Click',
+    hint: 'Look to move cursor. Blink 3 times to click.',
   },
   {
     type: GESTURE_TYPES.CLOSED_FIST,
