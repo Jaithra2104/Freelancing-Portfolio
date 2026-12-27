@@ -33,7 +33,7 @@ const About = () => {
           <div className="lg:col-span-5 w-full flex flex-col items-center justify-start relative">
             <div className="w-full h-[520px] sm:h-[600px] -mt-6 sm:-mt-12 relative">
               <Lanyard
-                frontImage="/jaithra_profile.jpg"
+                frontImage="/jaithra_portrait.jpg"
                 backImage="/lanyard-back.svg"
                 imageFit="cover"
                 cardColor="#ffffff"
