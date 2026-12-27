@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import SectionHeader from '../ui/SectionHeader';
 import TiltedCard, { TiltedCardLayer } from '../ui/TiltedCard';
+import AccordionGallery from '../ui/AccordionGallery';
 import {
   FiCode,
   FiServer,
@@ -180,6 +181,14 @@ const SKILL_CONNECTIONS = [
   { skill: 'Supabase', projects: 'Taskora · Friday' },
 ];
 
+const GALLERY_ITEMS = [
+  { image: 'https://picsum.photos/id/1015/900/1200', label: 'Friday AI', link: '#projects' },
+  { image: 'https://picsum.photos/id/1018/900/1200', label: 'Career Compass', link: '#projects' },
+  { image: 'https://picsum.photos/id/1039/900/1200', label: 'Taskora', link: '#projects' },
+  { image: 'https://picsum.photos/id/1043/900/1200', label: 'SmartRank', link: '#projects' },
+  { image: 'https://picsum.photos/id/1044/900/1200', label: 'Customer Churn', link: '#projects' },
+];
+
 const Skills = () => {
   const [selectedSkill, setSelectedSkill] = useState(null);
 
@@ -187,7 +196,7 @@ const Skills = () => {
     <section
       id="skills"
       aria-label="Technical Skills"
-      className="py-20 sm:py-24 px-5 sm:px-8 max-w-6xl mx-auto"
+      className="py-20 sm:py-24 px-5 sm:px-8 max-w-7xl mx-auto"
     >
       <SectionHeader
         badge="Technical Capabilities"
@@ -215,8 +224,9 @@ const Skills = () => {
         </div>
       )}
 
-      {/* 6-Category Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {/* Left: Skills Categories | Right: Project Usage Showcase */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-5">
         {SKILL_CATEGORIES.map((cat, idx) => {
           const Icon = cat.icon;
           const frontContent = (
@@ -281,24 +291,50 @@ const Skills = () => {
             </motion.div>
           );
         })}
-      </div>
+        </div>
 
-      {/* Where I use these skills */}
-      <div className="mt-8 rounded-2xl bg-white border border-surface-border shadow-card p-5">
-        <h3 className="font-display font-bold text-slate-900 text-sm sm:text-base mb-3">
-          Where I use these skills
-        </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-          {SKILL_CONNECTIONS.map((row) => (
-            <div
-              key={row.skill}
-              className="flex items-center gap-2 rounded-xl bg-bg-secondary/70 border border-surface-border px-3 py-2 text-xs"
-            >
-              <span className="font-semibold text-accent shrink-0">{row.skill}</span>
-              <FiArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0" aria-hidden="true" />
-              <span className="text-text-secondary truncate">{row.projects}</span>
+        {/* Right Side: Project Usage Showcase (AccordionGallery) */}
+        <div className="lg:col-span-5 space-y-5">
+          <div className="rounded-2xl bg-white border border-surface-border shadow-card p-4">
+            <h3 className="font-display font-bold text-slate-900 text-sm sm:text-base mb-3">
+              Where I use these skills
+            </h3>
+            <AccordionGallery
+              items={GALLERY_ITEMS}
+              defaultIndex={2}
+              expandRatio={0.52}
+              trigger="hover"
+              accentColor="#ffffff"
+              overlayColor="#0b0b0c"
+              textColor="#ffffff"
+              grayscale
+              showLabels
+              duration={0.6}
+              ease="power3.out"
+              parallax={0.5}
+              tilt={8}
+              stagger={0.06}
+              height={360}
+              gap={10}
+              radius={16}
+              orientation="horizontal"
+            />
+          </div>
+
+          <div className="rounded-2xl bg-white border border-surface-border shadow-card p-4">
+            <div className="grid grid-cols-1 gap-2">
+              {SKILL_CONNECTIONS.map((row) => (
+                <div
+                  key={row.skill}
+                  className="flex items-center gap-2 rounded-xl bg-bg-secondary/70 border border-surface-border px-3 py-2 text-xs"
+                >
+                  <span className="font-semibold text-accent shrink-0">{row.skill}</span>
+                  <FiArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0" aria-hidden="true" />
+                  <span className="text-text-secondary truncate">{row.projects}</span>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       </div>
     </section>
