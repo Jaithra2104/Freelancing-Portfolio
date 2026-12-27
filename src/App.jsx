@@ -240,6 +240,7 @@ function App() {
         onStartListening={aiAssistant.startListening}
         onStopListening={aiAssistant.stopListening}
         onClear={aiAssistant.clearConversation}
+        onToggleLanguage={aiAssistant.toggleLanguage}
       />
     </div>
   );

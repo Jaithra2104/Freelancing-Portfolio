@@ -18,8 +18,20 @@ export class PortfolioActionExecutor {
   }
 
   openResume() {
-    if (typeof window === 'undefined') return false;
-    window.open(PORTFOLIO_KNOWLEDGE.links.resume, '_blank', 'noopener,noreferrer');
+    this.navigateToSection('resume');
+    return true;
+  }
+
+  downloadResume() {
+    this.navigateToSection('resume');
+    if (typeof document === 'undefined') return false;
+    const link = document.createElement('a');
+    link.href = PORTFOLIO_KNOWLEDGE.links.resume;
+    link.download = 'Jaithra_Addepalli_Resume.pdf';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
     return true;
   }
 
@@ -50,8 +62,10 @@ export class PortfolioActionExecutor {
       const act = actions[i];
       if (act.type === 'navigate') {
         this.navigateToSection(act.target);
-      } else if (act.type === 'resume') {
+      } else if (act.type === 'resume_open') {
         this.openResume();
+      } else if (act.type === 'resume_download' || act.type === 'resume') {
+        this.downloadResume();
       } else if (act.type === 'github') {
         this.openGitHub();
       } else if (act.type === 'linkedin') {

@@ -14,6 +14,7 @@ export default function AIAssistantWidget({
   onStartListening,
   onStopListening,
   onClear,
+  onToggleLanguage,
 }) {
   const [input, setInput] = useState('');
   const listRef = useRef(null);
@@ -71,9 +72,14 @@ export default function AIAssistantWidget({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="text-sm font-display font-semibold">AI Portfolio Guide</span>
-              <span className="rounded-md bg-accent/10 text-accent px-1.5 py-0.5 text-[10px] font-mono uppercase">
+              <button
+                type="button"
+                onClick={onToggleLanguage}
+                title="Switch speech language (English / Telugu)"
+                className="rounded-md bg-accent/10 hover:bg-accent/20 text-accent px-1.5 py-0.5 text-[10px] font-mono uppercase transition-colors"
+              >
                 {language}
-              </span>
+              </button>
             </div>
             <div className="flex items-center gap-1">
               <button

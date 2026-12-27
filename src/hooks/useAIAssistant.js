@@ -61,6 +61,8 @@ export function useAIAssistant({ onNavigate }) {
           if (data?.reply) finalReply = data.reply;
           if (data?.intent === 'navigate' && data?.target) {
             finalActions = [{ type: 'navigate', target: data.target }];
+          } else if (data?.intent === 'resume') {
+            finalActions = [{ type: 'resume_open' }];
           } else if (data?.intent && data.intent !== 'answer') {
             finalActions = [{ type: data.intent }];
           }
@@ -92,12 +94,17 @@ export function useAIAssistant({ onNavigate }) {
     setStatus('listening');
     speechRef.current.stopSpeaking();
 
-    const recLang = contextRef.current.preferredLanguage === 'te' ? 'te-IN' : 'en-IN';
+    const recLang =
+      language === 'te' || contextRef.current.preferredLanguage === 'te'
+        ? 'te-IN'
+        : 'en-IN';
     let finalCaptured = '';
+    let latestTranscript = '';
 
     speechRef.current.startListening({
       lang: recLang,
       onResult: (text, isFinal) => {
+        latestTranscript = text;
         setTranscript(text);
         if (isFinal) {
           finalCaptured = text;
@@ -113,13 +120,22 @@ export function useAIAssistant({ onNavigate }) {
       },
       onEnd: () => {
         setStatus('ready');
-        if (finalCaptured) {
+        const toSend = finalCaptured || latestTranscript;
+        if (toSend) {
           setTranscript('');
-          handleUserQuery(finalCaptured);
+          handleUserQuery(toSend);
         }
       },
     });
-  }, [handleUserQuery]);
+  }, [handleUserQuery, language]);
+
+  const toggleLanguage = useCallback(() => {
+    setLanguage((prev) => {
+      const next = prev === 'te' ? 'en' : 'te';
+      contextRef.current = { ...contextRef.current, preferredLanguage: next };
+      return next;
+    });
+  }, []);
 
   const stopListening = useCallback(() => {
     speechRef.current.stopListening();
@@ -156,5 +172,6 @@ export function useAIAssistant({ onNavigate }) {
     startListening,
     stopListening,
     clearConversation,
+    toggleLanguage,
   };
 }

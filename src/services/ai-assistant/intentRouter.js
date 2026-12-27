@@ -2,13 +2,93 @@ import { PORTFOLIO_KNOWLEDGE } from './portfolioKnowledge';
 import { detectLanguage } from './languageDetector';
 
 const SECTION_ALIASES = [
-  { id: 'hero', keys: ['home', 'top', 'intro', 'start'] },
-  { id: 'about', keys: ['about', 'introduce', 'developer', 'who is', 'atani gurinchi'] },
-  { id: 'experience', keys: ['experience', 'work', 'internship', 'journey', 'education', 'study', 'college', 'degree'] },
-  { id: 'skills', keys: ['skills', 'technologies', 'tech stack', 'programming', 'languages', 'frameworks'] },
-  { id: 'projects', keys: ['projects', 'built', 'work', 'ai projects', 'automation'] },
-  { id: 'learning-in-public', keys: ['certifications', 'certificates', 'research', 'learning', 'activity'] },
-  { id: 'contact', keys: ['contact', 'message', 'email', 'reach out', 'form'] },
+  { id: 'hero', keys: ['home', 'top', 'intro', 'start', 'హోమ్', 'మొదట'] },
+  {
+    id: 'about',
+    keys: [
+      'about',
+      'introduce',
+      'developer',
+      'who is',
+      'atani gurinchi',
+      'athani gurinchi',
+      'పరిచయం',
+      'గురించి',
+      'ఎవరు',
+    ],
+  },
+  {
+    id: 'experience',
+    keys: [
+      'experience',
+      'internship',
+      'journey',
+      'education',
+      'study',
+      'college',
+      'degree',
+      'విద్య',
+      'ఎడ్యుకేషన్',
+      'అనుభవం',
+      'చదువు',
+    ],
+  },
+  {
+    id: 'skills',
+    keys: [
+      'skills',
+      'technologies',
+      'tech stack',
+      'programming',
+      'languages',
+      'frameworks',
+      'స్కిల్స్',
+      'నైపుణ్యాలు',
+      'టెక్నాలజీ',
+    ],
+  },
+  {
+    id: 'projects',
+    keys: [
+      'projects',
+      'project',
+      'built',
+      'ai projects',
+      'automation',
+      'ప్రాజెక్ట్స్',
+      'ప్రాజెక్టులు',
+      'ప్రాజెక్ట్',
+    ],
+  },
+  {
+    id: 'learning-in-public',
+    keys: [
+      'certifications',
+      'certificates',
+      'research',
+      'learning',
+      'activity',
+      'సర్టిఫికేట్స్',
+      'యాక్టివిటీ',
+    ],
+  },
+  {
+    id: 'resume',
+    keys: ['resume', 'cv', 'రెజ్యూమే', 'రెజ్యూమ్'],
+  },
+  {
+    id: 'contact',
+    keys: [
+      'contact',
+      'message',
+      'email',
+      'reach out',
+      'form',
+      'కాంటాక్ట్',
+      'సంప్రదించు',
+      'మెసేజ్',
+    ],
+  },
 ];
 
 export function routeIntent(rawText, context = {}) {
@@ -18,23 +98,45 @@ export function routeIntent(rawText, context = {}) {
 
   const actions = [];
 
-  // 1. Resource actions
-  if (lower.includes('resume') || lower.includes('cv')) {
-    actions.push({ type: 'resume' });
+  // 1. Resume open vs download
+  if (
+    lower.includes('resume') ||
+    lower.includes('cv') ||
+    text.includes('రెజ్యూమే') ||
+    text.includes('రెజ్యూమ్')
+  ) {
+    const wantsDownload =
+      lower.includes('download') ||
+      lower.includes('save') ||
+      text.includes('డౌన్‌లోడ్') ||
+      text.includes('డౌన్లోడ్');
+
+    actions.push({ type: wantsDownload ? 'resume_download' : 'resume_open' });
     return {
       lang,
       actions,
-      nextContext: { ...context, preferredLanguage: lang, lastTopic: 'resume' },
-      reply:
-        lang === 'tinglish'
-          ? 'Sure! Resume open chesthunnanu.'
+      nextContext: { ...context, preferredLanguage: lang, lastTopic: 'resume', lastSection: 'resume' },
+      reply: wantsDownload
+        ? lang === 'tinglish'
+          ? 'Sure! Resume download chesthunnanu.'
           : lang === 'te'
-            ? 'తప్పకుండా! రెజ్యూమే ఓపెన్ చేస్తున్నాను.'
-            : 'Sure! Opening Jaithra’s resume now.',
+            ? 'తప్పకుండా! రెజ్యూమే డౌన్‌లోడ్ చేస్తున్నాను.'
+            : 'Sure! Opening the Resume section and starting your download.'
+        : lang === 'tinglish'
+          ? 'Sure! Resume section open chesthunnanu.'
+          : lang === 'te'
+            ? 'తప్పకుండా! రెజ్యూమే సెక్షన్ ఓపెన్ చేస్తున్నాను.'
+            : 'Sure! Opening Jaithra’s Resume section now.',
     };
   }
 
-  if (lower.includes('github') || lower.includes('source code') || lower.includes('repo')) {
+  // 2. GitHub / LinkedIn resource actions
+  if (
+    lower.includes('github') ||
+    lower.includes('source code') ||
+    lower.includes('repo') ||
+    text.includes('గిట్‌హబ్')
+  ) {
     actions.push({ type: 'github' });
     return {
       lang,
@@ -49,7 +151,7 @@ export function routeIntent(rawText, context = {}) {
     };
   }
 
-  if (lower.includes('linkedin')) {
+  if (lower.includes('linkedin') || text.includes('లింక్డ్‌ఇన్')) {
     actions.push({ type: 'linkedin' });
     return {
       lang,
@@ -64,10 +166,10 @@ export function routeIntent(rawText, context = {}) {
     };
   }
 
-  // 2. Sequential or single section navigation
+  // 3. Sequential or single section navigation
   const matchedSections = [];
   for (const sec of SECTION_ALIASES) {
-    if (sec.keys.some((k) => lower.includes(k))) {
+    if (sec.keys.some((k) => lower.includes(k) || text.includes(k))) {
       if (!matchedSections.includes(sec.id)) {
         matchedSections.push(sec.id);
       }
@@ -76,7 +178,10 @@ export function routeIntent(rawText, context = {}) {
 
   if (matchedSections.length > 0) {
     for (const secId of matchedSections) {
-      if (secId === 'contact' && (lower.includes('form') || lower.includes('message') || lower.includes('contact'))) {
+      if (
+        secId === 'contact' &&
+        (lower.includes('form') || lower.includes('message') || lower.includes('contact') || text.includes('కాంటాక్ట్'))
+      ) {
         actions.push({ type: 'contact_focus' });
       } else {
         actions.push({ type: 'navigate', target: secId });
@@ -134,7 +239,7 @@ export function routeIntent(rawText, context = {}) {
     };
   }
 
-  // 3. Follow-up / Context-aware fallback
+  // 4. Follow-up / Context-aware fallback
   if (lower.includes('more') || lower.includes('explain') || lower.includes('gurinchi')) {
     if (context.lastTopic === 'projects') {
       return {
@@ -144,12 +249,14 @@ export function routeIntent(rawText, context = {}) {
         reply:
           lang === 'tinglish'
             ? 'Ee projects lo Python, AI agent orchestration, and modern React architecture use chesaru. Source code chudalante "Open GitHub" ani cheppandi.'
-            : 'These projects highlight Python, AI agent orchestration, and modern React architecture. Say "Open GitHub" if you would like to inspect the source code.',
+            : lang === 'te'
+              ? 'ఈ ప్రాజెక్టులలో Python, AI ఆటోమేషన్ మరియు React ఉపయోగించారు. సోర్స్ కోడ్ చూడటానికి "Open GitHub" అని చెప్పండి.'
+              : 'These projects highlight Python, AI agent orchestration, and modern React architecture. Say "Open GitHub" if you would like to inspect the source code.',
       };
     }
   }
 
-  // 4. General conversational response
+  // 5. General conversational response
   return {
     lang,
     actions: [],
