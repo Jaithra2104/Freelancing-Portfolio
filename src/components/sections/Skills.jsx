@@ -220,7 +220,7 @@ const Skills = () => {
         {SKILL_CATEGORIES.map((cat, idx) => {
           const Icon = cat.icon;
           const frontContent = (
-            <div className="w-full h-full bg-white relative rounded-2xl border border-surface-border shadow-card">
+            <div className="w-full h-full min-h-[240px] bg-white relative rounded-2xl border border-surface-border shadow-card">
               <div
                 aria-hidden="true"
                 className="absolute inset-x-0 top-0 h-24 pointer-events-none rounded-t-2xl"
@@ -277,7 +277,7 @@ const Skills = () => {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, delay: idx * 0.05 }}
             >
-              <TiltedCard frontContent={frontContent} className="h-full" />
+              <TiltedCard frontContent={frontContent} className="h-full min-h-[240px]" />
             </motion.div>
           );
         })}
