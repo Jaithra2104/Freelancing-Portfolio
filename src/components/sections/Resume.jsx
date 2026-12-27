@@ -15,15 +15,15 @@ const DOWNLOAD_FILENAME = 'Jaithra_Addepalli_Resume.pdf';
 const HIGHLIGHTS = [
   {
     label: 'Education',
-    value: 'B.Tech CSE (AI & ML) · AVN Institute (2024–2027) · CGPA 8.3',
+    value: 'B.Tech CSE (AI & ML) · AVN Institute (2024–2027) · CGPA 8.3/10',
+  },
+  {
+    label: 'Experience',
+    value: 'AI & ML Intern (Edunet / IBM SkillsBuild) · AI & Green Tech Intern (Shell / AICTE)',
   },
   {
     label: 'Core Stack',
-    value: 'Python, Flask, React.js, Tailwind CSS, MySQL, Scikit-learn, XGBoost',
-  },
-  {
-    label: 'Featured Work',
-    value: 'Friday AI Voice Assistant · Taskora · Smart Rank College Predictor',
+    value: 'Python, Flask, FastAPI, React, MySQL, PostgreSQL, Scikit-learn, Generative AI',
   },
 ];
 
@@ -80,10 +80,10 @@ export default function Resume() {
                   Recruiter-Ready PDF
                 </span>
                 <h3 className="font-display font-bold text-slate-900 text-xl sm:text-2xl leading-tight">
-                  Jaithra Addepalli
+                  Jaithra Srivaatsava Addepalli
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                  Python &amp; Full Stack Developer · Hyderabad, India
+                  Python Developer · AI/ML · Generative AI · NLP
                 </p>
               </div>
             </div>
@@ -136,10 +136,10 @@ export default function Resume() {
             <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
               <div>
                 <div className="font-display font-bold text-slate-900 text-xs">
-                  JAITHRA ADDEPALLI
+                  JAITHRA SRIVAATSAVA ADDEPALLI
                 </div>
                 <div className="text-[10px] text-slate-500 font-mono">
-                  Python &amp; Full Stack Developer
+                  Python Developer | AI/ML | Generative AI
                 </div>
               </div>
               <FiExternalLink
@@ -162,14 +162,14 @@ export default function Resume() {
                 <div className="font-mono font-semibold text-[9px] uppercase tracking-wider text-accent">
                   Technical Skills
                 </div>
-                <div>Python · Flask · React · SQL · ML</div>
+                <div>Python · SQL · Flask · FastAPI · React · ML</div>
               </div>
 
               <div>
                 <div className="font-mono font-semibold text-[9px] uppercase tracking-wider text-accent">
-                  Projects
+                  Projects &amp; Experience
                 </div>
-                <div>Friday AI · Taskora · Smart Rank</div>
+                <div>Friday AI · College Predictor · Salary Prediction</div>
               </div>
             </div>
 
