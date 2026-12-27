@@ -8,7 +8,6 @@ import About from './components/sections/About';
 import Experience from './components/sections/Experience';
 import Skills from './components/sections/Skills';
 import Projects from './components/sections/Projects';
-import Services from './components/sections/Services';
 import LearningInPublic from './components/sections/LearningInPublic';
 import Testimonials from './components/sections/Testimonials';
 import Resume from './components/sections/Resume';
@@ -30,7 +29,6 @@ const PAGE_ORDER = [
   'experience',
   'skills',
   'projects',
-  'services',
   'learning-in-public',
   'testimonials',
   'resume',
@@ -127,12 +125,6 @@ function App() {
         label: 'Projects',
         background: '#e0e3f7',
         content: <Projects />,
-      },
-      {
-        id: 'services',
-        label: 'Services',
-        background: '#dce8f5',
-        content: <Services onNavigate={handleNavigate} />,
       },
       {
         id: 'learning-in-public',
