@@ -121,7 +121,7 @@ export function routeIntent(rawText, context = {}) {
           ? 'Sure! Resume download chesthunnanu.'
           : lang === 'te'
             ? 'తప్పకుండా! రెజ్యూమే డౌన్‌లోడ్ చేస్తున్నాను.'
-            : 'Sure! Opening the Resume section and starting your download.'
+            : 'Downloading Jaithra’s resume PDF now.'
         : lang === 'tinglish'
           ? 'Sure! Resume section open chesthunnanu.'
           : lang === 'te'

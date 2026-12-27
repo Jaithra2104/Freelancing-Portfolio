@@ -22,17 +22,29 @@ export class PortfolioActionExecutor {
     return true;
   }
 
-  downloadResume() {
-    this.navigateToSection('resume');
-    if (typeof document === 'undefined') return false;
-    const link = document.createElement('a');
-    link.href = PORTFOLIO_KNOWLEDGE.links.resume;
-    link.download = 'Jaithra_Addepalli_Resume.pdf';
-    link.rel = 'noopener noreferrer';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    return true;
+  async downloadResume() {
+    if (typeof window === 'undefined' || typeof document === 'undefined') {
+      return { ok: false, reason: 'UNSUPPORTED' };
+    }
+    try {
+      const resp = await fetch(PORTFOLIO_KNOWLEDGE.links.resume);
+      const contentType = resp.headers.get('content-type') || '';
+      if (!resp.ok || !contentType.includes('pdf')) {
+        return { ok: false, reason: 'RESUME_NOT_FOUND' };
+      }
+      const blob = await resp.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Jaithra_Addepalli_Resume.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      return { ok: true };
+    } catch {
+      return { ok: false, reason: 'RESUME_NOT_FOUND' };
+    }
   }
 
   openGitHub() {
@@ -58,24 +70,27 @@ export class PortfolioActionExecutor {
   }
 
   async executeSequence(actions = []) {
+    const results = [];
     for (let i = 0; i < actions.length; i++) {
       const act = actions[i];
       if (act.type === 'navigate') {
-        this.navigateToSection(act.target);
+        results.push({ type: act.type, ok: this.navigateToSection(act.target) });
       } else if (act.type === 'resume_open') {
-        this.openResume();
+        results.push({ type: act.type, ok: this.openResume() });
       } else if (act.type === 'resume_download' || act.type === 'resume') {
-        this.downloadResume();
+        const res = await this.downloadResume();
+        results.push({ type: act.type, ...res });
       } else if (act.type === 'github') {
-        this.openGitHub();
+        results.push({ type: act.type, ok: this.openGitHub() });
       } else if (act.type === 'linkedin') {
-        this.openLinkedIn();
+        results.push({ type: act.type, ok: this.openLinkedIn() });
       } else if (act.type === 'contact_focus') {
-        this.focusContactForm();
+        results.push({ type: act.type, ok: this.focusContactForm() });
       }
       if (i < actions.length - 1) {
         await new Promise((r) => setTimeout(r, 950));
       }
     }
+    return results;
   }
 }

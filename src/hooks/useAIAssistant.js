@@ -72,11 +72,24 @@ export function useAIAssistant({ onNavigate }) {
       }
     }
 
-    setMessages((prev) => [...prev, { id: `a-${Date.now()}`, role: 'assistant', text: finalReply }]);
-
     if (finalActions.length > 0) {
-      await executorRef.current.executeSequence(finalActions);
+      const actionResults = await executorRef.current.executeSequence(finalActions);
+      const missingResume = actionResults.find((r) => r.reason === 'RESUME_NOT_FOUND');
+      if (missingResume) {
+        const missingMsg =
+          'Resume PDF (public/resume.pdf) is not uploaded yet, so the download could not start.';
+        setMessages((prev) => [
+          ...prev,
+          { id: `a-err-${Date.now()}`, role: 'assistant', text: missingMsg },
+        ]);
+        setStatus('speaking');
+        speechRef.current.speak(missingMsg, lang);
+        setStatus('ready');
+        return;
+      }
     }
+
+    setMessages((prev) => [...prev, { id: `a-${Date.now()}`, role: 'assistant', text: finalReply }]);
 
     setStatus('speaking');
     speechRef.current.speak(finalReply, lang);
