@@ -232,6 +232,11 @@ const AccordionGallery = ({
                 {item.image && (
                   <img src={item.image} alt={item.alt || item.label || ''} draggable="false" />
                 )}
+                {item.renderContent && (
+                  <div className="absolute inset-0 p-5 flex flex-col justify-center items-center z-[1]">
+                    {item.renderContent(isActive)}
+                  </div>
+                )}
               </span>
               <span className="ag-panel__overlay" aria-hidden="true" />
             </span>
