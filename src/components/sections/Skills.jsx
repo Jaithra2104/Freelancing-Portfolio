@@ -1,212 +1,290 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import SectionHeader from '../ui/SectionHeader';
-import TiltedCard, { TiltedCardLayer } from '../ui/TiltedCard';
-import { skills } from '../../data/skills';
 import {
-  FiMonitor,
+  FiCode,
   FiServer,
-  FiTool,
-  FiFeather,
+  FiLayout,
   FiCpu,
-  FiRefreshCw,
+  FiDatabase,
+  FiTool,
+  FiArrowRight,
 } from 'react-icons/fi';
 
-const iconMap = {
-  FiMonitor,
-  FiServer,
-  FiTool,
-  FiFeather,
-  FiCpu,
-};
-
-const categoryMeta = {
-  Frontend: {
-    focus: 'Responsive React 19 interfaces, fluid motion, and crisp design systems.',
-    usedIn: 'Taskora UI · Portfolio Deck',
+const SKILL_CATEGORIES = [
+  {
+    id: 'languages',
+    title: 'Programming Languages',
+    icon: FiCode,
+    color: '#2563eb',
+    description: 'Core languages for backend services, data pipelines, and interactive web apps.',
+    items: [
+      {
+        name: 'Python',
+        detail: 'Used for backend development, machine learning, automation, and AI-powered applications.',
+      },
+      {
+        name: 'JavaScript',
+        detail: 'Used to build interactive React interfaces, client-side logic, and browser integrations.',
+      },
+      {
+        name: 'SQL',
+        detail: 'Used for relational schema design, analytical queries, and backend data persistence.',
+      },
+    ],
   },
-  Backend: {
-    focus: 'Modular Flask REST APIs, relational schemas, and clean business logic.',
-    usedIn: 'Taskora API · Smart Rank',
+  {
+    id: 'backend',
+    title: 'Backend Development',
+    icon: FiServer,
+    color: '#059669',
+    description: 'Designing reliable APIs, service architectures, and data-driven server workflows.',
+    items: [
+      {
+        name: 'Flask',
+        detail: 'Used to build backend services, REST APIs, and machine learning applications.',
+      },
+      {
+        name: 'REST API Development',
+        detail: 'Designing clean, structured endpoints with validation and predictable JSON responses.',
+      },
+      {
+        name: 'API Integration',
+        detail: 'Connecting third-party AI, automation, and data services into unified workflows.',
+      },
+      {
+        name: 'Backend Architecture',
+        detail: 'Structuring modular services, separation of concerns, and scalable request handling.',
+      },
+      {
+        name: 'Database Design',
+        detail: 'Modeling normalized tables, relationships, and efficient query patterns.',
+      },
+    ],
   },
-  'Tools & Automation': {
-    focus: 'Repeatable n8n pipelines, Python scripting, BI dashboards, and CI deploys.',
-    usedIn: 'Friday AI · Power BI',
+  {
+    id: 'frontend',
+    title: 'Frontend Development',
+    icon: FiLayout,
+    color: '#0284c7',
+    description: 'Crafting responsive, accessible interfaces with modern React and utility CSS.',
+    items: [
+      {
+        name: 'React.js',
+        detail: 'Used to develop responsive interfaces and interactive web applications.',
+      },
+      {
+        name: 'HTML5',
+        detail: 'Semantic markup for accessibility, SEO, and clean document structure.',
+      },
+      {
+        name: 'CSS3',
+        detail: 'Modern layouts, transitions, and responsive styling across screen ratios.',
+      },
+      {
+        name: 'Tailwind CSS',
+        detail: 'Rapid, consistent UI styling with utility-first design tokens.',
+      },
+      {
+        name: 'Responsive Web Design',
+        detail: 'Adaptive layouts tested across desktop, tablet, and mobile viewports.',
+      },
+    ],
   },
-  'AI & Emerging Tech': {
-    focus: 'Voice-driven automation, LLM API integration, desktop GUIs & quantum basics.',
-    usedIn: 'Friday Assistant · Labs',
+  {
+    id: 'ai-ml',
+    title: 'AI & Machine Learning',
+    icon: FiCpu,
+    color: '#4f46e5',
+    description: 'Building predictive models, LLM-powered assistants, and intelligent workflows.',
+    items: [
+      {
+        name: 'Machine Learning',
+        detail: 'End-to-end training, evaluation, and deployment of supervised learning models.',
+      },
+      {
+        name: 'Scikit-learn',
+        detail: 'Feature preprocessing, model pipelines, and classification/regression evaluation.',
+      },
+      {
+        name: 'XGBoost',
+        detail: 'Gradient-boosted decision trees for high-accuracy tabular predictions.',
+      },
+      {
+        name: 'Random Forest',
+        detail: 'Ensemble modeling for robust classification and feature importance analysis.',
+      },
+      {
+        name: 'LLM Integration',
+        detail: 'Integrating Groq and Gemini APIs with structured routing and fallbacks.',
+      },
+      {
+        name: 'Generative AI',
+        detail: 'Building conversational agents and context-aware assistant experiences.',
+      },
+      {
+        name: 'Prompt Engineering',
+        detail: 'Designing grounded system prompts with strict output validation.',
+      },
+    ],
   },
-};
+  {
+    id: 'databases',
+    title: 'Databases',
+    icon: FiDatabase,
+    color: '#0d9488',
+    description: 'Managing structured application data across local and cloud-hosted databases.',
+    items: [
+      {
+        name: 'SQLite',
+        detail: 'Lightweight embedded relational storage for rapid prototypes and local apps.',
+      },
+      {
+        name: 'MySQL',
+        detail: 'Structured relational database management for web applications.',
+      },
+      {
+        name: 'PostgreSQL',
+        detail: 'Production-grade relational storage and complex querying.',
+      },
+      {
+        name: 'Supabase',
+        detail: 'Backend-as-a-service for Postgres data, auth, and API integrations.',
+      },
+    ],
+  },
+  {
+    id: 'tools',
+    title: 'Tools & Platforms',
+    icon: FiTool,
+    color: '#475569',
+    description: 'Version control, API testing, workflow automation, and deployment tooling.',
+    items: [
+      { name: 'Git', detail: 'Branching, version history, and collaborative source control.' },
+      { name: 'GitHub', detail: 'Repository hosting, code review, and CI/CD integration.' },
+      { name: 'VS Code', detail: 'Primary development environment for Python and JavaScript.' },
+      { name: 'Postman', detail: 'API endpoint testing, payload inspection, and debugging.' },
+      { name: 'n8n', detail: 'Visual workflow automation and multi-service orchestration.' },
+      { name: 'Power BI', detail: 'Interactive data visualization and business reporting.' },
+      { name: 'Docker', detail: 'Containerizing applications for consistent environments.' },
+    ],
+  },
+];
 
-const SkillCard = ({ category, icon, color, items, index }) => {
-  const Icon = iconMap[icon] || FiMonitor;
-  const meta = categoryMeta[category] || { focus: 'Practical day-to-day tooling.', usedIn: 'Production Builds' };
-  const avg = Math.round(items.reduce((sum, it) => sum + it.level, 0) / Math.max(1, items.length));
-
-  const frontContent = (
-    <div className="w-full h-full bg-white relative">
-      {/* Subtle tinted top wash */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-24 pointer-events-none"
-        style={{ background: `linear-gradient(180deg, ${color}12 0%, transparent 100%)` }}
-      />
-
-      <TiltedCardLayer depth={14} className="p-6 flex flex-col justify-between">
-        <div>
-          {/* Category header */}
-          <div className="flex items-center justify-between gap-3 mb-5">
-            <div className="flex items-center gap-3 min-w-0">
-              <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                style={{ background: `${color}14`, border: `1px solid ${color}2a` }}
-              >
-                <Icon size={18} style={{ color }} />
-              </div>
-              <h3 className="font-display font-bold text-slate-900 text-base leading-snug truncate">
-                {category}
-              </h3>
-            </div>
-            <span
-              className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full flex-shrink-0"
-              style={{ background: `${color}12`, color }}
-            >
-              {items.length}
-            </span>
-          </div>
-
-          {/* Skills list with animated progress bars */}
-          <div className="space-y-3.5">
-            {items.map(({ name, level }) => (
-              <div key={name}>
-                <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-slate-700 text-xs sm:text-[13px] font-medium">
-                    {name}
-                  </span>
-                  <span className="text-slate-500 text-[11px] font-mono font-medium">
-                    {level}%
-                  </span>
-                </div>
-                <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${level}%` }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.9, delay: 0.12 + index * 0.05, ease: [0.22, 1, 0.36, 1] }}
-                    className="h-full rounded-full"
-                    style={{ background: `linear-gradient(90deg, ${color}, ${color}bb)` }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Minimal flip cue */}
-        <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[10px] font-mono text-slate-400">
-          <span>Avg {avg}% proficiency</span>
-          <span className="inline-flex items-center gap-1" style={{ color }}>
-            <FiRefreshCw size={10} />
-            <span>Flip</span>
-          </span>
-        </div>
-      </TiltedCardLayer>
-    </div>
-  );
-
-  const backContent = (
-    <div
-      className="w-full h-full p-6 flex flex-col justify-between text-white relative overflow-hidden"
-      style={{
-        background: `linear-gradient(145deg, ${color} 0%, #0f172a 115%)`,
-      }}
-    >
-      <div>
-        <div className="flex items-center justify-between mb-5">
-          <div className="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center">
-            <Icon size={18} className="text-white" />
-          </div>
-          <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 text-white/95">
-            {avg}% avg
-          </span>
-        </div>
-
-        <h3 className="font-display font-bold text-xl leading-snug mb-2">
-          {category}
-        </h3>
-        <p className="text-white/85 text-xs sm:text-sm leading-relaxed mb-5">
-          {meta.focus}
-        </p>
-
-        <div className="flex flex-wrap gap-1.5">
-          {items.map(({ name }) => (
-            <span
-              key={name}
-              className="px-2.5 py-1 rounded-full text-[10px] font-mono bg-white/15 border border-white/20 text-white"
-            >
-              {name}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <div className="pt-3 border-t border-white/15 flex items-center justify-between text-[10px] font-mono text-white/80">
-        <span className="truncate pr-2">{meta.usedIn}</span>
-        <span className="inline-flex items-center gap-1 flex-shrink-0">
-          <FiRefreshCw size={10} />
-          <span>Back</span>
-        </span>
-      </div>
-    </div>
-  );
-
-  return (
-    <TiltedCard
-      altText={`${category} skills card`}
-      captionText={`Click to flip ${category}`}
-      containerHeight="348px"
-      containerWidth="100%"
-      imageHeight="348px"
-      imageWidth="100%"
-      rotateAmplitude={10}
-      scaleOnHover={1.03}
-      showTooltip={false}
-      glare={0.4}
-      shadow={0.32}
-      radius={20}
-      perspective={950}
-      smoothness={0.62}
-      intro
-      introDelay={index * 70}
-      backContent={backContent}
-      style={{
-        '--tc-shadow-color': 'rgba(15, 23, 42, 0.18)',
-        '--tc-rim-color': 'rgba(15, 23, 42, 0.08)',
-        '--tc-rim-light': 'rgba(255, 255, 255, 0.9)',
-      }}
-    >
-      {frontContent}
-    </TiltedCard>
-  );
-};
+const SKILL_CONNECTIONS = [
+  { skill: 'Python', projects: 'Friday · Career Compass · Customer Churn' },
+  { skill: 'Flask', projects: 'Career Compass · Taskora · SmartRank' },
+  { skill: 'React.js', projects: 'Portfolio · Taskora' },
+  { skill: 'XGBoost', projects: 'Career Compass · Customer Churn' },
+  { skill: 'Supabase', projects: 'Taskora · Friday' },
+];
 
 const Skills = () => {
+  const [selectedSkill, setSelectedSkill] = useState(null);
+
   return (
     <section
       id="skills"
-      aria-label="Technical skills and technologies"
-      className="section-padding relative"
+      aria-label="Technical Skills"
+      className="py-20 sm:py-24 px-5 sm:px-8 max-w-6xl mx-auto"
     >
-      <div className="max-w-[1320px] mx-auto px-6">
-        <SectionHeader
-          label="Toolkit"
-          title={<>Skills & <span className="gradient-text">Technologies</span></>}
-          subtitle="Move your cursor to tilt any card — click to flip and see how I apply each stack."
-        />
+      <SectionHeader
+        badge="Technical Capabilities"
+        title="Skills & Technologies"
+        subtitle="Organized by how I design, build, and deploy software—without arbitrary percentage bars."
+      />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
-          {skills.map((skill, i) => (
-            <SkillCard key={skill.category} {...skill} index={i} />
+      {/* Selected skill detail banner */}
+      {selectedSkill && (
+        <div
+          role="status"
+          className="mb-6 rounded-2xl bg-white border border-accent/25 shadow-card px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm"
+        >
+          <div>
+            <span className="font-semibold text-accent">{selectedSkill.name}: </span>
+            <span className="text-text-secondary">{selectedSkill.detail}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setSelectedSkill(null)}
+            className="text-xs text-text-muted hover:text-text-primary underline"
+          >
+            Clear
+          </button>
+        </div>
+      )}
+
+      {/* 6-Category Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {SKILL_CATEGORIES.map((cat, idx) => {
+          const Icon = cat.icon;
+          return (
+            <motion.div
+              key={cat.id}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.4, delay: idx * 0.05 }}
+              className="rounded-2xl bg-white border border-surface-border shadow-card hover:shadow-card-hover transition-shadow duration-200 p-5 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center gap-3 mb-2.5">
+                  <div
+                    className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+                    style={{ background: `${cat.color}14`, border: `1px solid ${cat.color}2a` }}
+                  >
+                    <Icon size={17} style={{ color: cat.color }} aria-hidden="true" />
+                  </div>
+                  <h3 className="font-display font-bold text-slate-900 text-base leading-snug">
+                    {cat.title}
+                  </h3>
+                </div>
+
+                <p className="text-xs text-text-secondary leading-relaxed mb-4">
+                  {cat.description}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {cat.items.map((item) => {
+                    const isSelected = selectedSkill?.name === item.name;
+                    return (
+                      <button
+                        key={item.name}
+                        type="button"
+                        onClick={() => setSelectedSkill(isSelected ? null : item)}
+                        title={item.detail}
+                        className={`rounded-lg px-2.5 py-1 text-xs font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                          isSelected
+                            ? 'bg-accent text-white border-accent'
+                            : 'bg-bg-secondary/80 text-text-primary border-surface-border hover:border-accent/40 hover:bg-white'
+                        }`}
+                      >
+                        {item.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
+
+      {/* Where I use these skills */}
+      <div className="mt-8 rounded-2xl bg-white border border-surface-border shadow-card p-5">
+        <h3 className="font-display font-bold text-slate-900 text-sm sm:text-base mb-3">
+          Where I use these skills
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          {SKILL_CONNECTIONS.map((row) => (
+            <div
+              key={row.skill}
+              className="flex items-center gap-2 rounded-xl bg-bg-secondary/70 border border-surface-border px-3 py-2 text-xs"
+            >
+              <span className="font-semibold text-accent shrink-0">{row.skill}</span>
+              <FiArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0" aria-hidden="true" />
+              <span className="text-text-secondary truncate">{row.projects}</span>
+            </div>
           ))}
         </div>
       </div>
