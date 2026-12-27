@@ -159,17 +159,16 @@ export const PROJECT_WORKFLOWS = {
 };
 
 export function getProjectAgentsFromRepo() {
-  const baseList = Object.values(PROJECT_WORKFLOWS).map((wf) => ({
-    id: wf.id,
-    name: wf.name,
-    task: wf.subtitle,
-    color: wf.color,
-  }));
-  // Ensure any matching repo project titles are preserved
-  return baseList.map((item) => {
-    const repoMatch = projects?.find((p) =>
-      p.title?.toLowerCase().includes(item.name.split(' ')[0].toLowerCase())
-    );
-    return repoMatch ? { ...item, repoTitle: repoMatch.title } : item;
-  });
+  const repoTitles = (projects || []).map((p) => (p.title || '').toLowerCase());
+  return Object.values(PROJECT_WORKFLOWS)
+    .filter((wf) => {
+      const key = wf.name.split(' ')[0].toLowerCase();
+      return repoTitles.some((t) => t.includes(key));
+    })
+    .map((wf) => ({
+      id: wf.id,
+      name: wf.name,
+      task: wf.subtitle,
+      color: wf.color,
+    }));
 }
