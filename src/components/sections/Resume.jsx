@@ -15,7 +15,7 @@ const DOWNLOAD_FILENAME = 'Jaithra_Addepalli_Resume.pdf';
 const HIGHLIGHTS = [
   {
     label: 'Education',
-    value: 'B.Tech CSE (AI & ML) · AVN Institute (2024–2027) · CGPA 8.6',
+    value: 'B.Tech CSE (AI & ML) · AVN Institute (2024–2027) · CGPA 8.3',
   },
   {
     label: 'Core Stack',
@@ -154,7 +154,7 @@ export default function Resume() {
                   Education
                 </div>
                 <div className="text-slate-800 font-medium">
-                  B.Tech CSE (AI &amp; ML) — CGPA 8.6
+                  B.Tech CSE (AI &amp; ML) — CGPA 8.3
                 </div>
               </div>
 

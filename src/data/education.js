@@ -4,7 +4,7 @@ export const academicEducation = {
   institution: 'AVN Institute of Engineering & Technology',
   location: 'Hyderabad, Telangana, India',
   duration: '2024 — 2027',
-  cgpa: '8.6',
+  cgpa: '8.3',
   status: 'Final-year undergraduate, IV semester examinations pending',
   description:
     'Pursuing B.Tech in CSE (AI & ML) with a focus on machine learning, backend engineering, and intelligent software systems.',
@@ -28,7 +28,7 @@ export const academicTimeline = [
     location: 'Hyderabad, Telangana, India',
     duration: '2024 — 2027',
     scoreLabel: 'CGPA',
-    score: '8.6',
+    score: '8.3',
     status: 'Final-year undergraduate, IV semester examinations pending',
     current: true,
   },
