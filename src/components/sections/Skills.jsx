@@ -31,72 +31,72 @@ const SKILL_CATEGORIES = [
   {
     id: 'languages',
     label: 'Programming Languages',
-    bg: 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%)',
+    bg: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
     proficiency: 'Strong working knowledge',
     skills: [
-      { name: 'Python', Icon: SiPython },
-      { name: 'JavaScript', Icon: SiJavascript },
-      { name: 'SQL', Icon: FiDatabase },
+      { name: 'Python', Icon: SiPython, color: '#2563eb' },
+      { name: 'JavaScript', Icon: SiJavascript, color: '#d97706' },
+      { name: 'SQL', Icon: FiDatabase, color: '#0d9488' },
     ],
   },
   {
     id: 'backend',
     label: 'Backend Tech',
-    bg: 'linear-gradient(135deg, #064e3b 0%, #059669 100%)',
+    bg: 'linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%)',
     proficiency: 'Strong working knowledge',
     skills: [
-      { name: 'Flask', Icon: SiFlask },
-      { name: 'REST APIs', Icon: FiLayers },
-      { name: 'API Integration', Icon: FiCpu },
+      { name: 'Flask', Icon: SiFlask, color: '#059669' },
+      { name: 'REST APIs', Icon: FiLayers, color: '#0284c7' },
+      { name: 'API Integration', Icon: FiCpu, color: '#4f46e5' },
     ],
   },
   {
     id: 'frontend',
     label: 'Frontend',
-    bg: 'linear-gradient(135deg, #0c4a6e 0%, #0284c7 100%)',
+    bg: 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)',
     proficiency: 'Strong working knowledge',
     skills: [
-      { name: 'React.js', Icon: SiReact },
-      { name: 'Tailwind CSS', Icon: SiTailwindcss },
-      { name: 'HTML5', Icon: SiHtml5 },
-      { name: 'CSS3', Icon: SiCss },
+      { name: 'React.js', Icon: SiReact, color: '#0284c7' },
+      { name: 'Tailwind CSS', Icon: SiTailwindcss, color: '#06b6d4' },
+      { name: 'HTML5', Icon: SiHtml5, color: '#ea580c' },
+      { name: 'CSS3', Icon: SiCss, color: '#2563eb' },
     ],
   },
   {
     id: 'ai-ml',
     label: 'AI & ML',
-    bg: 'linear-gradient(135deg, #312e81 0%, #4f46e5 100%)',
+    bg: 'linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%)',
     proficiency: 'Strong working knowledge',
     skills: [
-      { name: 'Scikit-learn', Icon: SiScikitlearn },
-      { name: 'XGBoost', Icon: FiCpu },
-      { name: 'Random Forest', Icon: FiCpu },
-      { name: 'LLMs', Icon: FiLayers },
+      { name: 'Scikit-learn', Icon: SiScikitlearn, color: '#f97316' },
+      { name: 'XGBoost', Icon: FiCpu, color: '#4f46e5' },
+      { name: 'Random Forest', Icon: FiCpu, color: '#059669' },
+      { name: 'LLMs', Icon: FiLayers, color: '#7c3aed' },
     ],
   },
   {
     id: 'databases',
     label: 'Databases',
-    bg: 'linear-gradient(135deg, #134e4a 0%, #0d9488 100%)',
+    bg: 'linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%)',
     proficiency: 'Practical experience',
     skills: [
-      { name: 'Supabase', Icon: SiSupabase },
-      { name: 'PostgreSQL', Icon: SiPostgresql },
-      { name: 'SQLite', Icon: SiSqlite },
-      { name: 'MySQL', Icon: SiMysql },
+      { name: 'Supabase', Icon: SiSupabase, color: '#059669' },
+      { name: 'PostgreSQL', Icon: SiPostgresql, color: '#2563eb' },
+      { name: 'SQLite', Icon: SiSqlite, color: '#0284c7' },
+      { name: 'MySQL', Icon: SiMysql, color: '#0369a1' },
     ],
   },
   {
     id: 'tools',
     label: 'Tools',
-    bg: 'linear-gradient(135deg, #1e293b 0%, #475569 100%)',
+    bg: 'linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%)',
     proficiency: 'Practical experience',
     skills: [
-      { name: 'Git', Icon: SiGit },
-      { name: 'GitHub', Icon: SiGithub },
-      { name: 'Docker', Icon: SiDocker },
-      { name: 'Postman', Icon: SiPostman },
-      { name: 'n8n', Icon: FiTool },
+      { name: 'Git', Icon: SiGit, color: '#ea580c' },
+      { name: 'GitHub', Icon: SiGithub, color: '#0f172a' },
+      { name: 'Docker', Icon: SiDocker, color: '#0284c7' },
+      { name: 'Postman', Icon: SiPostman, color: '#f97316' },
+      { name: 'n8n', Icon: FiTool, color: '#e11d48' },
     ],
   },
 ];
@@ -118,13 +118,13 @@ const Skills = () => {
         ...cat,
         renderContent: (isActive) =>
           isActive ? (
-            <div className="flex flex-wrap justify-center gap-2.5 max-w-[260px]">
-              {cat.skills.map(({ name, Icon }) => (
+            <div className="flex flex-wrap justify-center gap-2.5 max-w-[280px]">
+              {cat.skills.map(({ name, Icon, color }) => (
                 <div
                   key={name}
-                  className="flex items-center gap-2 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 px-3 py-2 text-white text-xs font-medium shadow-sm"
+                  className="flex items-center gap-2 rounded-xl bg-white/95 border border-slate-200/80 px-3 py-2 text-slate-900 text-xs font-semibold shadow-sm"
                 >
-                  <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <Icon className="w-4 h-4 shrink-0" style={{ color }} aria-hidden="true" />
                   <span>{name}</span>
                 </div>
               ))}
@@ -165,9 +165,9 @@ const Skills = () => {
             defaultIndex={0}
             expandRatio={0.48}
             trigger="hover"
-            accentColor="#ffffff"
-            overlayColor="#0b0b0c"
-            textColor="#ffffff"
+            accentColor="#2563eb"
+            overlayColor="#f8fafc"
+            textColor="#0f172a"
             grayscale={false}
             showLabels
             duration={0.6}
