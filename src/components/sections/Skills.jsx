@@ -28,7 +28,6 @@ import {
   FiTerminal,
   FiBarChart2,
   FiRefreshCw,
-  FiCheckCircle,
 } from 'react-icons/fi';
 import SectionHeader from '../ui/SectionHeader';
 import TiltedCard, { TiltedCardLayer } from '../ui/TiltedCard';
@@ -46,118 +45,120 @@ const FILTER_TABS = [
 const SKILL_CARDS = [
   {
     id: 'programming',
+    index: '01',
     title: 'Programming Languages',
+    subtitle: 'Core General-Purpose & Query Languages',
     CategoryIcon: FiCode,
-    color: '#2563eb',
+    accent: '#1d4ed8',
+    softBg: '#eff6ff',
+    borderTint: '#bfdbfe',
     proficiency: 'Strong working knowledge',
-    summary: 'Core languages for backend APIs, machine learning pipelines, and interactive web apps.',
+    explanation:
+      'Foundational languages I rely on daily to write clean backend logic, train predictive ML models, build interactive React interfaces, and query relational databases.',
     techs: [
-      { name: 'Python', Icon: SiPython, color: '#2563eb' },
-      { name: 'JavaScript', Icon: SiJavascript, color: '#d97706' },
-      { name: 'SQL', Icon: FiDatabase, color: '#0d9488' },
-    ],
-    applications: [
-      'Python for Flask APIs, ML models & automation',
-      'JavaScript for React UIs & browser APIs',
-      'SQL for relational schemas & filtered queries',
+      { name: 'Python', role: 'Backend, ML & Automation', Icon: SiPython, color: '#2563eb' },
+      { name: 'JavaScript', role: 'Interactive Web & Browser APIs', Icon: SiJavascript, color: '#d97706' },
+      { name: 'SQL', role: 'Schema Design & Data Queries', Icon: FiDatabase, color: '#0d9488' },
     ],
   },
   {
     id: 'backend',
+    index: '02',
     title: 'Backend Development',
+    subtitle: 'Server Logic, Routing & API Design',
     CategoryIcon: FiServer,
-    color: '#059669',
+    accent: '#047857',
+    softBg: '#ecfdf5',
+    borderTint: '#a7f3d0',
     proficiency: 'Strong working knowledge',
-    summary: 'Modular Flask REST APIs, authentication sessions, and third-party API integrations.',
+    explanation:
+      'Designing lightweight, modular server architectures, structured RESTful endpoints, session authentication, and reliable integrations with external data and AI services.',
     techs: [
-      { name: 'Flask', Icon: SiFlask, color: '#059669' },
-      { name: 'REST APIs', Icon: FiLayers, color: '#0284c7' },
-      { name: 'API Integration', Icon: FiCpu, color: '#4f46e5' },
-    ],
-    applications: [
-      'RESTful CRUD services & route validation',
-      'Session authentication & database orchestration',
-      'Serving ML & LLM responses securely',
+      { name: 'Flask', role: 'Python Micro-Framework & Routing', Icon: SiFlask, color: '#059669' },
+      { name: 'REST API Development', role: 'JSON Endpoints & Validation', Icon: FiLayers, color: '#0284c7' },
+      { name: 'Backend Architecture', role: 'Auth, Services & DB Orchestration', Icon: FiServer, color: '#1d4ed8' },
     ],
   },
   {
     id: 'frontend',
+    index: '03',
     title: 'Frontend Development',
+    subtitle: 'Responsive Interfaces & Design Systems',
     CategoryIcon: FiLayout,
-    color: '#0284c7',
+    accent: '#0369a1',
+    softBg: '#f0f9ff',
+    borderTint: '#bae6fd',
     proficiency: 'Strong working knowledge',
-    summary: 'Responsive, accessible React interfaces built with semantic HTML5 and Tailwind CSS.',
+    explanation:
+      'Crafting accessible, responsive user interfaces with modular React components, semantic HTML markup, fluid motion, and utility-first Tailwind styling across all viewports.',
     techs: [
-      { name: 'React.js', Icon: SiReact, color: '#0284c7' },
-      { name: 'Tailwind CSS', Icon: SiTailwindcss, color: '#06b6d4' },
-      { name: 'HTML5', Icon: SiHtml5, color: '#ea580c' },
-      { name: 'CSS3', Icon: SiCss, color: '#2563eb' },
-    ],
-    applications: [
-      'Reusable component systems & interactive UIs',
-      'Responsive layouts across desktop & mobile',
-      'Reduced-motion & ARIA accessibility support',
+      { name: 'React.js', role: 'Component Architecture & State', Icon: SiReact, color: '#0284c7' },
+      { name: 'Tailwind CSS', role: 'Design Tokens & Responsive Grids', Icon: SiTailwindcss, color: '#06b6d4' },
+      { name: 'HTML5', role: 'Semantic & Accessible Markup', Icon: SiHtml5, color: '#ea580c' },
+      { name: 'CSS3', role: 'Layouts, Transitions & Motion', Icon: SiCss, color: '#2563eb' },
     ],
   },
   {
     id: 'ai-ml',
+    index: '04',
     title: 'AI & Machine Learning',
+    subtitle: 'Predictive Modeling & LLM Engineering',
     CategoryIcon: FiCpu,
-    color: '#4f46e5',
+    accent: '#3730a3',
+    softBg: '#eef2ff',
+    borderTint: '#c7d2fe',
     proficiency: 'Strong working knowledge',
-    summary: 'Supervised ML pipelines and dual-provider LLM integrations with structured validation.',
+    explanation:
+      'Building end-to-end supervised learning pipelines for tabular classification alongside grounded Generative AI assistants with structured prompt and provider orchestration.',
     techs: [
-      { name: 'Machine Learning', Icon: FiCpu, color: '#4f46e5' },
-      { name: 'Scikit-learn', Icon: SiScikitlearn, color: '#f97316' },
-      { name: 'XGBoost', Icon: FiLayers, color: '#059669' },
-      { name: 'Random Forest', Icon: FiLayers, color: '#0d9488' },
-      { name: 'LLM Integration', Icon: FiTerminal, color: '#2563eb' },
-    ],
-    applications: [
-      'Feature preprocessing & model evaluation',
-      'XGBoost & Random Forest tabular classifiers',
-      'Grounded Generative AI & prompt engineering',
+      { name: 'Machine Learning', role: 'End-to-End Modeling Pipelines', Icon: FiCpu, color: '#3730a3' },
+      { name: 'Scikit-learn', role: 'Preprocessing & Evaluation', Icon: SiScikitlearn, color: '#ea580c' },
+      { name: 'XGBoost', role: 'Gradient Boosted Trees', Icon: FiLayers, color: '#047857' },
+      { name: 'Random Forest', role: 'Ensemble Classification', Icon: FiLayers, color: '#0d9488' },
+      { name: 'Generative AI', role: 'Conversational Assistants', Icon: FiTerminal, color: '#1d4ed8' },
+      { name: 'LLM Integration', role: 'Groq & Gemini Routing', Icon: FiCode, color: '#0369a1' },
+      { name: 'Prompt Engineering', role: 'Grounded Output Control', Icon: FiTerminal, color: '#047857' },
     ],
   },
   {
     id: 'databases',
+    index: '05',
     title: 'Databases',
+    subtitle: 'Relational & Cloud Data Persistence',
     CategoryIcon: FiDatabase,
-    color: '#0d9488',
+    accent: '#0f766e',
+    softBg: '#f0fdfa',
+    borderTint: '#99f6e4',
     proficiency: 'Practical experience',
-    summary: 'Structured relational persistence across cloud Postgres and local SQL engines.',
+    explanation:
+      'Modeling normalized schemas, indexing historical cutoff datasets, and managing persistent user and application records across both local SQL and cloud-hosted Postgres.',
     techs: [
-      { name: 'MySQL', Icon: SiMysql, color: '#0369a1' },
-      { name: 'Supabase', Icon: SiSupabase, color: '#059669' },
-      { name: 'PostgreSQL', Icon: SiPostgresql, color: '#2563eb' },
-      { name: 'SQLite', Icon: SiSqlite, color: '#0284c7' },
-    ],
-    applications: [
-      'Indexed relational queries & schema design',
-      'Cloud Postgres storage via Supabase',
-      'Lightweight SQLite state for local Python apps',
+      { name: 'MySQL', role: 'Relational Web & Cutoff Storage', Icon: SiMysql, color: '#0369a1' },
+      { name: 'Supabase', role: 'Cloud Postgres & Integrations', Icon: SiSupabase, color: '#059669' },
+      { name: 'PostgreSQL', role: 'Structured Querying & Integrity', Icon: SiPostgresql, color: '#1d4ed8' },
+      { name: 'SQLite', role: 'Embedded Local Persistence', Icon: SiSqlite, color: '#0284c7' },
     ],
   },
   {
     id: 'tools',
+    index: '06',
     title: 'Tools & Platforms',
+    subtitle: 'Version Control, Automation & BI',
     CategoryIcon: FiTool,
-    color: '#475569',
+    accent: '#334155',
+    softBg: '#f8fafc',
+    borderTint: '#cbd5e1',
     proficiency: 'Practical experience',
-    summary: 'Version control, API testing, visual workflow automation, and BI reporting.',
+    explanation:
+      'Everyday engineering tooling for source control, API verification, container environments, multi-step workflow automation, and interactive business intelligence dashboards.',
     techs: [
-      { name: 'Git', Icon: SiGit, color: '#ea580c' },
-      { name: 'GitHub', Icon: SiGithub, color: '#0f172a' },
-      { name: 'VS Code', Icon: FiCode, color: '#2563eb' },
-      { name: 'Postman', Icon: SiPostman, color: '#f97316' },
-      { name: 'Docker', Icon: SiDocker, color: '#0284c7' },
-      { name: 'n8n', Icon: FiTool, color: '#059669' },
-      { name: 'Power BI', Icon: FiBarChart2, color: '#d97706' },
-    ],
-    applications: [
-      'Git/GitHub version control & CI deployments',
-      'Postman REST API testing & Docker setup',
-      'n8n automation workflows & Power BI dashboards',
+      { name: 'Git', role: 'Version Control & Branching', Icon: SiGit, color: '#ea580c' },
+      { name: 'GitHub', role: 'Repositories & Deployments', Icon: SiGithub, color: '#0f172a' },
+      { name: 'VS Code', role: 'Primary Development IDE', Icon: FiCode, color: '#2563eb' },
+      { name: 'Postman', role: 'REST API Testing & Payloads', Icon: SiPostman, color: '#ea580c' },
+      { name: 'Docker', role: 'Container Environments', Icon: SiDocker, color: '#0284c7' },
+      { name: 'n8n', role: 'Visual Workflow Automation', Icon: FiTool, color: '#059669' },
+      { name: 'Power BI', role: 'Analytical Dashboards', Icon: FiBarChart2, color: '#d97706' },
     ],
   },
 ];
@@ -174,16 +175,23 @@ const Skills = () => {
     <section
       id="skills"
       aria-label="Skills and Technologies"
-      className="py-20 sm:py-24 px-5 sm:px-8 max-w-6xl mx-auto space-y-6"
+      className="py-20 sm:py-24 px-5 sm:px-8 max-w-5xl mx-auto"
     >
       <SectionHeader
-        badge="Technical Capabilities"
-        title="Skills &amp; Technologies"
-        subtitle="Hover to explore depth and click any card to flip for practical applications."
+        label="Technical Capabilities"
+        title={
+          <>
+            Skills &amp; <span className="gradient-text">Technologies</span>
+          </>
+        }
+        subtitle="Click any card to flip between the capability overview and the specific technologies I use."
       />
 
-      {/* Category Navigation */}
-      <nav aria-label="Skill categories" className="flex flex-wrap justify-center gap-2">
+      {/* Category Filter Navigation */}
+      <nav
+        aria-label="Skill categories"
+        className="flex flex-wrap justify-center gap-2 mb-10"
+      >
         {FILTER_TABS.map((tab) => {
           const isSelected = tab.id === selectedTab;
           return (
@@ -192,10 +200,10 @@ const Skills = () => {
               type="button"
               onClick={() => setSelectedTab(tab.id)}
               aria-pressed={isSelected}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+              className={`rounded-full px-4 py-1.5 text-xs font-medium border transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 isSelected
-                  ? 'bg-accent text-white border-accent shadow-sm'
-                  : 'bg-white text-text-secondary border-surface-border hover:text-text-primary hover:border-accent/40'
+                  ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                  : 'bg-white/90 text-slate-600 border-slate-200/90 hover:bg-white hover:text-slate-900 hover:border-slate-300'
               }`}
             >
               {tab.label}
@@ -204,63 +212,69 @@ const Skills = () => {
         })}
       </nav>
 
-      {/* 3D TiltedCard Grid */}
+      {/* Spacious One-After-Another Cards Grid */}
       <div
-        className={`grid gap-6 ${
+        className={`grid gap-7 ${
           visibleCards.length === 1
-            ? 'grid-cols-1 max-w-md mx-auto'
-            : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+            ? 'grid-cols-1 max-w-xl mx-auto'
+            : 'grid-cols-1 md:grid-cols-2'
         }`}
       >
         {visibleCards.map((card, idx) => {
           const CatIcon = card.CategoryIcon;
 
           const backContent = (
-            <div className="w-full h-full bg-white p-5 flex flex-col justify-between">
+            <div className="w-full h-full bg-white relative flex flex-col justify-between p-6 sm:p-7">
               <div
                 aria-hidden="true"
                 className="absolute inset-x-0 top-0 h-20 pointer-events-none"
-                style={{ background: `linear-gradient(180deg, ${card.color}12 0%, transparent 100%)` }}
+                style={{
+                  background: `linear-gradient(180deg, ${card.softBg} 0%, rgba(255,255,255,0) 100%)`,
+                }}
               />
-              <div className="relative z-10 space-y-3">
-                <div className="flex items-center justify-between gap-2">
+
+              <div className="relative z-10 flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                <div className="flex items-center gap-2 min-w-0">
                   <span
-                    className="text-[11px] font-mono font-semibold uppercase tracking-wider"
-                    style={{ color: card.color }}
+                    className="text-[11px] font-mono font-semibold uppercase tracking-wider truncate"
+                    style={{ color: card.accent }}
                   >
-                    Practical Usage
-                  </span>
-                  <span
-                    className="rounded-full px-2.5 py-0.5 text-[10px] font-medium"
-                    style={{ background: `${card.color}14`, color: card.color }}
-                  >
-                    {card.proficiency}
+                    {card.title}
                   </span>
                 </div>
-
-                <h4 className="font-display font-bold text-slate-900 text-base">
-                  {card.title}
-                </h4>
-
-                <ul className="space-y-2 pt-1">
-                  {card.applications.map((app) => (
-                    <li
-                      key={app}
-                      className="flex items-start gap-2 text-xs text-slate-600 leading-relaxed"
-                    >
-                      <FiCheckCircle
-                        className="w-3.5 h-3.5 shrink-0 mt-0.5"
-                        style={{ color: card.color }}
-                        aria-hidden="true"
-                      />
-                      <span>{app}</span>
-                    </li>
-                  ))}
-                </ul>
+                <span className="text-[11px] font-mono text-slate-400 shrink-0">
+                  {card.techs.length} Technologies
+                </span>
               </div>
 
-              <div className="relative z-10 flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-100">
-                <span>Click to flip back</span>
+              <div className="relative z-10 flex-1 overflow-y-auto py-3 pr-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {card.techs.map(({ name, role, Icon, color }) => (
+                    <div
+                      key={name}
+                      className="flex items-center gap-2.5 rounded-xl bg-slate-50/90 border border-slate-200/75 px-3 py-2.5"
+                    >
+                      <div
+                        className="w-8 h-8 rounded-lg bg-white border border-slate-200/80 flex items-center justify-center shrink-0 shadow-xs"
+                        style={{ color }}
+                      >
+                        <Icon className="w-4 h-4" aria-hidden="true" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs font-semibold text-slate-900 truncate">
+                          {name}
+                        </div>
+                        <div className="text-[10px] text-slate-500 truncate">
+                          {role}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="relative z-10 flex items-center justify-between text-[11px] text-slate-400 pt-3 border-t border-slate-100">
+                <span>Click card to return to overview</span>
                 <FiRefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
               </div>
             </div>
@@ -269,75 +283,93 @@ const Skills = () => {
           return (
             <TiltedCard
               key={card.id}
-              captionText={`${card.title} — Click to flip`}
-              containerHeight="310px"
+              captionText={`${card.title} — Click to view technologies`}
+              containerHeight="340px"
               containerWidth="100%"
-              imageHeight="310px"
+              imageHeight="340px"
               imageWidth="100%"
-              rotateAmplitude={10}
-              scaleOnHover={1.03}
-              glare={0.35}
-              shadow={0.35}
-              introDelay={idx * 60}
+              rotateAmplitude={8}
+              scaleOnHover={1.025}
+              glare={0.28}
+              shadow={0.25}
+              radius={20}
+              introDelay={idx * 70}
               backContent={backContent}
               className="w-full"
             >
               <div className="w-full h-full bg-white relative">
+                {/* Refined soft category wash */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-24 pointer-events-none"
+                  className="absolute inset-x-0 top-0 h-32 pointer-events-none"
                   style={{
-                    background: `linear-gradient(180deg, ${card.color}14 0%, transparent 100%)`,
+                    background: `linear-gradient(180deg, ${card.softBg} 0%, rgba(255,255,255,0) 100%)`,
                   }}
                 />
 
-                <TiltedCardLayer depth={22} className="p-5 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div
-                          className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-                          style={{
-                            background: `${card.color}14`,
-                            border: `1px solid ${card.color}2a`,
-                            color: card.color,
-                          }}
-                        >
-                          <CatIcon className="w-4 h-4" aria-hidden="true" />
-                        </div>
-                        <h3 className="font-display font-bold text-slate-900 text-base leading-snug truncate">
-                          {card.title}
-                        </h3>
-                      </div>
-                    </div>
-
-                    <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                      {card.summary}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5">
-                      {card.techs.map(({ name, Icon, color }) => (
-                        <span
-                          key={name}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-slate-50 border border-slate-200/80 px-2.5 py-1 text-xs font-medium text-slate-800"
-                        >
-                          <Icon className="w-3.5 h-3.5 shrink-0" style={{ color }} aria-hidden="true" />
-                          <span>{name}</span>
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+                <TiltedCardLayer
+                  depth={22}
+                  className="p-6 sm:p-7 flex flex-col justify-between"
+                >
+                  {/* Top Meta Row */}
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-mono text-xs font-semibold text-slate-400">
+                      {card.index}
+                    </span>
                     <span
-                      className="rounded-full px-2.5 py-0.5 text-[10px] font-medium"
-                      style={{ background: `${card.color}12`, color: card.color }}
+                      className="rounded-full px-3 py-1 text-[11px] font-medium border"
+                      style={{
+                        background: card.softBg,
+                        color: card.accent,
+                        borderColor: card.borderTint,
+                      }}
                     >
                       {card.proficiency}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
-                      <FiRefreshCw className="w-3 h-3" aria-hidden="true" />
-                      Flip
+                  </div>
+
+                  {/* Centerpiece: Tech Label & Clear Explanation */}
+                  <div className="my-auto py-3 space-y-3">
+                    <div className="flex items-center gap-3.5">
+                      <div
+                        className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border shadow-xs"
+                        style={{
+                          background: card.softBg,
+                          borderColor: card.borderTint,
+                          color: card.accent,
+                        }}
+                      >
+                        <CatIcon className="w-5 h-5" aria-hidden="true" />
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="font-display font-bold text-slate-900 text-xl leading-tight">
+                          {card.title}
+                        </h3>
+                        <p
+                          className="text-xs font-medium mt-0.5 truncate"
+                          style={{ color: card.accent }}
+                        >
+                          {card.subtitle}
+                        </p>
+                      </div>
+                    </div>
+
+                    <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                      {card.explanation}
+                    </p>
+                  </div>
+
+                  {/* Bottom Cue */}
+                  <div className="flex items-center justify-between pt-3.5 border-t border-slate-100 text-xs">
+                    <span className="font-mono text-[11px] text-slate-500">
+                      {card.techs.length} Verified Technologies
+                    </span>
+                    <span
+                      className="inline-flex items-center gap-1.5 font-medium"
+                      style={{ color: card.accent }}
+                    >
+                      <span>View stack</span>
+                      <FiRefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
                     </span>
                   </div>
                 </TiltedCardLayer>
