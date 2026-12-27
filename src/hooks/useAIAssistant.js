@@ -61,6 +61,8 @@ export function useAIAssistant({ onNavigate }) {
           if (data?.reply) finalReply = data.reply;
           if (data?.intent === 'navigate' && data?.target) {
             finalActions = [{ type: 'navigate', target: data.target }];
+          } else if (data?.intent === 'click_element' && data?.target) {
+            finalActions = [{ type: 'click_element', query: data.target }];
           } else if (data?.intent === 'resume') {
             finalActions = [{ type: 'resume_open' }];
           } else if (data?.intent && data.intent !== 'answer') {
@@ -86,6 +88,10 @@ export function useAIAssistant({ onNavigate }) {
         speechRef.current.speak(missingMsg, lang);
         setStatus('ready');
         return;
+      }
+      const failedClick = actionResults.find((r) => r.type === 'click_element' && !r.ok);
+      if (failedClick) {
+        finalReply = 'I could not find that visible button on the current screen.';
       }
     }
 

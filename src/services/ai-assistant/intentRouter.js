@@ -98,7 +98,7 @@ export function routeIntent(rawText, context = {}) {
 
   const actions = [];
 
-  // 1. Resume open vs download
+  // 1. Resume open, preview & download
   if (
     lower.includes('resume') ||
     lower.includes('cv') ||
@@ -110,8 +110,11 @@ export function routeIntent(rawText, context = {}) {
       lower.includes('save') ||
       text.includes('డౌన్‌లోడ్') ||
       text.includes('డౌన్లోడ్');
+    const wantsPreview = lower.includes('preview') || lower.includes('view');
 
-    actions.push({ type: wantsDownload ? 'resume_download' : 'resume_open' });
+    actions.push({
+      type: wantsDownload ? 'resume_download' : wantsPreview ? 'resume_preview' : 'resume_open',
+    });
     return {
       lang,
       actions,
@@ -122,15 +125,93 @@ export function routeIntent(rawText, context = {}) {
           : lang === 'te'
             ? 'తప్పకుండా! రెజ్యూమే డౌన్‌లోడ్ చేస్తున్నాను.'
             : 'Downloading Jaithra’s resume PDF now.'
-        : lang === 'tinglish'
-          ? 'Sure! Resume section open chesthunnanu.'
-          : lang === 'te'
-            ? 'తప్పకుండా! రెజ్యూమే సెక్షన్ ఓపెన్ చేస్తున్నాను.'
-            : 'Sure! Opening Jaithra’s Resume section now.',
+        : wantsPreview
+          ? 'Opening the Resume section and launching the PDF preview.'
+          : lang === 'tinglish'
+            ? 'Sure! Resume section open chesthunnanu.'
+            : lang === 'te'
+              ? 'తప్పకుండా! రెజ్యూమే సెక్షన్ ఓపెన్ చేస్తున్నాను.'
+              : 'Sure! Opening Jaithra’s Resume section now.',
     };
   }
 
-  // 2. GitHub / LinkedIn resource actions
+  // 2. Scroll & Next/Previous Section controls
+  if (lower.includes('scroll down') || lower.includes('page down')) {
+    return {
+      lang,
+      actions: [{ type: 'scroll_down' }],
+      nextContext: { ...context, preferredLanguage: lang },
+      reply: 'Scrolling down.',
+    };
+  }
+  if (lower.includes('scroll up') || lower.includes('page up')) {
+    return {
+      lang,
+      actions: [{ type: 'scroll_up' }],
+      nextContext: { ...context, preferredLanguage: lang },
+      reply: 'Scrolling up.',
+    };
+  }
+  if (lower.includes('next section') || lower.includes('next page')) {
+    return {
+      lang,
+      actions: [{ type: 'next_section' }],
+      nextContext: { ...context, preferredLanguage: lang },
+      reply: 'Moving to the next section.',
+    };
+  }
+  if (lower.includes('previous section') || lower.includes('prev section') || lower.includes('go back')) {
+    return {
+      lang,
+      actions: [{ type: 'prev_section' }],
+      nextContext: { ...context, preferredLanguage: lang },
+      reply: 'Going back to the previous section.',
+    };
+  }
+
+  // 3. Project Architecture / Modal click
+  if (lower.includes('architecture')) {
+    return {
+      lang,
+      actions: [
+        { type: 'navigate', target: 'projects' },
+        { type: 'click_element', query: 'explore system architecture' },
+      ],
+      nextContext: { ...context, preferredLanguage: lang, lastTopic: 'projects', lastSection: 'projects' },
+      reply: 'Opening the interactive System Architecture Explorer.',
+    };
+  }
+
+  // 4. Direct button click ("click <label>", "press <label>", "flip <card>")
+  const clickMatch = lower.match(/^(?:click|press|tap|select|open)\s+(.+)$/);
+  if (
+    clickMatch &&
+    !SECTION_ALIASES.some((s) => s.keys.some((k) => clickMatch[1].includes(k))) &&
+    !lower.includes('github') &&
+    !lower.includes('linkedin') &&
+    !lower.includes('leetcode')
+  ) {
+    const query = clickMatch[1].replace(/\b(button|card|tab|modal)\b/g, '').trim();
+    if (query) {
+      return {
+        lang,
+        actions: [{ type: 'click_element', query }],
+        nextContext: { ...context, preferredLanguage: lang },
+        reply: `Clicking "${query}".`,
+      };
+    }
+  }
+
+  // 5. GitHub / LinkedIn / LeetCode resource actions
+  if (lower.includes('leetcode')) {
+    actions.push({ type: 'leetcode' });
+    return {
+      lang,
+      actions,
+      nextContext: { ...context, preferredLanguage: lang, lastTopic: 'leetcode' },
+      reply: 'Opening Jaithra’s LeetCode profile.',
+    };
+  }
   if (
     lower.includes('github') ||
     lower.includes('source code') ||

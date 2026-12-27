@@ -4,10 +4,19 @@ import { callGemini } from './geminiProvider.js';
 const ALLOWED_INTENTS = new Set([
   'answer',
   'navigate',
+  'next_section',
+  'prev_section',
+  'scroll_down',
+  'scroll_up',
   'resume',
+  'resume_open',
+  'resume_preview',
+  'resume_download',
   'github',
   'linkedin',
+  'leetcode',
   'contact_focus',
+  'click_element',
 ]);
 
 const ALLOWED_SECTIONS = new Set([
