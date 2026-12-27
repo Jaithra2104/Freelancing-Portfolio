@@ -31,6 +31,7 @@ const AccordionGallery = ({
   showLabels = true,
   grayscale = true,
   className = '',
+  onActiveChange,
 }) => {
   const rootRef = useRef(null);
   const panelRefs = useRef([]);
@@ -149,7 +150,8 @@ const AccordionGallery = ({
   useEffect(() => {
     applyLayout(!firstRunRef.current);
     firstRunRef.current = false;
-  }, [applyLayout]);
+    onActiveChange?.(active);
+  }, [applyLayout, active, onActiveChange]);
 
   useEffect(
     () => () => {
