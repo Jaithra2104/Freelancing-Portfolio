@@ -74,6 +74,8 @@ export function useAIAssistant({ onNavigate }) {
       }
     }
 
+    let externalLink = null;
+
     if (finalActions.length > 0) {
       const actionResults = await executorRef.current.executeSequence(finalActions);
       const missingResume = actionResults.find((r) => r.reason === 'RESUME_NOT_FOUND');
@@ -89,13 +91,21 @@ export function useAIAssistant({ onNavigate }) {
         setStatus('ready');
         return;
       }
+      const blockedPopup = actionResults.find((r) => r.blocked && r.url);
+      if (blockedPopup) {
+        externalLink = { url: blockedPopup.url, label: blockedPopup.label };
+        finalReply = `Browser blocked the automatic popup for ${blockedPopup.label}. Click the button below to open it.`;
+      }
       const failedClick = actionResults.find((r) => r.type === 'click_element' && !r.ok);
       if (failedClick) {
         finalReply = 'I could not find that visible button on the current screen.';
       }
     }
 
-    setMessages((prev) => [...prev, { id: `a-${Date.now()}`, role: 'assistant', text: finalReply }]);
+    setMessages((prev) => [
+      ...prev,
+      { id: `a-${Date.now()}`, role: 'assistant', text: finalReply, link: externalLink },
+    ]);
 
     setStatus('speaking');
     speechRef.current.speak(finalReply, lang);

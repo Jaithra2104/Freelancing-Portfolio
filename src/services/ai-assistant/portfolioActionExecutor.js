@@ -100,19 +100,23 @@ export class PortfolioActionExecutor {
     }
   }
 
+  openExternal(url, label) {
+    if (typeof window === 'undefined') return { ok: false, blocked: true, url, label };
+    const win = window.open(url, '_blank', 'noopener,noreferrer');
+    if (win) return { ok: true, url, label };
+    return { ok: false, blocked: true, url, label };
+  }
+
   openGitHub() {
-    window.open(PORTFOLIO_KNOWLEDGE.links.github, '_blank', 'noopener,noreferrer');
-    return true;
+    return this.openExternal(PORTFOLIO_KNOWLEDGE.links.github, 'GitHub');
   }
 
   openLinkedIn() {
-    window.open(PORTFOLIO_KNOWLEDGE.links.linkedin, '_blank', 'noopener,noreferrer');
-    return true;
+    return this.openExternal(PORTFOLIO_KNOWLEDGE.links.linkedin, 'LinkedIn');
   }
 
   openLeetCode() {
-    window.open(PORTFOLIO_KNOWLEDGE.links.leetcode, '_blank', 'noopener,noreferrer');
-    return true;
+    return this.openExternal(PORTFOLIO_KNOWLEDGE.links.leetcode, 'LeetCode');
   }
 
   focusContactForm() {
@@ -179,11 +183,11 @@ export class PortfolioActionExecutor {
         const res = await this.downloadResume();
         results.push({ type: act.type, ...res });
       } else if (act.type === 'github') {
-        results.push({ type: act.type, ok: this.openGitHub() });
+        results.push({ type: act.type, ...this.openGitHub() });
       } else if (act.type === 'linkedin') {
-        results.push({ type: act.type, ok: this.openLinkedIn() });
+        results.push({ type: act.type, ...this.openLinkedIn() });
       } else if (act.type === 'leetcode') {
-        results.push({ type: act.type, ok: this.openLeetCode() });
+        results.push({ type: act.type, ...this.openLeetCode() });
       } else if (act.type === 'contact_focus') {
         results.push({ type: act.type, ok: this.focusContactForm() });
       } else if (act.type === 'click_element') {

@@ -232,7 +232,12 @@ export function routeIntent(rawText, context = {}) {
     };
   }
 
-  if (lower.includes('linkedin') || text.includes('లింక్డ్‌ఇన్')) {
+  if (
+    lower.includes('linkedin') ||
+    lower.includes('linked in') ||
+    lower.includes('linkdin') ||
+    text.includes('లింక్డ్‌ఇన్')
+  ) {
     actions.push({ type: 'linkedin' });
     return {
       lang,

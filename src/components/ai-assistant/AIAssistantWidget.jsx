@@ -117,6 +117,18 @@ export default function AIAssistantWidget({
                 }`}
               >
                 {m.text}
+                {m.link && (
+                  <div className="mt-2">
+                    <a
+                      href={m.link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-accent text-white px-2.5 py-1 text-[11px] font-medium hover:bg-accent-hover transition-colors"
+                    >
+                      Open {m.link.label} ↗
+                    </a>
+                  </div>
+                )}
               </div>
             ))}
             {transcript && (
