@@ -24,7 +24,6 @@ export const PORTFOLIO_KNOWLEDGE = {
     'skills',
     'projects',
     'learning-in-public',
-    'testimonials',
     'resume',
     'contact',
   ],

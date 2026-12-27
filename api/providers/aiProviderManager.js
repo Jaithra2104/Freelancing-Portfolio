@@ -17,7 +17,6 @@ const ALLOWED_SECTIONS = new Set([
   'skills',
   'projects',
   'learning-in-public',
-  'testimonials',
   'resume',
   'contact',
 ]);

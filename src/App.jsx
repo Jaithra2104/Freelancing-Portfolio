@@ -9,7 +9,6 @@ import Experience from './components/sections/Experience';
 import Skills from './components/sections/Skills';
 import Projects from './components/sections/Projects';
 import LearningInPublic from './components/sections/LearningInPublic';
-import Testimonials from './components/sections/Testimonials';
 import Resume from './components/sections/Resume';
 import Contact from './components/sections/Contact';
 import JsonLd from './components/seo/JsonLd';
@@ -30,7 +29,6 @@ const PAGE_ORDER = [
   'skills',
   'projects',
   'learning-in-public',
-  'testimonials',
   'resume',
   'contact',
 ];
@@ -131,12 +129,6 @@ function App() {
         label: 'Activity',
         background: '#edf2f7',
         content: <LearningInPublic />,
-      },
-      {
-        id: 'testimonials',
-        label: 'Feedback',
-        background: '#e3e6f6',
-        content: <Testimonials />,
       },
       {
         id: 'resume',

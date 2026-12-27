@@ -8,7 +8,6 @@ const SECTION_ALIASES = [
   { id: 'skills', keys: ['skills', 'technologies', 'tech stack', 'programming', 'languages', 'frameworks'] },
   { id: 'projects', keys: ['projects', 'built', 'work', 'ai projects', 'automation'] },
   { id: 'learning-in-public', keys: ['certifications', 'certificates', 'research', 'learning', 'activity'] },
-  { id: 'testimonials', keys: ['testimonials', 'feedback', 'reviews'] },
   { id: 'contact', keys: ['contact', 'message', 'email', 'reach out', 'form'] },
 ];
 
