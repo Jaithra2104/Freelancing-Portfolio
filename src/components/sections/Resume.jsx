@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   FiDownload,
   FiEye,
@@ -29,6 +29,27 @@ const HIGHLIGHTS = [
 
 export default function Resume() {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+  const [pdfStatus, setPdfStatus] = useState('checking'); // 'checking' | 'available' | 'missing'
+
+  useEffect(() => {
+    if (!isPreviewOpen) return;
+    let cancelled = false;
+    setPdfStatus('checking');
+
+    fetch(RESUME_PATH, { method: 'HEAD' })
+      .then((resp) => {
+        if (cancelled) return;
+        const ct = resp.headers.get('content-type') || '';
+        setPdfStatus(resp.ok && ct.includes('pdf') ? 'available' : 'missing');
+      })
+      .catch(() => {
+        if (!cancelled) setPdfStatus('missing');
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isPreviewOpen]);
 
   return (
     <section
@@ -197,12 +218,26 @@ export default function Resume() {
               </div>
             </div>
 
-            <div className="flex-1 bg-slate-100">
-              <iframe
-                src={RESUME_PATH}
-                title="Jaithra Addepalli Resume"
-                className="w-full h-full border-0"
-              />
+            <div className="flex-1 bg-slate-100 flex items-center justify-center">
+              {pdfStatus === 'checking' ? (
+                <p className="text-xs font-mono text-slate-500">Checking resume PDF...</p>
+              ) : pdfStatus === 'available' ? (
+                <iframe
+                  src={RESUME_PATH}
+                  title="Jaithra Addepalli Resume"
+                  className="w-full h-full border-0"
+                />
+              ) : (
+                <div className="max-w-md text-center p-6 space-y-3">
+                  <FiFileText className="w-10 h-10 text-slate-400 mx-auto" aria-hidden="true" />
+                  <h4 className="font-display font-bold text-slate-900 text-base">
+                    Resume PDF Not Uploaded Yet
+                  </h4>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Place your PDF file at <code className="font-mono bg-slate-200 px-1.5 py-0.5 rounded">public/resume.pdf</code> to enable live preview and downloading.
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>
