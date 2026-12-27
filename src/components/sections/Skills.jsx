@@ -49,9 +49,11 @@ const SKILL_CARDS = [
     title: 'Programming Languages',
     subtitle: 'Core General-Purpose & Query Languages',
     CategoryIcon: FiCode,
-    accent: '#1d4ed8',
-    softBg: '#eff6ff',
-    borderTint: '#bfdbfe',
+    accent: '#2563eb',
+    cardBg: 'linear-gradient(145deg, #0f172a 0%, #1e3a8a 100%)',
+    pillBg: 'rgba(147, 197, 253, 0.16)',
+    pillText: '#bfdbfe',
+    pillBorder: 'rgba(147, 197, 253, 0.35)',
     proficiency: 'Strong working knowledge',
     explanation:
       'Foundational languages I rely on daily to write clean backend logic, train predictive ML models, build interactive React interfaces, and query relational databases.',
@@ -67,9 +69,11 @@ const SKILL_CARDS = [
     title: 'Backend Development',
     subtitle: 'Server Logic, Routing & API Design',
     CategoryIcon: FiServer,
-    accent: '#047857',
-    softBg: '#ecfdf5',
-    borderTint: '#a7f3d0',
+    accent: '#059669',
+    cardBg: 'linear-gradient(145deg, #064e3b 0%, #047857 100%)',
+    pillBg: 'rgba(167, 243, 208, 0.16)',
+    pillText: '#a7f3d0',
+    pillBorder: 'rgba(167, 243, 208, 0.35)',
     proficiency: 'Strong working knowledge',
     explanation:
       'Designing lightweight, modular server architectures, structured RESTful endpoints, session authentication, and reliable integrations with external data and AI services.',
@@ -85,9 +89,11 @@ const SKILL_CARDS = [
     title: 'Frontend Development',
     subtitle: 'Responsive Interfaces & Design Systems',
     CategoryIcon: FiLayout,
-    accent: '#0369a1',
-    softBg: '#f0f9ff',
-    borderTint: '#bae6fd',
+    accent: '#0284c7',
+    cardBg: 'linear-gradient(145deg, #0c4a6e 0%, #0369a1 100%)',
+    pillBg: 'rgba(186, 230, 253, 0.16)',
+    pillText: '#bae6fd',
+    pillBorder: 'rgba(186, 230, 253, 0.35)',
     proficiency: 'Strong working knowledge',
     explanation:
       'Crafting accessible, responsive user interfaces with modular React components, semantic HTML markup, fluid motion, and utility-first Tailwind styling across all viewports.',
@@ -104,9 +110,11 @@ const SKILL_CARDS = [
     title: 'AI & Machine Learning',
     subtitle: 'Predictive Modeling & LLM Engineering',
     CategoryIcon: FiCpu,
-    accent: '#3730a3',
-    softBg: '#eef2ff',
-    borderTint: '#c7d2fe',
+    accent: '#4f46e5',
+    cardBg: 'linear-gradient(145deg, #1e1b4b 0%, #3730a3 100%)',
+    pillBg: 'rgba(199, 210, 254, 0.16)',
+    pillText: '#c7d2fe',
+    pillBorder: 'rgba(199, 210, 254, 0.35)',
     proficiency: 'Strong working knowledge',
     explanation:
       'Building end-to-end supervised learning pipelines for tabular classification alongside grounded Generative AI assistants with structured prompt and provider orchestration.',
@@ -126,9 +134,11 @@ const SKILL_CARDS = [
     title: 'Databases',
     subtitle: 'Relational & Cloud Data Persistence',
     CategoryIcon: FiDatabase,
-    accent: '#0f766e',
-    softBg: '#f0fdfa',
-    borderTint: '#99f6e4',
+    accent: '#0d9488',
+    cardBg: 'linear-gradient(145deg, #134e4a 0%, #0f766e 100%)',
+    pillBg: 'rgba(153, 246, 228, 0.16)',
+    pillText: '#99f6e4',
+    pillBorder: 'rgba(153, 246, 228, 0.35)',
     proficiency: 'Practical experience',
     explanation:
       'Modeling normalized schemas, indexing historical cutoff datasets, and managing persistent user and application records across both local SQL and cloud-hosted Postgres.',
@@ -145,9 +155,11 @@ const SKILL_CARDS = [
     title: 'Tools & Platforms',
     subtitle: 'Version Control, Automation & BI',
     CategoryIcon: FiTool,
-    accent: '#334155',
-    softBg: '#f8fafc',
-    borderTint: '#cbd5e1',
+    accent: '#475569',
+    cardBg: 'linear-gradient(145deg, #1e293b 0%, #334155 100%)',
+    pillBg: 'rgba(226, 232, 240, 0.14)',
+    pillText: '#e2e8f0',
+    pillBorder: 'rgba(226, 232, 240, 0.3)',
     proficiency: 'Practical experience',
     explanation:
       'Everyday engineering tooling for source control, API verification, container environments, multi-step workflow automation, and interactive business intelligence dashboards.',
@@ -227,10 +239,8 @@ const Skills = () => {
             <div className="w-full h-full bg-white relative flex flex-col justify-between p-6 sm:p-7">
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-20 pointer-events-none"
-                style={{
-                  background: `linear-gradient(180deg, ${card.softBg} 0%, rgba(255,255,255,0) 100%)`,
-                }}
+                className="absolute inset-x-0 top-0 h-1.5 pointer-events-none"
+                style={{ background: card.cardBg }}
               />
 
               <div className="relative z-10 flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
@@ -297,31 +307,25 @@ const Skills = () => {
               backContent={backContent}
               className="w-full"
             >
-              <div className="w-full h-full bg-white relative">
-                {/* Refined soft category wash */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-32 pointer-events-none"
-                  style={{
-                    background: `linear-gradient(180deg, ${card.softBg} 0%, rgba(255,255,255,0) 100%)`,
-                  }}
-                />
-
+              <div
+                className="w-full h-full relative text-white"
+                style={{ background: card.cardBg }}
+              >
                 <TiltedCardLayer
                   depth={22}
                   className="p-6 sm:p-7 flex flex-col justify-between"
                 >
                   {/* Top Meta Row */}
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-xs font-semibold text-slate-400">
+                    <span className="font-mono text-xs font-semibold text-white/50">
                       {card.index}
                     </span>
                     <span
                       className="rounded-full px-3 py-1 text-[11px] font-medium border"
                       style={{
-                        background: card.softBg,
-                        color: card.accent,
-                        borderColor: card.borderTint,
+                        background: card.pillBg,
+                        color: card.pillText,
+                        borderColor: card.pillBorder,
                       }}
                     >
                       {card.proficiency}
@@ -332,41 +336,41 @@ const Skills = () => {
                   <div className="my-auto py-3 space-y-3">
                     <div className="flex items-center gap-3.5">
                       <div
-                        className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border shadow-xs"
+                        className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border"
                         style={{
-                          background: card.softBg,
-                          borderColor: card.borderTint,
-                          color: card.accent,
+                          background: card.pillBg,
+                          borderColor: card.pillBorder,
+                          color: '#ffffff',
                         }}
                       >
                         <CatIcon className="w-5 h-5" aria-hidden="true" />
                       </div>
                       <div className="min-w-0">
-                        <h3 className="font-display font-bold text-slate-900 text-xl leading-tight">
+                        <h3 className="font-display font-bold text-white text-xl leading-tight">
                           {card.title}
                         </h3>
                         <p
                           className="text-xs font-medium mt-0.5 truncate"
-                          style={{ color: card.accent }}
+                          style={{ color: card.pillText }}
                         >
                           {card.subtitle}
                         </p>
                       </div>
                     </div>
 
-                    <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                    <p className="text-xs sm:text-[13px] text-slate-200/90 leading-relaxed">
                       {card.explanation}
                     </p>
                   </div>
 
                   {/* Bottom Cue */}
-                  <div className="flex items-center justify-between pt-3.5 border-t border-slate-100 text-xs">
-                    <span className="font-mono text-[11px] text-slate-500">
+                  <div className="flex items-center justify-between pt-3.5 border-t border-white/15 text-xs">
+                    <span className="font-mono text-[11px] text-white/65">
                       {card.techs.length} Verified Technologies
                     </span>
                     <span
                       className="inline-flex items-center gap-1.5 font-medium"
-                      style={{ color: card.accent }}
+                      style={{ color: card.pillText }}
                     >
                       <span>View stack</span>
                       <FiRefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
