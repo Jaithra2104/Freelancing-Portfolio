@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import SectionHeader from '../ui/SectionHeader';
+import TiltedCard, { TiltedCardLayer } from '../ui/TiltedCard';
 import {
   FiCode,
   FiServer,
@@ -225,46 +226,49 @@ const Skills = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, delay: idx * 0.05 }}
-              className="rounded-2xl bg-white border border-surface-border shadow-card hover:shadow-card-hover transition-shadow duration-200 p-5 flex flex-col justify-between"
             >
-              <div>
-                <div className="flex items-center gap-3 mb-2.5">
-                  <div
-                    className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ background: `${cat.color}14`, border: `1px solid ${cat.color}2a` }}
-                  >
-                    <Icon size={17} style={{ color: cat.color }} aria-hidden="true" />
-                  </div>
-                  <h3 className="font-display font-bold text-slate-900 text-base leading-snug">
-                    {cat.title}
-                  </h3>
-                </div>
-
-                <p className="text-xs text-text-secondary leading-relaxed mb-4">
-                  {cat.description}
-                </p>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {cat.items.map((item) => {
-                    const isSelected = selectedSkill?.name === item.name;
-                    return (
-                      <button
-                        key={item.name}
-                        type="button"
-                        onClick={() => setSelectedSkill(isSelected ? null : item)}
-                        title={item.detail}
-                        className={`rounded-lg px-2.5 py-1 text-xs font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                          isSelected
-                            ? 'bg-accent text-white border-accent'
-                            : 'bg-bg-secondary/80 text-text-primary border-surface-border hover:border-accent/40 hover:bg-white'
-                        }`}
+              <TiltedCard className="h-full rounded-2xl bg-white border border-surface-border shadow-card hover:shadow-card-hover transition-shadow duration-200">
+                <TiltedCardLayer depth={14} className="p-5 flex flex-col justify-between h-full">
+                  <div>
+                    <div className="flex items-center gap-3 mb-2.5">
+                      <div
+                        className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+                        style={{ background: `${cat.color}14`, border: `1px solid ${cat.color}2a` }}
                       >
-                        {item.name}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+                        <Icon size={17} style={{ color: cat.color }} aria-hidden="true" />
+                      </div>
+                      <h3 className="font-display font-bold text-slate-900 text-base leading-snug">
+                        {cat.title}
+                      </h3>
+                    </div>
+
+                    <p className="text-xs text-text-secondary leading-relaxed mb-4">
+                      {cat.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {cat.items.map((item) => {
+                        const isSelected = selectedSkill?.name === item.name;
+                        return (
+                          <button
+                            key={item.name}
+                            type="button"
+                            onClick={() => setSelectedSkill(isSelected ? null : item)}
+                            title={item.detail}
+                            className={`rounded-lg px-2.5 py-1 text-xs font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                              isSelected
+                                ? 'bg-accent text-white border-accent'
+                                : 'bg-bg-secondary/80 text-text-primary border-surface-border hover:border-accent/40 hover:bg-white'
+                            }`}
+                          >
+                            {item.name}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </TiltedCardLayer>
+              </TiltedCard>
             </motion.div>
           );
         })}
