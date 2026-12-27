@@ -9,15 +9,11 @@ const parseColor = (value) => {
   const text = String(value || '').trim();
   const hex = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(text);
   if (hex) {
-    const full =
-      hex[1].length === 3 ? hex[1].replace(/./g, (digit) => digit + digit) : hex[1];
+    const full = hex[1].length === 3 ? hex[1].replace(/./g, (digit) => digit + digit) : hex[1];
     return [0, 2, 4].map((index) => parseInt(full.slice(index, index + 2), 16));
   }
   const rgb = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(text);
-  if (rgb)
-    return [rgb[1], rgb[2], rgb[3]].map((channel) =>
-      clamp(Math.round(parseFloat(channel)), 0, 255)
-    );
+  if (rgb) return [rgb[1], rgb[2], rgb[3]].map((channel) => clamp(Math.round(parseFloat(channel)), 0, 255));
   return null;
 };
 
@@ -33,12 +29,10 @@ const step = (state, key, target, omega, zeta, dt) => {
   const steps = Math.max(1, Math.ceil(dt / (1 / 240)));
   const h = dt / steps;
   for (let index = 0; index < steps; index++) {
-    state[velocity] +=
-      (omega * omega * (target - state[key]) - 2 * zeta * omega * state[velocity]) * h;
+    state[velocity] += (omega * omega * (target - state[key]) - 2 * zeta * omega * state[velocity]) * h;
     state[key] += state[velocity] * h;
   }
-  const settled =
-    Math.abs(target - state[key]) < 0.001 && Math.abs(state[velocity]) < 0.01;
+  const settled = Math.abs(target - state[key]) < 0.001 && Math.abs(state[velocity]) < 0.01;
   if (settled) {
     state[key] = target;
     state[velocity] = 0;
@@ -47,10 +41,7 @@ const step = (state, key, target, omega, zeta, dt) => {
 };
 
 export const TiltedCardLayer = ({ depth = 20, className = '', style, children }) => (
-  <div
-    className={`tilted-card__layer ${className}`.trim()}
-    style={{ '--tc-depth': depth, ...style }}
-  >
+  <div className={`tilted-card__layer ${className}`.trim()} style={{ '--tc-depth': depth, ...style }}>
     {children}
   </div>
 );
@@ -62,7 +53,7 @@ const TiltedCard = ({
   containerHeight = '300px',
   containerWidth = '100%',
   imageHeight = '300px',
-  imageWidth = '100%',
+  imageWidth = '300px',
   scaleOnHover = 1.05,
   rotateAmplitude = 12,
   showTooltip = true,
@@ -74,7 +65,7 @@ const TiltedCard = ({
   flipOnClick = true,
   flipped,
   onFlip,
-  radius = 16,
+  radius = 15,
   perspective = 800,
   smoothness = 0.6,
   glare = 0.5,
@@ -102,7 +93,7 @@ const TiltedCard = ({
   const controlled = typeof flipped === 'boolean';
   const isFlipped = Boolean(backContent) && (controlled ? flipped : innerFlipped);
 
-  const settings = {
+  const settingsRef = useRef({
     amplitude: clamp(rotateAmplitude, 0, 60),
     scale: Math.max(0.5, scaleOnHover),
     smoothness: clamp(smoothness, 0, 1),
@@ -120,11 +111,28 @@ const TiltedCard = ({
     interactive: (Boolean(backContent) && flipOnClick) || Boolean(onClick),
     flipped: isFlipped,
     tooltip: showTooltip && Boolean(captionText),
-  };
-  const settingsRef = useRef(settings);
-  settingsRef.current = settings;
+  });
 
   useEffect(() => {
+    settingsRef.current = {
+      amplitude: clamp(rotateAmplitude, 0, 60),
+      scale: Math.max(0.5, scaleOnHover),
+      smoothness: clamp(smoothness, 0, 1),
+      glare: clamp(glare, 0, 1),
+      shadow: clamp(shadow, 0, 1),
+      parallax: Math.max(0, parallax),
+      axis,
+      reverse,
+      trackWindow,
+      floating,
+      gyroscope,
+      intro,
+      introDelay: Math.max(0, introDelay),
+      flippable: Boolean(backContent) && flipOnClick,
+      interactive: (Boolean(backContent) && flipOnClick) || Boolean(onClick),
+      flipped: isFlipped,
+      tooltip: showTooltip && Boolean(captionText),
+    };
     wakeRef.current?.();
   });
 
@@ -155,27 +163,9 @@ const TiltedCard = ({
       tx: 0,
       tyy: 0,
     };
-    const pointer = {
-      nx: 0,
-      ny: 0,
-      x: 0,
-      y: 0,
-      inside: false,
-      mouse: false,
-      seen: false,
-      vx: 0,
-      last: 0,
-    };
+    const pointer = { nx: 0, ny: 0, x: 0, y: 0, inside: false, mouse: false, seen: false, vx: 0, last: 0 };
     const press = { active: false, x: 0, y: 0, moved: false };
-    const tilt = {
-      gamma: 0,
-      beta: 0,
-      baseGamma: 0,
-      baseBeta: 0,
-      calibrated: false,
-      live: false,
-      asked: false,
-    };
+    const tilt = { gamma: 0, beta: 0, baseGamma: 0, baseBeta: 0, calibrated: false, live: false, asked: false };
     let opacity = 1;
     let entered = true;
     let introAt = -1;
@@ -231,12 +221,8 @@ const TiltedCard = ({
 
       if (!entered && introAt >= 0 && now >= introAt) entered = true;
       const settle = entered || !s.intro || reduced;
-      busy =
-        step(state, 'rx', settle ? -inputY * amplitude * sign : state.rx, omega, zeta, dt) ||
-        busy;
-      busy =
-        step(state, 'ry', settle ? inputX * amplitude * sign : state.ry, omega, zeta, dt) ||
-        busy;
+      busy = step(state, 'rx', settle ? -inputY * amplitude * sign : state.rx, omega, zeta, dt) || busy;
+      busy = step(state, 'ry', settle ? inputX * amplitude * sign : state.ry, omega, zeta, dt) || busy;
       busy =
         step(
           state,
@@ -248,31 +234,20 @@ const TiltedCard = ({
         ) || busy;
       busy = step(state, 'lift', lifted, omega, Math.max(zeta, 0.85), dt) || busy;
       busy = step(state, 'flip', s.flipped ? 180 : 0, reduced ? 18 : 9.5, 0.72, dt) || busy;
-      busy =
-        step(
-          state,
-          'press',
-          press.active && !press.moved && s.interactive ? 1 : 0,
-          26,
-          0.8,
-          dt
-        ) || busy;
+      busy = step(state, 'press', press.active && !press.moved && s.interactive ? 1 : 0, 26, 0.8, dt) || busy;
       if (settle && opacity < 1) {
         opacity = Math.min(1, opacity + dt / 0.45);
         busy = true;
       }
 
       const active = lifted > 0 || state.lift > 0.01;
-      if (active !== figure.hasAttribute('data-active'))
-        figure.toggleAttribute('data-active', active);
+      if (active !== figure.hasAttribute('data-active')) figure.toggleAttribute('data-active', active);
       const scale = 1 + (s.scale - 1) * state.lift - 0.02 * state.press;
       const rx = state.rx;
       const ry = state.ry;
       const radiansX = (rx * Math.PI) / 180;
       const radiansY = (ry * Math.PI) / 180;
-      body.style.transform = `translate3d(0, ${state.ty.toFixed(2)}px, 0) rotateX(${rx.toFixed(
-        3
-      )}deg) rotateY(${(ry + state.flip).toFixed(3)}deg) scale(${scale.toFixed(4)})`;
+      body.style.transform = `translate3d(0, ${state.ty.toFixed(2)}px, 0) rotateX(${rx.toFixed(3)}deg) rotateY(${(ry + state.flip).toFixed(3)}deg) scale(${scale.toFixed(4)})`;
       body.style.opacity = opacity < 1 ? smoother(opacity).toFixed(3) : '';
       body.style.setProperty('--tc-px', (Math.sin(radiansY) * s.parallax).toFixed(4));
       body.style.setProperty('--tc-py', (-Math.sin(radiansX) * s.parallax).toFixed(4));
@@ -282,9 +257,7 @@ const TiltedCard = ({
       const energy = Math.min(1, Math.hypot(rx, ry) / reach);
       body.style.setProperty(
         '--tc-glare',
-        (s.glare * Math.max(state.lift, energy) * (opacity < 1 ? smoother(opacity) : 1)).toFixed(
-          3
-        )
+        (s.glare * Math.max(state.lift, energy) * (opacity < 1 ? smoother(opacity) : 1)).toFixed(3)
       );
 
       const shade = shadowRef.current;
@@ -294,9 +267,7 @@ const TiltedCard = ({
         const offsetY = 12 + 16 * state.lift + Math.sin(radiansX) * 18 - state.ty * 0.6;
         const turn = Math.abs(Math.cos((state.flip * Math.PI) / 180));
         const spread = scale * (0.86 + 0.04 * state.lift);
-        shade.style.transform = `translate3d(${offsetX.toFixed(2)}px, ${offsetY.toFixed(
-          2
-        )}px, 0) scale(${(spread * (0.2 + 0.8 * turn)).toFixed(4)}, ${spread.toFixed(4)})`;
+        shade.style.transform = `translate3d(${offsetX.toFixed(2)}px, ${offsetY.toFixed(2)}px, 0) scale(${(spread * (0.2 + 0.8 * turn)).toFixed(4)}, ${spread.toFixed(4)})`;
         shade.style.opacity = (strength * (0.6 + 0.4 * state.lift)).toFixed(3);
       }
 
@@ -309,12 +280,8 @@ const TiltedCard = ({
         state.tyy += (pointer.y - state.tyy) * follow;
         if (Math.abs(pointer.x - state.tx) + Math.abs(pointer.y - state.tyy) > 0.2) busy = true;
         pointer.vx *= Math.exp(-dt / 0.08);
-        busy =
-          step(state, 'tip', reduced ? 0 : clamp(-pointer.vx * 0.012, -14, 14), 18, 0.62, dt) ||
-          busy;
-        caption.style.transform = `translate3d(${state.tx.toFixed(1)}px, ${state.tyy.toFixed(
-          1
-        )}px, 0) rotate(${state.tip.toFixed(2)}deg)`;
+        busy = step(state, 'tip', reduced ? 0 : clamp(-pointer.vx * 0.012, -14, 14), 18, 0.62, dt) || busy;
+        caption.style.transform = `translate3d(${state.tx.toFixed(1)}px, ${state.tyy.toFixed(1)}px, 0) rotate(${state.tip.toFixed(2)}deg)`;
         caption.style.opacity = Math.max(0, state.shown).toFixed(3);
       }
 
@@ -375,11 +342,9 @@ const TiltedCard = ({
         pointer.vx = 0;
       }
       track(event);
-      if (
-        press.active &&
-        Math.hypot(event.clientX - press.x, event.clientY - press.y) > FLIP_THRESHOLD
-      )
+      if (press.active && Math.hypot(event.clientX - press.x, event.clientY - press.y) > FLIP_THRESHOLD) {
         press.moved = true;
+      }
       wake();
     };
     const onLeave = () => {
@@ -478,8 +443,7 @@ const TiltedCard = ({
 
     const observer = new IntersectionObserver((entries) => {
       visible = entries.some((entry) => entry.isIntersecting);
-      if (visible && !entered && introAt < 0)
-        introAt = performance.now() + settingsRef.current.introDelay;
+      if (visible && !entered && introAt < 0) introAt = performance.now() + settingsRef.current.introDelay;
       wake();
     });
     observer.observe(figure);
@@ -521,12 +485,7 @@ const TiltedCard = ({
   };
 
   const onKeyDown = (event) => {
-    if (
-      !interactive ||
-      event.target !== event.currentTarget ||
-      (event.key !== 'Enter' && event.key !== ' ')
-    )
-      return;
+    if (!interactive || event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' ')) return;
     event.preventDefault();
     if (event.repeat) return;
     if (flippable) toggle();
@@ -535,8 +494,7 @@ const TiltedCard = ({
 
   const corner = toLength(radius);
   const glareRgb = (parseColor(glareColor) || [255, 255, 255]).join(', ');
-  const bleed =
-    Math.ceil(Math.sin((clamp(rotateAmplitude, 0, 60) * Math.PI) / 180) * 24 * Math.max(0, parallax)) + 1;
+  const bleed = Math.ceil(Math.sin((clamp(rotateAmplitude, 0, 60) * Math.PI) / 180) * 24 * Math.max(0, parallax)) + 1;
 
   return (
     <figure
