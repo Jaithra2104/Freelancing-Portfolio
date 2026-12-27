@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
-import { FiArrowRight, FiGitBranch } from 'react-icons/fi';
+import { useState, useEffect, useMemo } from 'react';
+import { FiGitBranch } from 'react-icons/fi';
+import AgentRelay from '../ui/AgentRelay';
 
 export default function ProjectWorkflow({ workflow }) {
   const [selectedNodeId, setSelectedNodeId] = useState(workflow?.nodes?.[0]?.id || null);
@@ -7,6 +8,17 @@ export default function ProjectWorkflow({ workflow }) {
   useEffect(() => {
     setSelectedNodeId(workflow?.nodes?.[0]?.id || null);
   }, [workflow?.id]);
+
+  const relayNodes = useMemo(() => {
+    if (!workflow?.nodes) return [];
+    const palette = ['#2563eb', '#059669', '#4f46e5', '#0284c7', '#0d9488'];
+    return workflow.nodes.map((node, idx) => ({
+      id: node.id,
+      name: `Step ${idx + 1}: ${node.name}`,
+      task: node.tech,
+      color: palette[idx % palette.length],
+    }));
+  }, [workflow]);
 
   if (!workflow) return null;
 
@@ -28,82 +40,52 @@ export default function ProjectWorkflow({ workflow }) {
         <span className="text-xs text-text-muted">{workflow.subtitle}</span>
       </div>
 
-      {/* Interactive Connected Workflow Nodes (Start -> End) */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2.5 overflow-x-auto pb-1">
-        {workflow.nodes.map((node, idx) => {
-          const isSelected = node.id === activeNode?.id;
-          return (
-            <div key={node.id} className="flex flex-col md:flex-row items-center gap-2.5 flex-1 min-w-0">
-              <button
-                type="button"
-                onClick={() => setSelectedNodeId(node.id)}
-                aria-pressed={isSelected}
-                className={`w-full rounded-xl p-3.5 text-left border transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                  isSelected
-                    ? 'bg-accent/5 border-accent shadow-sm'
-                    : 'bg-bg-secondary/60 border-surface-border hover:bg-white hover:border-surface-borderHover'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-text-muted">
-                    Step {idx + 1}
-                  </span>
-                  {idx === 0 && (
-                    <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
-                      Start
-                    </span>
-                  )}
-                  {idx === workflow.nodes.length - 1 && (
-                    <span className="text-[10px] font-mono text-accent bg-accent/10 px-1.5 py-0.5 rounded">
-                      End
-                    </span>
-                  )}
-                </div>
-                <div className="text-xs font-semibold text-text-primary truncate">
-                  {node.name}
-                </div>
-                <div className="text-[11px] font-mono text-accent mt-0.5 truncate">
-                  {node.tech}
-                </div>
-              </button>
-
-              {idx < workflow.nodes.length - 1 && (
-                <FiArrowRight
-                  className="w-4 h-4 text-text-muted shrink-0 rotate-90 md:rotate-0"
-                  aria-hidden="true"
-                />
-              )}
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Selected Node Details */}
-      {activeNode && (
-        <div className="rounded-xl bg-bg-secondary/70 border border-surface-border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div className="text-xs font-semibold text-text-primary">
-              {activeNode.name}{' '}
-              <span className="font-mono text-accent font-normal">
-                ({activeNode.tech})
-              </span>
-            </div>
-            <p className="text-xs text-text-secondary mt-1 leading-relaxed">
-              {activeNode.role}
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-1.5 shrink-0">
-            {activeNode.relatedSkills.map((s) => (
-              <span
-                key={s}
-                className="rounded-md bg-white border border-surface-border px-2 py-0.5 text-[11px] font-medium text-text-primary"
-              >
-                {s}
-              </span>
-            ))}
-          </div>
+      {/* AgentRelay Animated Workflow + Selected Step Details */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="lg:col-span-7 flex justify-center overflow-x-auto py-2">
+          <AgentRelay
+            key={workflow.id}
+            agents={relayNodes}
+            value={activeNode?.id}
+            onChange={setSelectedNodeId}
+            label={workflow.name}
+            width={440}
+            spacing={10}
+            duration={720}
+            showTasks
+            colored
+          />
         </div>
-      )}
+
+        {activeNode && (
+          <div className="lg:col-span-5 rounded-xl bg-bg-secondary/70 border border-surface-border p-4 space-y-3">
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-accent">
+                Active Step Details
+              </span>
+              <h4 className="text-sm font-semibold text-text-primary mt-0.5">
+                {activeNode.name}{' '}
+                <span className="font-mono text-accent font-normal">
+                  ({activeNode.tech})
+                </span>
+              </h4>
+              <p className="text-xs text-text-secondary mt-1.5 leading-relaxed">
+                {activeNode.role}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-1.5 pt-2 border-t border-surface-border">
+              {activeNode.relatedSkills.map((s) => (
+                <span
+                  key={s}
+                  className="rounded-md bg-white border border-surface-border px-2 py-0.5 text-[11px] font-medium text-text-primary"
+                >
+                  {s}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
