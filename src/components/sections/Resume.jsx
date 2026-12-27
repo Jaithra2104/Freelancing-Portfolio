@@ -1,9 +1,31 @@
 import { useState } from 'react';
-import { FiDownload, FiEye, FiFileText, FiX } from 'react-icons/fi';
+import {
+  FiDownload,
+  FiEye,
+  FiFileText,
+  FiX,
+  FiCheckCircle,
+  FiExternalLink,
+} from 'react-icons/fi';
 import SectionHeader from '../ui/SectionHeader';
 
 const RESUME_PATH = '/resume.pdf';
 const DOWNLOAD_FILENAME = 'Jaithra_Addepalli_Resume.pdf';
+
+const HIGHLIGHTS = [
+  {
+    label: 'Education',
+    value: 'B.Tech CSE (AI & ML) · AVN Institute (2024–2027) · CGPA 8.6',
+  },
+  {
+    label: 'Core Stack',
+    value: 'Python, Flask, React.js, Tailwind CSS, MySQL, Scikit-learn, XGBoost',
+  },
+  {
+    label: 'Featured Work',
+    value: 'Friday AI Voice Assistant · Taskora · Smart Rank College Predictor',
+  },
+];
 
 export default function Resume() {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
@@ -12,47 +34,129 @@ export default function Resume() {
     <section
       id="resume"
       aria-label="Resume"
-      className="py-20 sm:py-24 px-5 sm:px-8 max-w-4xl mx-auto"
+      className="py-20 sm:py-24 px-5 sm:px-8 max-w-5xl mx-auto"
     >
       <SectionHeader
-        badge="Curriculum Vitae"
-        title="My Resume"
+        label="Curriculum Vitae"
+        title={
+          <>
+            My <span className="gradient-text">Resume</span>
+          </>
+        }
         subtitle="Explore my technical skills, academic background, internships, and software development projects."
       />
 
-      <div className="rounded-2xl bg-white border border-surface-border shadow-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-        <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent shrink-0">
-            <FiFileText className="w-6 h-6" aria-hidden="true" />
+      <div className="rounded-3xl bg-white border border-slate-200/90 shadow-card overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        {/* Left Column: Executive Summary & Primary Actions */}
+        <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-7">
+          <div className="space-y-5">
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-200/80 flex items-center justify-center text-accent shrink-0">
+                <FiFileText className="w-6 h-6" aria-hidden="true" />
+              </div>
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-mono font-semibold text-emerald-700 uppercase tracking-wider mb-1.5">
+                  Recruiter-Ready PDF
+                </span>
+                <h3 className="font-display font-bold text-slate-900 text-xl sm:text-2xl leading-tight">
+                  Jaithra Addepalli
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                  Python &amp; Full Stack Developer · Hyderabad, India
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-3 pt-2 border-t border-slate-100">
+              {HIGHLIGHTS.map((item) => (
+                <div key={item.label} className="flex items-start gap-2.5 text-xs sm:text-sm">
+                  <FiCheckCircle
+                    className="w-4 h-4 text-accent shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <span className="font-semibold text-slate-900">{item.label}: </span>
+                    <span className="text-slate-600">{item.value}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-          <div>
-            <h3 className="font-display font-bold text-slate-900 text-lg">
-              Jaithra Addepalli — Resume
-            </h3>
-            <p className="text-xs sm:text-sm text-text-secondary mt-1 max-w-md leading-relaxed">
-              Python &amp; Full Stack Developer · B.Tech CSE (AI &amp; ML)
-            </p>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => setIsPreviewOpen(true)}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-900 text-xs sm:text-sm font-semibold px-5 py-3 transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <FiEye className="w-4 h-4" aria-hidden="true" />
+              <span>Preview Resume</span>
+            </button>
+
+            <a
+              href={RESUME_PATH}
+              download={DOWNLOAD_FILENAME}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent hover:bg-accent-hover text-white text-xs sm:text-sm font-semibold px-5 py-3 transition-colors shadow-sm whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            >
+              <FiDownload className="w-4 h-4" aria-hidden="true" />
+              <span>Download Resume</span>
+            </a>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+        {/* Right Column: Clean Interactive Document Snapshot Card */}
+        <div className="lg:col-span-5 bg-slate-50/90 border-t lg:border-t-0 lg:border-l border-slate-200/80 p-6 sm:p-8 flex items-center justify-center">
           <button
             type="button"
             onClick={() => setIsPreviewOpen(true)}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-xl bg-bg-secondary hover:bg-white border border-surface-border hover:border-accent/40 text-text-primary text-xs sm:text-sm font-medium px-4 py-2.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            aria-label="Open resume PDF preview"
+            className="group w-full max-w-[290px] rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-card-hover hover:border-accent/40 transition-all duration-200 p-5 text-left space-y-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            <FiEye className="w-4 h-4" aria-hidden="true" />
-            Preview Resume
-          </button>
+            <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+              <div>
+                <div className="font-display font-bold text-slate-900 text-xs">
+                  JAITHRA ADDEPALLI
+                </div>
+                <div className="text-[10px] text-slate-500 font-mono">
+                  Python &amp; Full Stack Developer
+                </div>
+              </div>
+              <FiExternalLink
+                className="w-3.5 h-3.5 text-slate-400 group-hover:text-accent transition-colors"
+                aria-hidden="true"
+              />
+            </div>
 
-          <a
-            href={RESUME_PATH}
-            download={DOWNLOAD_FILENAME}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-xl bg-accent hover:bg-accent-hover text-white text-xs sm:text-sm font-medium px-4 py-2.5 transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-          >
-            <FiDownload className="w-4 h-4" aria-hidden="true" />
-            Download Resume
-          </a>
+            <div className="space-y-2 text-[10px] text-slate-600">
+              <div>
+                <div className="font-mono font-semibold text-[9px] uppercase tracking-wider text-accent">
+                  Education
+                </div>
+                <div className="text-slate-800 font-medium">
+                  B.Tech CSE (AI &amp; ML) — CGPA 8.6
+                </div>
+              </div>
+
+              <div>
+                <div className="font-mono font-semibold text-[9px] uppercase tracking-wider text-accent">
+                  Technical Skills
+                </div>
+                <div>Python · Flask · React · SQL · ML</div>
+              </div>
+
+              <div>
+                <div className="font-mono font-semibold text-[9px] uppercase tracking-wider text-accent">
+                  Projects
+                </div>
+                <div>Friday AI · Taskora · Smart Rank</div>
+              </div>
+            </div>
+
+            <div className="pt-2 border-t border-slate-100 text-[10px] font-medium text-accent flex items-center justify-between">
+              <span>Click to open PDF viewer</span>
+              <span>PDF</span>
+            </div>
+          </button>
         </div>
       </div>
 
@@ -62,14 +166,18 @@ export default function Resume() {
           role="dialog"
           aria-modal="true"
           aria-label="Resume PDF Preview"
-          className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[220] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setIsPreviewOpen(false)}
         >
-          <div className="w-full max-w-4xl h-[82dvh] rounded-2xl bg-white border border-surface-border shadow-capsule flex flex-col overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-3 border-b border-surface-border bg-bg-secondary/60">
-              <span className="font-display font-semibold text-sm text-text-primary">
+          <div
+            className="w-full max-w-4xl h-[84dvh] rounded-2xl bg-white border border-slate-200 shadow-2xl flex flex-col overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 bg-slate-50">
+              <span className="font-display font-semibold text-sm text-slate-900 truncate">
                 {DOWNLOAD_FILENAME}
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 shrink-0">
                 <a
                   href={RESUME_PATH}
                   download={DOWNLOAD_FILENAME}
@@ -82,7 +190,7 @@ export default function Resume() {
                   type="button"
                   onClick={() => setIsPreviewOpen(false)}
                   aria-label="Close resume preview"
-                  className="p-1.5 rounded-lg text-text-muted hover:text-text-primary hover:bg-white transition-colors"
+                  className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-white transition-colors"
                 >
                   <FiX className="w-4 h-4" aria-hidden="true" />
                 </button>
