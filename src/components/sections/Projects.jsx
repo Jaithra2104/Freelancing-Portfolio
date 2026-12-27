@@ -9,11 +9,14 @@ import {
   FiImage,
   FiPlayCircle,
   FiCompass,
+  FiGitBranch,
 } from 'react-icons/fi';
 import SectionHeader from '../ui/SectionHeader';
 import DepthCarousel from '../ui/DepthCarousel';
 import FolderFloat from '../ui/FolderFloat';
+import ProjectArchitectureExplorer from '../projects/ProjectArchitectureExplorer';
 import { projects } from '../../data/projects';
+import { PROJECT_ARCHITECTURES } from '../../data/projectArchitectures';
 
 const FOLDER_THEMES = {
   1: { back: '#312e81', front: '#4f46e5' }, // Friday — Indigo
@@ -22,7 +25,7 @@ const FOLDER_THEMES = {
 };
 
 // Case Study & Interactive Media Modal (supports deep-jumping to Video or Screenshots)
-const CaseStudyPanel = ({ project, initialSection = null, onClose }) => {
+const CaseStudyPanel = ({ project, initialSection = null, onClose, onOpenArchitecture }) => {
   const modalBodyRef = useRef(null);
   const videoRef = useRef(null);
   const screenshotsRef = useRef(null);
@@ -250,6 +253,16 @@ const CaseStudyPanel = ({ project, initialSection = null, onClose }) => {
 
         {/* Footer Actions */}
         <div className="flex flex-wrap items-center gap-3 pt-6 border-t border-slate-200">
+          {PROJECT_ARCHITECTURES[project.id] && (
+            <button
+              type="button"
+              onClick={() => onOpenArchitecture?.(project)}
+              className="btn-primary text-xs py-2.5 px-5 flex items-center gap-2"
+            >
+              <FiGitBranch size={14} />
+              <span>System Architecture</span>
+            </button>
+          )}
           {project.github && (
             <a
               href={project.github}
@@ -284,6 +297,7 @@ const CaseStudyPanel = ({ project, initialSection = null, onClose }) => {
 
 const Projects = () => {
   const [modalState, setModalState] = useState({ project: null, section: null });
+  const [architectureProject, setArchitectureProject] = useState(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const carouselItems = useMemo(
@@ -320,6 +334,7 @@ const Projects = () => {
   const folderItems = useMemo(
     () => [
       { label: 'Explore', value: 'explore', icon: <FiCompass size={13} /> },
+      { label: 'Architecture', value: 'architecture', icon: <FiGitBranch size={13} /> },
       { label: 'GitHub', value: 'github', icon: <FiGithub size={13} /> },
       {
         label: activeProject.live ? 'Live Link' : 'Live Preview',
@@ -344,6 +359,8 @@ const Projects = () => {
     (value) => {
       if (value === 'explore') {
         openProjectModal(activeProject, null);
+      } else if (value === 'architecture') {
+        setArchitectureProject(activeProject);
       } else if (value === 'github') {
         if (activeProject.github) {
           window.open(activeProject.github, '_blank', 'noopener,noreferrer');
@@ -505,6 +522,16 @@ const Projects = () => {
                   <p className="text-slate-400 font-mono text-[10px] mt-2">
                     Drag the floating pills or click any option to open
                   </p>
+                  {PROJECT_ARCHITECTURES[activeProject.id] && (
+                    <button
+                      type="button"
+                      onClick={() => setArchitectureProject(activeProject)}
+                      className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium px-3.5 py-2 transition-colors shadow-sm"
+                    >
+                      <FiGitBranch size={13} />
+                      <span>Explore System Architecture</span>
+                    </button>
+                  )}
                 </div>
               </motion.div>
             </AnimatePresence>
@@ -519,9 +546,21 @@ const Projects = () => {
             project={modalState.project}
             initialSection={modalState.section}
             onClose={closeModal}
+            onOpenArchitecture={(proj) => {
+              closeModal();
+              setArchitectureProject(proj);
+            }}
           />
         )}
       </AnimatePresence>
+
+      {/* Interactive System Architecture Explorer */}
+      {architectureProject && PROJECT_ARCHITECTURES[architectureProject.id] && (
+        <ProjectArchitectureExplorer
+          architecture={PROJECT_ARCHITECTURES[architectureProject.id]}
+          onClose={() => setArchitectureProject(null)}
+        />
+      )}
     </section>
   );
 };
