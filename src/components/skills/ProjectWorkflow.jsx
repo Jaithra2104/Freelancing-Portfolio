@@ -28,7 +28,7 @@ export default function ProjectWorkflow({ workflow }) {
         <span className="text-xs text-text-muted">{workflow.subtitle}</span>
       </div>
 
-      {/* Interactive Connected Workflow Nodes */}
+      {/* Interactive Connected Workflow Nodes (Start -> End) */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2.5 overflow-x-auto pb-1">
         {workflow.nodes.map((node, idx) => {
           const isSelected = node.id === activeNode?.id;
@@ -38,12 +38,27 @@ export default function ProjectWorkflow({ workflow }) {
                 type="button"
                 onClick={() => setSelectedNodeId(node.id)}
                 aria-pressed={isSelected}
-                className={`w-full rounded-xl p-3 text-left border transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                className={`w-full rounded-xl p-3.5 text-left border transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   isSelected
                     ? 'bg-accent/5 border-accent shadow-sm'
                     : 'bg-bg-secondary/60 border-surface-border hover:bg-white hover:border-surface-borderHover'
                 }`}
               >
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-text-muted">
+                    Step {idx + 1}
+                  </span>
+                  {idx === 0 && (
+                    <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
+                      Start
+                    </span>
+                  )}
+                  {idx === workflow.nodes.length - 1 && (
+                    <span className="text-[10px] font-mono text-accent bg-accent/10 px-1.5 py-0.5 rounded">
+                      End
+                    </span>
+                  )}
+                </div>
                 <div className="text-xs font-semibold text-text-primary truncate">
                   {node.name}
                 </div>
