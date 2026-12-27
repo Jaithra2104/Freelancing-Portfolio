@@ -157,9 +157,9 @@ const Skills = () => {
         subtitle="Explore skill categories with technology logos on the left, and inspect how each project uses them on the right."
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Left: AccordionGallery with Tech Logos */}
-        <div className="lg:col-span-7 space-y-4">
+        <div className="lg:col-span-7 flex flex-col justify-between gap-4 rounded-2xl bg-white border border-surface-border shadow-card p-5">
           <AccordionGallery
             items={galleryItems}
             defaultIndex={0}
@@ -182,7 +182,7 @@ const Skills = () => {
             onActiveChange={setActiveCategoryIdx}
           />
 
-          <div className="rounded-2xl bg-white border border-surface-border shadow-card p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="rounded-xl bg-bg-secondary/70 border border-surface-border px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <span className="text-xs font-semibold text-text-primary">
               {activeCategory.label}
             </span>
@@ -193,7 +193,7 @@ const Skills = () => {
         </div>
 
         {/* Right: Project Selector + AgentRelay focused on the selected project's stack */}
-        <div className="lg:col-span-5 rounded-2xl bg-white border border-surface-border shadow-card p-5 space-y-4">
+        <div className="lg:col-span-5 rounded-2xl bg-white border border-surface-border shadow-card p-5 flex flex-col justify-between gap-4">
           <div className="flex flex-wrap gap-1.5">
             {projectAgents.map((proj) => {
               const isSelected = proj.id === selectedProjectId;
