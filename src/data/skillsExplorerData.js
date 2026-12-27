@@ -159,11 +159,14 @@ export const PROJECT_WORKFLOWS = {
 };
 
 export function getProjectAgentsFromRepo() {
-  const repoTitles = (projects || []).map((p) => (p.title || '').toLowerCase());
+  const repoTitles = (projects || []).map((p) =>
+    (p.title || '').toLowerCase().replace(/\s+/g, '')
+  );
   return Object.values(PROJECT_WORKFLOWS)
     .filter((wf) => {
-      const key = wf.name.split(' ')[0].toLowerCase();
-      return repoTitles.some((t) => t.includes(key));
+      const key = wf.name.toLowerCase().replace(/\s+/g, '');
+      const firstWord = wf.name.split(' ')[0].toLowerCase();
+      return repoTitles.some((t) => t.includes(key) || t.includes(firstWord));
     })
     .map((wf) => ({
       id: wf.id,
