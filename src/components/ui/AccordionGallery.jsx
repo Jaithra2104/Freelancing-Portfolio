@@ -216,8 +216,22 @@ const AccordionGallery = ({
             aria-label={item.label}
           >
             <span className="ag-panel__frame">
-              <span className="ag-panel__media" ref={(el) => (mediaRefs.current[i] = el)}>
-                <img src={item.image} alt={item.alt || item.label || ''} draggable="false" />
+              <span
+                className="ag-panel__media"
+                ref={(el) => (mediaRefs.current[i] = el)}
+                style={
+                  !item.image
+                    ? {
+                        background:
+                          item.bg ||
+                          'linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1d4ed8 100%)',
+                      }
+                    : undefined
+                }
+              >
+                {item.image && (
+                  <img src={item.image} alt={item.alt || item.label || ''} draggable="false" />
+                )}
               </span>
               <span className="ag-panel__overlay" aria-hidden="true" />
             </span>
