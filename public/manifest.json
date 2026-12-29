@@ -4,17 +4,12 @@
   "description": "Portfolio of Jaithra Addepalli — Python & Full Stack Developer building web apps, AI tools, and automation systems.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#080c14",
-  "theme_color": "#7c3aed",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
   "orientation": "portrait-primary",
   "categories": ["portfolio", "developer", "technology"],
   "lang": "en",
   "icons": [
-    {
-      "src": "/favicon.svg",
-      "type": "image/svg+xml",
-      "sizes": "any"
-    },
     {
       "src": "/icons/icon-192x192.png",
       "sizes": "192x192",
